@@ -110,6 +110,15 @@ body.bga #abg{display:block}body.bga #player::before{background:linear-gradient(
 #ytw.bg #ytv{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);aspect-ratio:auto;display:block}#ytw.bg #ytm,#ytw.bg #ytn{display:none!important}
 body.bgv #player::before{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.62) 60%,rgba(0,0,0,.8))}body.bgv .l{text-shadow:0 2px 14px rgba(0,0,0,.75)}body.bgv .l:not(.on){color:rgba(255,255,255,.42)}
 #bgm{padding:7px 12px}
+
+/* Adaptive lyric colours (set from the album art / video frame) */
+body.adp #player::before{background:rgba(var(--ov-c),var(--ov-a))!important;transition:background 1.2s}
+body.adp .l:not(.on){color:var(--ly-off)}body.adp .l.on{color:var(--ly-on)}body.adp .c-r{color:var(--ly-r)}body.adp .c-t{color:var(--ly-t)}
+body.adp .l{transition:color .9s,filter .3s,transform .3s}
+body.adp.dk .l{text-shadow:0 1px 12px rgba(255,255,255,.35)}body.adp.dk .l:hover{background:rgba(0,0,0,.06)}
+body.adp.dk #top h2{color:var(--ly-on)}body.adp.dk #top small,body.adp.dk #st{color:var(--ly-off)}
+body.adp.dk #top .b{background:rgba(0,0,0,.42);border-color:rgba(0,0,0,.25);color:#fff}body.adp.dk #top .b.on{background:var(--ac);border-color:var(--ac)}
+body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -389,8 +398,43 @@ const inPlayer=()=>$("#player").classList.contains("show");
 /* which background is actually showing: Video needs an online song; Album art needs a cover; otherwise Flow */
 function bgOn(m){if(!inPlayer()||!song)return m=="sh";const vid=bgM=="vid"&&!FILE&&!song.audio&&!!song.yt&&!ytTap,art=!vid&&(bgM=="art"||bgM=="vid")&&!!song.cover;return m=="vid"?vid:m=="art"?art:!vid&&!art}
 function applyBg(){const p=inPlayer(),v=bgOn("vid"),a=bgOn("art");document.body.classList.toggle("bgv",p&&v);document.body.classList.toggle("bga",p&&a);
- $("#abg").style.backgroundImage=a&&song.cover?`url("${song.cover}")`:"";const sh=p&&!v&&!a;$("#gl").style.display=sh?"block":"none";glOn=sh;$("#bgm").value=bgM}
+ $("#abg").style.backgroundImage=a&&song.cover?`url("${song.cover}")`:"";const sh=p&&!v&&!a;$("#gl").style.display=sh?"block":"none";glOn=sh;$("#bgm").value=bgM;adapt()}
 $("#bgm").onchange=e=>{bgM=e.target.value;ls_("leyu_bg",bgM);ytBox()};
+
+/* ---------- Adaptive lyric colours ----------
+   Reads the cover (Album art) or the YouTube frame for this part of the song (Video),
+   then sets the overlay and text colours so lyrics keep >= 7:1 contrast (WCAG AAA). */
+const lin=c=>(c/=255)<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4),lum=([r,g,b])=>.2126*lin(r)+.7152*lin(g)+.0722*lin(b),
+ crt=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)},mixc=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),
+ rgbS=(c,a)=>a==null?`rgb(${c.map(Math.round)})`:`rgba(${c.map(Math.round)},${a.toFixed(2)})`;
+function rgb2hsl([r,g,b]){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(!d)return[0,0,l];const s=d/(1-Math.abs(2*l-1));let h=mx==r?((g-b)/d)%6:mx==g?(b-r)/d+2:(r-g)/d+4;return[(h*60+360)%360,s,l]}
+function hsl2rgb(h,s,l){const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,[r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return[(r+m)*255,(g+m)*255,(b+m)*255]}
+const palC=new Map();
+function palette(url,crop){const k=url+"|"+crop;if(palC.has(k))return palC.get(k);const pr=new Promise(ok=>{const i=new Image;i.crossOrigin="anonymous";
+ i.onload=()=>{try{const N=40,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d",{willReadFrequently:true});
+  /* YouTube frames are letterboxed 4:3; skip the black bars */
+  if(crop)x.drawImage(i,0,i.height*.125,i.width,i.height*.75,0,0,N,N);else x.drawImage(i,0,0,N,N);
+  const d=x.getImageData(0,0,N,N).data,px=[],bins=Array.from({length:12},()=>({w:0,c:[0,0,0]}));
+  for(let k=0;k<d.length;k+=4){const q=[d[k],d[k+1],d[k+2]];px.push(q);const[hh,ss,ll]=rgb2hsl(q),ch=(Math.max(...q)-Math.min(...q))/255,w=ch*ch*(1-Math.abs(ll-.55));if(w>0){const b=bins[Math.floor(hh/30)%12];b.w+=w;b.c=b.c.map((v,j)=>v+q[j]*w)}}
+  const avg=px.reduce((a,q)=>a.map((v,j)=>v+q[j]/px.length),[0,0,0]),srt=px.slice().sort((a,b)=>lum(b)-lum(a)),top=srt.slice(0,Math.ceil(px.length/4)),
+   hi=top.reduce((a,q)=>a.map((v,j)=>v+q[j]/top.length),[0,0,0]),bb=bins.reduce((a,b)=>b.w>a.w?b:a);
+  ok({avg,hi,acc:bb.w>2?bb.c.map(v=>v/bb.w):null})}catch(e){ok(null)}};i.onerror=()=>ok(null);i.src=url});palC.set(k,pr);return pr}
+function setPal(p,mode){const W=[255,255,255],K=[16,16,26],B=document.body.style;
+ /* what sits behind the lyrics: the blurred cover (darkened to 70% by its filter) or the brighter parts of the video frame */
+ const base=mode=="art"?p.avg.map(v=>v*.7):mixc(p.avg,p.hi,.6),dark=mode=="art"&&lum(base)>.3,ovC=dark?W:[0,0,0],txt=dark?K:W;
+ let a=dark?.1:mode=="vid"?.4:.12;while(a<.9&&crt(txt,mixc(base,ovC,a))<7)a+=.02;const bg=mixc(base,ovC,a);
+ let oa=.34;while(oa<.85&&crt(mixc(bg,txt,oa),bg)<3.2)oa+=.03;
+ const acc=(dh,sat)=>{let[hh,s]=p.acc?rgb2hsl(p.acc):[218,.8];hh=(hh+dh+360)%360;s=Math.max(.35,Math.min(.85,s*sat));let l=dark?.38:.74,c=hsl2rgb(hh,s,l);
+  for(let i=0;i<24&&crt(c,bg)<4.5;i++){l=Math.max(0,Math.min(1,l+(dark?-.03:.03)));c=hsl2rgb(hh,s,l)}return c};
+ B.setProperty("--ov-c",ovC.join(","));B.setProperty("--ov-a",a.toFixed(2));B.setProperty("--ly-on",rgbS(txt));B.setProperty("--ly-off",rgbS(txt,oa));
+ B.setProperty("--ly-r",rgbS(acc(0,1)));B.setProperty("--ly-t",rgbS(acc(40,.55)));document.body.classList.add("adp");document.body.classList.toggle("dk",dark)}
+let adpK="";
+async function adapt(){const v=bgOn("vid"),ar=bgOn("art");if(!inPlayer()||(!v&&!ar)){document.body.classList.remove("adp","dk");adpK="";return}
+ let url,crop=0;if(ar)url=song.cover;else{const D=dur()||song.dur||1,q=pos()/D;url=`https://i.ytimg.com/vi/${song.yt}/${q<.375?"hq1":q<.625?"hq2":"hq3"}.jpg`;crop=1}
+ const k=(ar?"a":"v")+url;if(k==adpK)return;adpK=k;const pl=await palette(url,crop);if(adpK!==k)return;
+ if(!pl){document.body.classList.remove("adp","dk");return}setPal(pl,ar?"art":"vid")}
+/* in Video mode, follow the video's frames through the song */
+setInterval(()=>{if(document.body.classList.contains("bgv"))adapt()},1500);
 
 /* ---------- Online: Discover (LRCLIB lyrics + iTunes covers) ---------- */
 const nrm=s=>String(s||"").toLowerCase().replace(/\(.*?\)|\[.*?\]|（.*?）/g,"").replace(/[\s\p{P}\p{S}]/gu,"");
