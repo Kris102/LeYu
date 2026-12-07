@@ -101,8 +101,17 @@ select.b,input.b{outline:0}select option{background:#222}
 @media(max-width:760px){#ytw,#ytw.min{bottom:calc(var(--barh,300px) + 22px)}#ytw.home{bottom:calc(var(--barh,90px) + 22px)}}
 @media(max-width:760px){#ly{padding:8vh 4% 30vh}.l{font-size:calc(22px*var(--fs,1))}}
 #ytw.file #ytn{display:flex!important}#ytw.file{display:block}#ytw.file:not(.on){display:none}#ytw.file.home{display:none}
+
+/* Lyrics-page backgrounds: Flow (shader), Video (song's YouTube video), Album art (blurred cover) */
+#abg{position:fixed;inset:-12%;z-index:0;display:none;background:#000 center/cover no-repeat;filter:blur(70px) saturate(1.7) brightness(.7);animation:abg 38s ease-in-out infinite alternate}
+@keyframes abg{0%{transform:rotate(0) scale(1.1)}100%{transform:rotate(14deg) scale(1.35)}}@media(prefers-reduced-motion:reduce){#abg{animation:none}}
+body.bga #abg{display:block}body.bga #player::before{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.55))}
+#ytw.bg{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;border-radius:0!important;border:0!important;box-shadow:none!important;z-index:0!important;pointer-events:none;display:block!important;overflow:hidden;background:#000}
+#ytw.bg #ytv{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);aspect-ratio:auto;display:block}#ytw.bg #ytm,#ytw.bg #ytn{display:none!important}
+body.bgv #player::before{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.62) 60%,rgba(0,0,0,.8))}body.bgv .l{text-shadow:0 2px 14px rgba(0,0,0,.75)}body.bgv .l:not(.on){color:rgba(255,255,255,.42)}
+#bgm{padding:7px 12px}
 </style></head><body>
-<canvas id="gl"></canvas><canvas id="sw" aria-hidden="true"></canvas>
+<canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
 <section id="home" class="show"><button id="sbo" title="Expand sidebar" aria-label="Expand sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button><aside id="sb" class="g"><div class="sbh"><b>Your Library</b><button class="ib" id="imp" title="Import">＋</button></div><div class="srch"><input id="sq" class="b" placeholder="Search library"></div><div id="sl"></div><button id="sbt" title="Collapse sidebar" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg></button></aside>
 <main id="hm"><div class="top"><div id="logo">乐语</div><span class="sub">LeYu</span><span id="cnt"></span><div class="seg2" id="tabs"><button data-v="lib" class="on">Library</button><button data-v="dsc">Discover</button></div><span class="sp"></span><button class="b" id="ren" style="display:none">Edit info</button><button class="b" id="bkp" title="Download whole library">Backup</button><button class="b" id="rst" title="Restore from backup file">Restore</button><input type="file" id="rsf" hidden accept=".leyubackup"><button class="b" id="ed">Edit</button><button class="b" id="del" style="display:none">Delete</button></div>
@@ -115,7 +124,7 @@ select.b,input.b{outline:0}select option{background:#222}
   <h2><span id="tt">Untitled</span><small id="ar"></small></h2><button class="b on" id="svb" style="display:none">＋ Save to library</button>
   <button class="b ic" id="vo" title="Original script"></button><button class="b ic on" id="vr" title="Romanization"></button><button class="b ic" id="vt" title="Translation"></button>
   <span class="row">Lyrics offset <button class="b" id="om">−</button><span id="ov" style="min-width:48px;text-align:center">0.0s</span><button class="b" id="op">+</button></span>
-  <span class="sub" id="st"></span><div id="skp"><span id="skg" title="Jump to first lyric">Skip intro</span><span id="skx" title="Dismiss for this song" aria-label="Dismiss">✕</span></div><button class="b" id="fm">A−</button><button class="b" id="fp">A+</button><button class="b" id="ntb">Notes</button><button class="b" id="cfb">Configure</button>
+  <span class="sub" id="st"></span><div id="skp"><span id="skg" title="Jump to first lyric">Skip intro</span><span id="skx" title="Dismiss for this song" aria-label="Dismiss">✕</span></div><button class="b" id="fm">A−</button><button class="b" id="fp">A+</button><select class="b" id="bgm" title="Lyrics background"><option value="sh">Background: Flow</option><option value="vid">Background: Video</option><option value="art">Background: Album art</option></select><button class="b" id="ntb">Notes</button><button class="b" id="cfb">Configure</button>
  </div>
  <div id="ly"><div class="l on" style="filter:none">Load an .lrc file to begin.<br><small style="font-size:.4em;font-weight:400;font-family:monospace">Per timestamp, up to 3 lines: original / romanization / translation</small></div></div>
  </section>
@@ -348,13 +357,13 @@ function ytErr(c){if(!song||!song.yt)return;const a=song.ytAlt||[],i=a.indexOf(s
  if(i>=0&&i<a.length-1){song.yt=a[i+1];idb("put",song);$("#st").textContent="That video can’t be embedded, trying the next match…";ytLoad(song.yt)}
  else $("#st").textContent="This video can’t play here (YouTube error "+c+"). Use Configure → Change YouTube video."}
 function ytBox(){const w=$("#ytw"),home=$("#home").classList.contains("show"),on=!!(song&&!song.audio);w.classList.toggle("on",on);w.classList.toggle("vid",!FILE&&!!(song&&song.yt));w.classList.toggle("file",FILE);w.classList.toggle("home",home);
- document.body.classList.toggle("ytv",on&&!home&&!!(song&&song.yt)&&!w.classList.contains("min"));if(song)$("#yts").href="https://www.youtube.com/results?search_query="+encodeURIComponent(((song.artist||"")+" "+(song.title||"")).trim())}
+ const bgv=bgOn("vid");w.classList.toggle("bg",bgv);document.body.classList.toggle("ytv",on&&!home&&!bgv&&!!(song&&song.yt)&&!w.classList.contains("min"));applyBg();if(song)$("#yts").href="https://www.youtube.com/results?search_query="+encodeURIComponent(((song.artist||"")+" "+(song.title||"")).trim())}
 const ytId=s=>{s=(s||"").trim();const m=s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(s)?s:""};
 async function ytAsk(){if(!song)return;const a=song.ytAlt||[],nx=a[a.indexOf(song.yt)+1];const v=prompt("Paste a YouTube link for “"+song.title+"”"+(nx?"\n(leave empty to try the next automatic match)":""),"");if(v==null)return;
  const id=v.trim()?ytId(v):nx;if(!id)return alert("That doesn’t look like a YouTube link.");song.yt=id;song.ytAlt=[...new Set([...a,id])];idb("put",song);if(!song.audio)await ytLoad(id)}
 $("#ytl").onclick=ytAsk;$("#cy").onclick=()=>{$("#cfg").style.display="none";ytAsk()};$("#ytm").onclick=()=>{$("#ytw").classList.toggle("min");ytBox()};
 /* iPhone sometimes refuses the first programmatic play: ask for one tap on the video */
-setInterval(()=>{if(isYT()&&playing){let s=-1;try{s=yp.getPlayerState()}catch(e){}if(s==5||s==-1){if(!ytW||performance.now()-ytW>2500){playing=0;ui();$("#st").textContent="Tap the video once to start (needed the first time on iPhone)."}}else if(s==1&&/Tap the video/.test($("#st").textContent))$("#st").textContent=""}},1000);
+setInterval(()=>{if(isYT()&&playing){let s=-1;try{s=yp.getPlayerState()}catch(e){}if(s==5||s==-1){if(!ytW||performance.now()-ytW>2500){playing=0;ui();$("#st").textContent="Tap the video once to start (needed the first time on iPhone).";if(!ytTap){ytTap=1;ytBox()}}}else if(s==1){if(/Tap the video/.test($("#st").textContent))$("#st").textContent="";if(ytTap){ytTap=0;ytBox()}}}},1000);
 const isoD=s=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(s||"")||[];return(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)};
 const ls_=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){return""}};
 const ytKey=()=>ls_("leyu_ytk");
@@ -373,6 +382,15 @@ async function pipedFind(s){const q=((s.artist||"")+" "+(s.title||"")).trim()+" 
 const findVideo=s=>{const k=ytKey();return k?ytFind(s,k).catch(()=>pipedFind(s)):pipedFind(s)};
 async function autoVideo(s){if(FILE||s.audio||s.yt)return;$("#ytn b").textContent="Finding a video…";const ids=await findVideo(s).catch(()=>[]);if(song!==s)return;
  $("#ytn b").textContent="No video for this song yet";if(!ids.length||s.yt)return;s.yt=ids[0];s.ytAlt=ids;idb("put",s);ytBox();await ytLoad(s.yt)}
+
+/* ---------- Lyrics-page background ---------- */
+let bgM=ls_("leyu_bg")||"sh",ytTap=0;
+const inPlayer=()=>$("#player").classList.contains("show");
+/* which background is actually showing: Video needs an online song; Album art needs a cover; otherwise Flow */
+function bgOn(m){if(!inPlayer()||!song)return m=="sh";const vid=bgM=="vid"&&!FILE&&!song.audio&&!!song.yt&&!ytTap,art=!vid&&(bgM=="art"||bgM=="vid")&&!!song.cover;return m=="vid"?vid:m=="art"?art:!vid&&!art}
+function applyBg(){const p=inPlayer(),v=bgOn("vid"),a=bgOn("art");document.body.classList.toggle("bgv",p&&v);document.body.classList.toggle("bga",p&&a);
+ $("#abg").style.backgroundImage=a&&song.cover?`url("${song.cover}")`:"";const sh=p&&!v&&!a;$("#gl").style.display=sh?"block":"none";glOn=sh;$("#bgm").value=bgM}
+$("#bgm").onchange=e=>{bgM=e.target.value;ls_("leyu_bg",bgM);ytBox()};
 
 /* ---------- Online: Discover (LRCLIB lyrics + iTunes covers) ---------- */
 const nrm=s=>String(s||"").toLowerCase().replace(/\(.*?\)|\[.*?\]|（.*?）/g,"").replace(/[\s\p{P}\p{S}]/gu,"");
