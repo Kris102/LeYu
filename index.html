@@ -216,6 +216,17 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 #logo b{font-size:32px;font-weight:800;letter-spacing:-.035em}
 #logo span{font-size:17px;font-weight:600;color:rgba(255,255,255,.42);letter-spacing:.08em;align-self:flex-end;margin:0 0 4px -4px}
 @media(max-width:760px){#logo{gap:10px}#logo svg{width:38px;height:38px;border-radius:9px}#logo b{font-size:27px}#logo span{font-size:15px;margin-bottom:3px}}
+
+/* Apple Music-style lyrics: system font, big bold lines, left-aligned with the title */
+#player,#ly,#bar{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","PingFang TC","Hiragino Sans","Apple SD Gothic Neo","Helvetica Neue",system-ui,sans-serif}
+.l{letter-spacing:-.012em}.l .sm{letter-spacing:0;font-weight:600}
+@media(max-width:760px){
+ #back{display:none!important}
+ #ly{padding:5vh 2px 34vh!important}
+ .l{font-size:calc(31px*var(--fs,1));font-weight:700;line-height:1.2;padding:6px 0;margin:0 0 16px;border-radius:0;filter:blur(1.4px)}
+ .l.on{filter:none;transform:scale(1.015)}.l:hover{background:none}
+ .l .sm{font-size:.58em;margin-top:5px;opacity:.8}.lp{display:none}
+}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
