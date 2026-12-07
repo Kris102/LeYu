@@ -149,18 +149,61 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
  #cfg{left:10px!important;right:10px!important;top:60px!important}#cfgx{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.1)}
  #lpn{left:8px!important;right:8px!important;width:auto!important}
 }
-#cfgx:empty{display:none}@media(max-width:760px),(hover:none){#lpn .keys{display:none}}
+#cfgx:empty{display:none}#dst:empty{display:none}#hm.xv :is(#bkp,#rst,#ed,#del,#ren,#cnt){display:none!important}.xl{max-width:380px;margin:0 0 14px}.xl button{font-weight:600;font-size:15px;padding:8px}
+#dx{padding:0 14px}
+#xhero{position:relative;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center;padding:34px 32px;margin:6px 0 8px;border-radius:26px;overflow:hidden;isolation:isolate;background:#0a0a0a;min-height:230px}
+.xglow{position:absolute;inset:-35%;background:center/cover;filter:blur(70px) saturate(1.8);opacity:.8;z-index:-2}
+#xhero::after,.xah::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.15),rgba(0,0,0,.6));z-index:-1}
+.xhc{width:210px;aspect-ratio:1;border-radius:18px;background:#222 center/cover;box-shadow:0 26px 60px rgba(0,0,0,.55);cursor:pointer;transition:transform .3s}
+.xhc:hover{transform:scale(1.03) rotate(-1deg)}
+.xk{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);font-weight:700}
+.xht{min-width:0}.xht h2{font-size:44px;margin:8px 0 4px;line-height:1.08;overflow-wrap:anywhere}
+.xht .sub{color:rgba(255,255,255,.8);font-size:18px;margin:0 0 18px}
+.xplay{padding:11px 22px;font-weight:700;font-size:15px}
+#xhero.ld .xplay{opacity:.6;pointer-events:none}
+.xh{display:flex;align-items:center;gap:6px;margin:26px 0 10px}.xh h3{margin:0;font-size:21px}.xh .sp{flex:1}
+.xs{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:18px;line-height:1}
+.xs:hover{background:rgba(255,255,255,.16)}
+@media(hover:none){.xs{display:none}}
+.xrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 12px;margin:0 -4px;scrollbar-width:none;overscroll-behavior-x:contain}
+.xrow::-webkit-scrollbar{display:none}
+.xc,.xa{flex:none;scroll-snap-align:start;background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit;text-align:left;min-width:0}
+.xc{width:168px}.xtr .xc{width:184px}
+.xc .xi{position:relative;aspect-ratio:1;border-radius:16px;background:#222 center/cover;margin-bottom:9px;overflow:hidden;display:grid;place-items:center;font-size:40px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.4);transition:transform .25s,box-shadow .25s}
+.xtr .xc .xi{aspect-ratio:4/5}
+.xtr .xc .xi::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 40%)}
+.xc:hover .xi{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.55)}
+.xc b,.xa b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.xc .sub{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xpl{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;font-size:14px;color:#fff;opacity:0;transform:translateY(6px);transition:.2s}
+.xc:hover .xpl,.xc:focus-visible .xpl{opacity:1;transform:none}
+.xr{position:absolute;left:12px;top:8px;font-size:30px;font-weight:800;color:#fff;line-height:1;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.xc.ld .xpl{opacity:1;transform:none;font-size:0;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:xspin .8s linear infinite}
+@keyframes xspin{to{rotate:360deg}}
+.xa{width:116px;text-align:center}
+.xa .xi{width:116px;height:116px;border-radius:50%;background:#222 center/cover;margin-bottom:9px;display:grid;place-items:center;font-size:38px;font-weight:700;box-shadow:0 0 0 2px rgba(255,255,255,.08),0 10px 26px rgba(0,0,0,.4);transition:transform .25s,box-shadow .25s}
+.xa:hover .xi{transform:scale(1.05);box-shadow:0 0 0 3px var(--ac),0 14px 32px rgba(0,0,0,.5)}
+.xa b{font-size:13px;font-weight:600}
+#xbk{margin:2px 0 14px}
+.xah{position:relative;display:flex;align-items:center;gap:26px;padding:30px;border-radius:26px;overflow:hidden;isolation:isolate;margin-bottom:18px;background:#0a0a0a}
+.xah .xi{width:160px;height:160px;flex:none;border-radius:50%;background:#222 center/cover;display:grid;place-items:center;font-size:54px;font-weight:700;box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.xah h2{font-size:40px;margin:6px 0 2px}.xah .sub{color:rgba(255,255,255,.8);margin:0}
+#xas{margin-bottom:8px}.dr.no{opacity:.45;cursor:default}.dr.ld{opacity:.7}
+@media(max-width:760px){.xl{max-width:none}#dscv .dsrch{flex-wrap:nowrap}#dq{flex:1;min-width:0}#dgo,#dkey,#dx{flex:none}#dkey{font-size:0;padding:0 12px;align-self:stretch}#dkey::after{content:"Key";font-size:13px}#xhero{grid-template-columns:118px 1fr;gap:16px;padding:18px;min-height:0;border-radius:22px}.xhc{width:118px;border-radius:12px}.xht h2{font-size:24px;margin:4px 0 2px}.xht .sub{font-size:15px;margin-bottom:12px}.xplay{padding:8px 16px;font-size:14px}.xk{font-size:10px}
+ .xc{width:138px}.xtr .xc{width:148px}.xrow{gap:12px}.xa{width:86px}.xa .xi{width:86px;height:86px;font-size:28px}.xh{margin:20px 0 6px}.xh h3{font-size:18px}
+ .xah{padding:18px;gap:16px}.xah .xi{width:96px;height:96px;font-size:34px}.xah h2{font-size:26px}.xpl{opacity:1;transform:none;width:32px;height:32px;font-size:12px}}
+@media(max-width:760px),(hover:none){#lpn .keys{display:none}}
 @media(max-width:760px){#home #sb,#home #sbo{display:none!important}#hm{padding:14px 14px 0}#hm .top{gap:8px;margin-bottom:10px}#hm #logo{font-size:34px}#hm .top{flex-wrap:wrap}#hm .top>*{order:3}#hm #logo,#hm .top>.sub,#cnt{order:1}#hm .top>.sp{display:none}#tabs{order:2;flex:1 1 100%;min-width:0}#tabs button{padding:8px}
  .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.cd{padding:6px}.qt{grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 20px}.qtile .cv{width:44px!important;height:44px!important}.qtile span{font-size:13px}
- #hm .top .b{padding:6px 11px;font-size:13px}.dsrch{flex-wrap:wrap}#dq{min-width:100%}.dr{grid-template-columns:44px 1fr auto}.dr .cv{width:44px;height:44px}}
+ #hm .top .b{padding:6px 11px;font-size:13px}.dr{grid-template-columns:44px 1fr auto}.dr .cv{width:44px;height:44px}}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
 <section id="home" class="show"><button id="sbo" title="Expand sidebar" aria-label="Expand sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button><aside id="sb" class="g"><div class="sbh"><b>Your Library</b><button class="ib" id="imp" title="Import">＋</button></div><div class="srch"><input id="sq" class="b" placeholder="Search library"></div><div id="sl"></div><button id="sbt" title="Collapse sidebar" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg></button></aside>
-<main id="hm"><div class="top"><div id="logo">乐语</div><span class="sub">LeYu</span><span id="cnt"></span><div class="seg2" id="tabs"><button data-v="lib" class="on">Library</button><button data-v="dsc">Discover</button></div><span class="sp"></span><button class="b" id="ren" style="display:none">Edit info</button><button class="b" id="bkp" title="Download whole library">Backup</button><button class="b" id="rst" title="Restore from backup file">Restore</button><input type="file" id="rsf" hidden accept=".leyubackup"><button class="b" id="ed">Edit</button><button class="b" id="del" style="display:none">Delete</button></div>
+<main id="hm"><div class="top"><div id="logo">乐语</div><span class="sub">LeYu</span><span id="cnt"></span><div class="seg2" id="tabs"><button data-v="dsc" class="on">Explore</button><button data-v="lib">Library</button></div><span class="sp"></span><button class="b" id="ren" style="display:none">Edit info</button><button class="b" id="bkp" title="Download whole library">Backup</button><button class="b" id="rst" title="Restore from backup file">Restore</button><input type="file" id="rsf" hidden accept=".leyubackup"><button class="b" id="ed">Edit</button><button class="b" id="del" style="display:none">Delete</button></div>
 <div id="libv"><div class="pills" id="pills"></div><div id="qt" class="qt"></div><div id="lib"></div></div>
-<div id="dscv" hidden><div class="srch dsrch"><input id="dq" class="b" placeholder="Search any song, artist or lyric…" enterkeyhint="search"><button class="b on" id="dgo">Search</button><button class="b" id="dkey" title="Optional: lets the app find each song's YouTube video by itself">YouTube key</button></div>
-<div class="chips" id="dch"></div><div class="sub" id="dst"></div><div id="dres" class="dres"></div></div></main></section>
+<div id="dscv" hidden><div class="seg2 xl" id="xl"><button data-l="zh">中文</button><button data-l="ja">日本語</button><button data-l="ko">한국어</button></div><div class="srch dsrch"><input id="dq" class="b" placeholder="Search any song, artist or lyric…" enterkeyhint="search"><button class="b on" id="dgo">Search</button><button class="b" id="dkey" title="Optional: lets the app find each song's YouTube video by itself">YouTube key</button><button class="b" id="dx" hidden aria-label="Clear search">✕</button></div>
+<div class="sub" id="dst"></div><div id="dres" class="dres"></div><div id="xp"><div id="xhero" hidden></div><div id="xsec"></div></div><div id="xav" hidden></div></div></main></section>
 <section id="player">
  <div id="top">
   <button class="b" id="back">‹ Home</button>
@@ -509,7 +552,7 @@ async function itSearch(term,c){const r=await(await fetch("https://itunes.apple.
 const itMatch=(res,t,a)=>{const T=nrm(t),A=nrm(a);return res.find(x=>{const xt=nrm(x.trackName),xa=nrm(x.artistName);return xt&&(xt==T||xt.includes(T)||T.includes(xt))&&(!A||xa.includes(A)||A.includes(xa))})};
 async function itCover(s){const q=(s.artist+" "+s.title).trim();for(const c of [...new Set([ctry(s.title+s.artist),"US"])]){const m=itMatch(await itSearch(q,c),s.title,s.artist);if(m)return art(m.artworkUrl100)}return""}
 let dN=0;
-async function dSearch(q){q=(q||"").trim();if(!q)return;$("#dq").value=q;const id=++dN,st=$("#dst"),box=$("#dres");st.textContent="Searching…";box.innerHTML="";let r;
+async function dSearch(q){q=(q||"").trim();if(!q)return;$("#xp").hidden=$("#xav").hidden=true;$("#dx").hidden=false;$("#dq").value=q;const id=++dN,st=$("#dst"),box=$("#dres");st.textContent="Searching…";box.innerHTML="";let r;
  try{r=await(await fetch("https://lrclib.net/api/search?q="+encodeURIComponent(q))).json()}catch(e){if(id==dN)st.textContent="Couldn’t reach the online library. Check your internet connection.";return}
  if(id!=dN)return;const seen=new Set,its=(r||[]).filter(x=>x.syncedLyrics&&!x.instrumental&&!seen.has(nrm(x.trackName)+"|"+nrm(x.artistName))&&seen.add(nrm(x.trackName)+"|"+nrm(x.artistName)));
  st.textContent=its.length?its.length+(its.length==1?" song":" songs")+" with synced lyrics":"No songs with synced lyrics found. Try the title in its original script, or add the artist.";
@@ -528,10 +571,60 @@ async function openOnline(it){const ex=((await idb("all"))||[]).find(s=>s.lrclib
 /* Save button always shows the song's state: "＋ Save to library" or "✓ In library" */
 function svbSync(){const b=$("#svb");if(!song){b.style.display="none";return}b.style.display="";const t=!!song._tmp;b.textContent=t?"＋ Save to library":"✓ In library";b.classList.toggle("on",t);b.disabled=!t;b.title=t?"Keep this song in your library":"This song is in your library"}
 $("#svb").onclick=async()=>{if(!song||!song._tmp)return;delete song._tmp;song.at=Date.now();await idb("put",song);svbSync();lib()};
-const tab=v=>{$("#libv").hidden=v!="lib";$("#dscv").hidden=v!="dsc";document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));ls_("leyu_tab",v);if(v=="dsc")setTimeout(()=>$("#dq").focus(),0)};
-$("#tabs").onclick=e=>{const b=e.target.closest("button");b&&tab(b.dataset.v)};tab(ls_("leyu_tab")=="dsc"?"dsc":"lib");
+/* Explore: language switch, #1 hero, trending, artists, classics. Data: charts.json, built by charts.py on publish */
+const XL={zh:{c:"TW",where:"Taiwan & Hong Kong"},ja:{c:"JP",where:"Japan"},ko:{c:"US",where:"Korea"}};
+let CH=null,xl=XL[ls_("leyu_xl")]?ls_("leyu_xl"):"zh";
+const ctl=t=>String(t||"").replace(/\s*[\(（\[].*?[\)）\]]\s*/g," ").split(" - ")[0].trim()||t;
+async function xLoad(){if(!CH){try{CH=await(await fetch("charts.json",{cache:"no-cache"})).json()}catch(e){CH={}}}return CH}
+const xCover=(el,url,seed,txt)=>{if(url){el.style.backgroundImage=`url("${url}")`}else{el.textContent=(txt||"♪")[0];el.style.background=`linear-gradient(135deg,hsl(${(seed*37)%360} 60% 45%),#0b1f66)`}};
+function xCard(it,num,open){const c=document.createElement("button");c.className="xc";c.innerHTML='<div class="xi"><span class="xpl">▶</span></div><b></b><span class="sub"></span>';
+ const im=c.firstChild;xCover(im,it.cover,it.lrclib||it.title.length,it.title);if(num){const r=document.createElement("span");r.className="xr";r.textContent=num;im.append(r)}
+ c.querySelector("b").textContent=it.title;c.querySelector(".sub").textContent=it.artist;c.title=it.title+" · "+it.artist;c.onclick=open||(()=>xOpen(it,c));return c}
+function xRow(host,title,items,mk,cls){if(!items.length)return;const h=document.createElement("div");h.className="xh";h.innerHTML='<h3></h3><span class="sp"></span><button class="xs" aria-label="Scroll left">‹</button><button class="xs" aria-label="Scroll right">›</button>';
+ h.querySelector("h3").textContent=title;const r=document.createElement("div");r.className="xrow "+(cls||"");items.forEach((it,i)=>r.append(mk(it,i)));
+ const [a,b]=h.querySelectorAll(".xs");a.onclick=()=>r.scrollBy({left:-r.clientWidth*.8,behavior:"smooth"});b.onclick=()=>r.scrollBy({left:r.clientWidth*.8,behavior:"smooth"});host.append(h,r)}
+async function xRender(){document.querySelectorAll("#xl button").forEach(b=>b.classList.toggle("on",b.dataset.l==xl));
+ const all=await xLoad(),d=all[xl],sec=$("#xsec"),hero=$("#xhero");sec.innerHTML="";hero.innerHTML="";hero.hidden=true;
+ const mine=((await idb("all"))||[]).filter(s=>lg(s)==xl).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,12);
+ xRow(sec,"Keep learning",mine,s=>xCard({title:s.title||"Untitled",artist:s.artist||"",cover:s.cover,lrclib:s.id},0,()=>{rcA("s:"+s.id);openSong(s)}));
+ if(!d){const p=document.createElement("p");p.className="sub";p.textContent=FILE?"Trending songs and artists show when LeYu is opened from https://kris102.github.io/LeYu/. Search works here.":"Couldn’t load trending songs right now. Search still works.";sec.prepend(p);return}
+ const tr=d.trending||[],top=tr[0];
+ if(top){hero.hidden=false;hero.innerHTML='<div class="xglow"></div><div class="xhc" role="button" tabindex="0"></div><div class="xht"><span class="xk"></span><h2></h2><p class="sub"></p><button class="b on xplay">▶  Play &amp; learn</button></div>';
+  hero.querySelector(".xglow").style.backgroundImage=hero.querySelector(".xhc").style.backgroundImage=top.cover?`url("${top.cover}")`:"";
+  hero.querySelector(".xk").textContent="#1 trending · "+XL[xl].where;hero.querySelector("h2").textContent=ctl(top.title);hero.querySelector(".sub").textContent=top.artist;
+  hero.querySelector(".xhc").onclick=hero.querySelector(".xplay").onclick=()=>xOpen(top,hero)}
+ xRow(sec,"Trending now",tr.slice(1),(it,i)=>xCard(it,i+2),"xtr");
+ xRow(sec,"Artists",d.artists||[],a=>{const c=document.createElement("button");c.className="xa";c.innerHTML='<div class="xi"></div><b></b>';xCover(c.firstChild,a.pic,a.name.length*7,a.name);c.querySelector("b").textContent=a.name;c.title=a.en;c.onclick=()=>xArtist(a);return c},"xar");
+ xRow(sec,"Start here · classics",d.classics||[],it=>xCard(it))}
+async function xOpen(it,el){if(el)el.classList.add("ld");try{const ex=((await idb("all"))||[]).find(s=>s.lrclib==it.lrclib);if(ex){openSong(ex);return}
+  const r=await(await fetch("https://lrclib.net/api/get/"+it.lrclib)).json();if(!r||!r.syncedLyrics)throw 0;
+  await openOnline({id:it.lrclib,trackName:it.title,artistName:it.artist,albumName:r.albumName||"",duration:r.duration||it.dur||0,syncedLyrics:r.syncedLyrics,_cover:it.cover||""})}
+ catch(e){$("#dst").textContent="Couldn’t open “"+it.title+"”. Check your internet connection and try again."}finally{el&&el.classList.remove("ld")}}
+async function xArtist(a){const v=$("#xav");$("#xp").hidden=true;v.hidden=false;$("#hm").scrollTop=0;
+ v.innerHTML='<button class="b" id="xbk">‹ Back</button><div class="xah"><div class="xglow"></div><div class="xi"></div><div><span class="xk">Artist</span><h2></h2><p class="sub"></p></div></div><div class="sub" id="xas">Loading songs…</div><div class="dres" id="xal"></div>';
+ xCover(v.querySelector(".xah .xi"),a.pic,a.name.length*7,a.name);v.querySelector(".xglow").style.backgroundImage=a.pic?`url("${a.pic}")`:"";
+ v.querySelector("h2").textContent=a.name;v.querySelector(".xah .sub").textContent=a.en!=a.name?a.en:"";$("#xbk").onclick=xBack;
+ const id=++dN,N=[nrm(a.name),nrm(a.en)];let res=[];try{res=await itSearch(a.en,XL[xl].c)}catch(e){}
+ if(id!=dN||v.hidden)return;const seen=new Set,songs=res.filter(x=>{const an=nrm(x.artistName),k=nrm(ctl(x.trackName));if(!N.some(n=>an.includes(n)||n.includes(an))||seen.has(k))return false;seen.add(k);return true}).slice(0,30);
+ $("#xas").textContent=songs.length?"Popular songs. Tap one to learn it.":"No songs found. Try searching instead.";
+ songs.forEach(x=>{const d=document.createElement("div");d.className="dr";d.innerHTML='<div class="cv"></div><div style="min-width:0"><b></b><div class="sub"></div></div><span class="sub"></span>';
+  xCover(d.firstChild,art(x.artworkUrl100),x.trackId,x.trackName);d.querySelector("b").textContent=x.trackName;d.querySelector(".sub").textContent=x.collectionName||"";d.lastChild.textContent=fmt((x.trackTimeMillis||0)/1000);
+  d.onclick=async()=>{if(d.classList.contains("no")||d.classList.contains("ld"))return;d.classList.add("ld");d.lastChild.textContent="Finding lyrics…";
+   try{const T=nrm(ctl(x.trackName)),D=(x.trackTimeMillis||0)/1000,A=N.concat(nrm(x.artistName)).filter(Boolean);let ok=[];
+    for(const n of new Set([x.artistName,a.en,a.name])){const r=await(await fetch("https://lrclib.net/api/search?q="+encodeURIComponent(n+" "+ctl(x.trackName)))).json();
+     ok=(r||[]).filter(y=>y.syncedLyrics&&!y.instrumental&&nrm(y.trackName)==T);if(ok.length)break}
+    const am=y=>A.some(n=>nrm(y.artistName).includes(n)||n.includes(nrm(y.artistName)))?0:1,m=ok.sort((p,q)=>am(p)-am(q)||Math.abs((p.duration||0)-D)-Math.abs((q.duration||0)-D))[0];
+    if(!m){d.classList.add("no");d.lastChild.textContent="No synced lyrics yet";return}
+    m._cover=art(x.artworkUrl100);m.trackName=x.trackName;await openOnline(m);d.lastChild.textContent=fmt((x.trackTimeMillis||0)/1000)}
+   catch(e){d.lastChild.textContent="Couldn’t connect"}finally{d.classList.remove("ld")}};
+  $("#xal").append(d)})}
+function xBack(){$("#xav").hidden=true;$("#xav").innerHTML="";$("#xp").hidden=false}
+function xClear(){dN++;$("#dq").value="";$("#dres").innerHTML="";$("#dst").textContent="";$("#dx").hidden=true;xBack()}
+$("#dx").onclick=xClear;
+$("#xl").onclick=e=>{const b=e.target.closest("button");if(!b)return;xl=b.dataset.l;ls_("leyu_xl",xl);xClear();xRender()};
+const tab=v=>{$("#libv").hidden=v!="lib";$("#dscv").hidden=v!="dsc";document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));ls_("leyu_tab",v);$("#hm").classList.toggle("xv",v=="dsc");if(v=="dsc")xRender()};
+$("#tabs").onclick=e=>{const b=e.target.closest("button");b&&tab(b.dataset.v)};tab("dsc");
 $("#dgo").onclick=()=>dSearch($("#dq").value);$("#dq").onkeydown=e=>{if(e.key=="Enter")dSearch($("#dq").value)};
-["周杰倫","陶喆","林俊傑","鄧紫棋","IU","BIGBANG","NewJeans","Jay Park","米津玄師","YOASOBI","Official髭男dism","宇多田ヒカル"].forEach(q=>{const b=document.createElement("button");b.className="b";b.textContent=q;b.onclick=()=>dSearch(q);$("#dch").append(b)});
 $("#dkey").onclick=()=>{const v=prompt("Optional YouTube Data API key.\nWith it, LeYu finds each song’s video automatically (about 100 songs a day for free).\nWithout it, you paste a YouTube link once per song.\n\nGet one at console.cloud.google.com → APIs & Services → enable “YouTube Data API v3” → Credentials → Create API key.\nLeave empty to remove.",ytKey());if(v!=null)ls_("leyu_ytk",v.trim())};
 
 /* Swirl cursor */
