@@ -119,6 +119,40 @@ body.adp.dk .l{text-shadow:0 1px 12px rgba(255,255,255,.35)}body.adp.dk .l:hover
 body.adp.dk #top h2{color:var(--ly-on)}body.adp.dk #top small,body.adp.dk #st{color:var(--ly-off)}
 body.adp.dk #top .b{background:rgba(0,0,0,.42);border-color:rgba(0,0,0,.25);color:#fff}body.adp.dk #top .b.on{background:var(--ac);border-color:var(--ac)}
 body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
+#svb:disabled{opacity:.75;cursor:default}
+
+/* ===== Bottom player bar: thin, docked to the bottom edge ===== */
+#bar{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;border:0!important;border-top:1px solid #1d1d1d!important;background:#050505!important;box-shadow:0 -8px 30px rgba(0,0,0,.35)!important;padding:0 16px calc(6px + env(safe-area-inset-bottom))!important;gap:0!important}
+#wfw{position:relative;height:58px;margin:8px 0 2px;display:none}#bar:not(.mini) #wfw{display:block}#bar #wf,#bar.mini #wf{height:100%!important;border-radius:6px}
+#zc{top:4px!important;right:6px!important}#zc .b{padding:0 8px!important;font-size:12px;line-height:20px}
+#brow{display:grid;grid-template-columns:minmax(170px,1fr) minmax(320px,560px) minmax(170px,1fr);align-items:center;gap:14px;min-height:62px}
+#bi{min-width:0!important;max-width:none!important}#bc{width:44px!important;height:44px!important;border-radius:6px!important}.bt2{min-width:0}#bt{font-size:14px}#ba{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tc{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}#ctl{display:flex;align-items:center;gap:6px}
+#pgw{display:flex;align-items:center;gap:10px;width:100%}#pgw .t{min-width:36px!important;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}#pgw .t:first-child{text-align:right}
+#pg{position:relative;flex:1;height:14px;cursor:pointer;touch-action:none}#pg::before{content:"";position:absolute;left:0;right:0;top:5px;height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
+#pgf{position:absolute;left:0;top:5px;height:4px;border-radius:2px;background:#fff;width:0}#pgf::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:#fff;opacity:0;transition:opacity .15s}#pg:hover #pgf::after{opacity:1}
+#pgl{position:absolute;top:2px;height:10px;border-radius:3px;background:rgba(95,143,255,.28);display:none}#pgl.on{background:rgba(95,143,255,.55)}
+#pp{width:38px!important;height:38px!important;display:grid;place-items:center;padding:0;margin:0 6px}#pp svg{display:block}
+.ib2{width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.75);cursor:pointer;padding:0;flex:none}.ib2:hover{background:rgba(255,255,255,.1);color:#fff}.ib2.on{color:#7ea6ff}.ib2:disabled{opacity:.25;cursor:default;background:transparent}
+.ab2{width:30px;height:26px;border-radius:7px;border:1px solid rgba(255,255,255,.22);background:transparent;color:rgba(255,255,255,.8);font:600 13px/1 inherit;cursor:pointer;padding:0;flex:none}.ab2:hover{border-color:rgba(255,255,255,.5)}.ab2.on{background:#5f8fff;border-color:#5f8fff;color:#fff}
+#br{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}#br select.b{padding:4px 8px;font-size:13px}#br #vol{width:96px}#spi{opacity:.7;display:grid}
+#ext svg{transition:transform .2s}#bar:not(.mini) #ext svg{transform:rotate(180deg)}
+.hb #sb{padding-bottom:calc(var(--barh,70px) + 10px)!important}#hm{padding-bottom:calc(var(--barh,70px) + 30px)!important}body.hb #sbo{bottom:calc(var(--barh,70px) + 10px)!important}
+#lpn{bottom:calc(var(--barh,70px) + 12px)!important;right:16px!important;max-height:calc(100vh - var(--barh,70px) - 40px);overflow:auto}#lpn .row{flex-wrap:wrap}#spc .b{padding:5px 11px}
+#ytw.home{bottom:calc(var(--barh,70px) + 16px)!important}
+@media(max-width:760px){
+ #bar{padding:0 10px calc(4px + env(safe-area-inset-bottom))!important}#wfw{height:44px;margin-top:6px}
+ #brow{grid-template-columns:1fr auto auto;grid-template-areas:"pg pg pg" "bi ctl br";gap:2px 8px;min-height:0;padding-bottom:2px}
+ #tc{display:contents}#pgw{grid-area:pg;padding-top:4px}#bi{grid-area:bi}#ctl{grid-area:ctl;gap:2px}#br{grid-area:br;gap:0}
+ #bc{width:38px!important;height:38px!important}.hideS,#br #spi,#br #sp,#br #mu,#br #vol,#zc{display:none!important}#pp{margin:0 2px}
+ #top{padding:10px 0!important;gap:6px!important}#top .b{padding:6px 11px}#top h2{font-size:17px}#svb{font-size:13px;padding:6px 10px!important}
+ #cfg{left:10px!important;right:10px!important;top:60px!important}#cfgx{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.1)}
+ #lpn{left:8px!important;right:8px!important;width:auto!important}
+}
+#cfgx:empty{display:none}@media(max-width:760px),(hover:none){#lpn .keys{display:none}}
+@media(max-width:760px){#home #sb,#home #sbo{display:none!important}#hm{padding:14px 14px 0}#hm .top{gap:8px;margin-bottom:10px}#hm #logo{font-size:34px}#hm .top{flex-wrap:wrap}#hm .top>*{order:3}#hm #logo,#hm .top>.sub,#cnt{order:1}#hm .top>.sp{display:none}#tabs{order:2;flex:1 1 100%;min-width:0}#tabs button{padding:8px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.cd{padding:6px}.qt{grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 20px}.qtile .cv{width:44px!important;height:44px!important}.qtile span{font-size:13px}
+ #hm .top .b{padding:6px 11px;font-size:13px}.dsrch{flex-wrap:wrap}#dq{min-width:100%}.dr{grid-template-columns:44px 1fr auto}.dr .cv{width:44px;height:44px}}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -132,24 +166,38 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
   <button class="b" id="back">‹ Home</button>
   <h2><span id="tt">Untitled</span><small id="ar"></small></h2><button class="b on" id="svb" style="display:none">＋ Save to library</button>
   <button class="b ic" id="vo" title="Original script"></button><button class="b ic on" id="vr" title="Romanization"></button><button class="b ic" id="vt" title="Translation"></button>
-  <span class="row">Lyrics offset <button class="b" id="om">−</button><span id="ov" style="min-width:48px;text-align:center">0.0s</span><button class="b" id="op">+</button></span>
+  <span class="row" id="ofw">Lyrics offset <button class="b" id="om">−</button><span id="ov" style="min-width:48px;text-align:center">0.0s</span><button class="b" id="op">+</button></span>
   <span class="sub" id="st"></span><div id="skp"><span id="skg" title="Jump to first lyric">Skip intro</span><span id="skx" title="Dismiss for this song" aria-label="Dismiss">✕</span></div><button class="b" id="fm">A−</button><button class="b" id="fp">A+</button><select class="b" id="bgm" title="Lyrics background"><option value="sh">Background: Flow</option><option value="vid">Background: Video</option><option value="art">Background: Album art</option></select><button class="b" id="ntb">Notes</button><button class="b" id="cfb">Configure</button>
  </div>
  <div id="ly"><div class="l on" style="filter:none">Load an .lrc file to begin.<br><small style="font-size:.4em;font-weight:400;font-family:monospace">Per timestamp, up to 3 lines: original / romanization / translation</small></div></div>
  </section>
-<div id="bar" class="g mini"><canvas id="wf"></canvas><div id="zc"><button class="b" id="zo" title="Zoom out">−</button><button class="b" id="zi" title="Zoom in">＋</button><button class="b" id="zf" title="Fit whole song">Fit</button></div><div class="row">
-<div id="bi"><div id="bc"></div><div style="min-width:0"><b id="bt"></b><div class="sub" id="ba"></div></div></div>
-<button id="pp">▶</button><span class="t" id="tm">0:00 / 0:00</span><button class="b miniOnly" id="ext" title="Expand player" aria-label="Expand player"><svg viewBox="0 0 512 512" width="16" height="16" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"><path d="M285 225L390 120M290 120h100v100M225 285L120 390M120 290v100h100"/></svg></button>
-<span class="full"><button class="b" id="lt">Loop</button><button class="b" id="cl">✕ Stop loop</button><button class="b" id="lcb">Loop controls</button><button class="b" id="setA" title="Set loop start at playhead ( [ )">[ A</button><button class="b" id="setB" title="Set loop end at playhead ( ] )">B ]</button><span class="t" id="ab" style="min-width:110px"></span><select class="b" id="pl"><option value="">Pack loops</option></select>
-BPM <input class="b" id="bpm" type="number" step=".1"><button class="b" id="db" title="Mark current position as bar 1">Set downbeat</button></span>
-<span class="sp"></span><span id="spi" title="Speed"></span><select class="b" id="sp"><option>0.5</option><option>0.75</option><option>0.9</option><option selected>1</option><option>1.1</option><option>1.25</option></select><button class="b ic" id="mu" title="Mute"></button><input type="range" id="vol" min="0" max="1" step=".01" value="1"></div></div>
+<div id="bar" class="mini">
+<div id="wfw"><canvas id="wf"></canvas><div id="zc"><button class="b" id="zo" title="Zoom out">−</button><button class="b" id="zi" title="Zoom in">＋</button><button class="b" id="zf" title="Fit whole song">Fit</button></div></div>
+<div id="brow">
+ <div id="bi"><div id="bc"></div><div class="bt2"><b id="bt"></b><div class="sub" id="ba"></div></div></div>
+ <div id="tc"><div id="ctl">
+  <button class="ib2" id="lt" title="Loop A–B (L)" aria-label="Loop"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+  <button class="ab2" id="setA" title="Set loop start at playhead ( [ )">A</button>
+  <button class="ib2 hideS" id="bk" title="Back 5 s (←)" aria-label="Back 5 seconds"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19l-7-7 7-7"/><path d="M19 19l-7-7 7-7"/></svg></button>
+  <button id="pp" aria-label="Play"></button>
+  <button class="ib2 hideS" id="fw" title="Forward 5 s (→)" aria-label="Forward 5 seconds"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5l7 7-7 7"/><path d="M5 5l7 7-7 7"/></svg></button>
+  <button class="ab2" id="setB" title="Set loop end at playhead ( ] )">B</button>
+  <button class="ib2" id="cl" title="Clear A–B loop (Esc)" aria-label="Clear loop"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+ </div>
+ <div id="pgw"><span class="t" id="tm0">0:00</span><div id="pg"><div id="pgl"></div><div id="pgf"></div></div><span class="t" id="tm1">0:00</span></div></div>
+ <div id="br"><span id="spi" title="Speed"></span><select class="b" id="sp"><option>0.5</option><option>0.75</option><option>0.9</option><option selected>1</option><option>1.1</option><option>1.25</option></select><button class="ib2" id="mu" title="Mute"></button><input type="range" id="vol" min="0" max="1" step=".01" value="1">
+  <button class="ib2" id="lcb" title="Practice tools: speed, pack loops, snap, BPM" aria-label="Practice tools"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+  <button class="ib2" id="ext" title="Open / close the lyrics player" aria-label="Toggle player"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
+</div></div>
 <div id="pop" class="g"></div><div id="ytw"><div id="ytv"><div id="ytp"></div></div><div id="ytn"><b>No video for this song yet</b><span class="sub">LeYu couldn’t find one automatically. Paste its YouTube link, or add a YouTube key in Discover for more reliable matching.</span><div class="row"><button class="b on" id="ytl">Paste link</button><a class="b" id="yts" target="_blank" rel="noopener">Search YouTube ↗</a></div></div><button class="b" id="ytm" title="Shrink video">⤡</button></div>
-<input type="file" id="fa" multiple hidden accept="audio/*,.lyu,.lrc,.txt,image/*"><div id="nt" class="g"></div><div id="cfg" class="g"><button class="b" id="ce">Edit title / artist</button><button class="b" id="cle">Edit lyrics (original / romanization / translation)</button><button class="b" id="cy">Change YouTube video</button><button class="b" id="cc">Change album cover</button><button class="b" id="ca">Replace audio file</button><button class="b" id="cr">Replace lyrics (.lrc / .lyu)</button></div>
+<input type="file" id="fa" multiple hidden accept="audio/*,.lyu,.lrc,.txt,image/*"><div id="nt" class="g"></div><div id="cfg" class="g"><div id="cfgx"></div><button class="b" id="ce">Edit title / artist</button><button class="b" id="cle">Edit lyrics (original / romanization / translation)</button><button class="b" id="cy">Change YouTube video</button><button class="b" id="cc">Change album cover</button><button class="b" id="ca">Replace audio file</button><button class="b" id="cr">Replace lyrics (.lrc / .lyu)</button></div>
 <input type="file" id="f1" hidden accept="audio/*,.m4a,.aac,.wav,.mp3,.flac"><input type="file" id="f2" hidden accept=".lrc,.lyu,.txt"><input type="file" id="f3" hidden accept="image/*">
-<div id="lpn" class="g"><div class="hd" style="margin:0 0 6px"><h3 style="margin:0">Loop controls</h3><button class="b" id="lpx">✕</button></div>
-<div class="hd">Snap resolution</div><div class="seg2" id="sg"><button data-s="0" class="on">Off</button><button data-s="1">Beat</button><button data-s=".5">1/2</button><button data-s="4">Bar</button><button data-s="16">4 bars</button></div><select id="sn" hidden><option value="0" selected></option><option value=".5"></option><option value="1"></option><option value="4"></option><option value="16"></option></select>
-
-<div class="hd">Loop mode<span class="pill ok">Repeat</span></div><div class="row"><button class="b" id="lt2">Loop on/off</button><button class="b" id="cl2">✕ Stop loop</button></div><div class="sub" style="margin-top:8px;font-size:12px">A–B loop · Beat snapping · Seamless boundary</div></div>
+<div id="lpn" class="g"><div class="hd" style="margin:0 0 6px"><h3 style="margin:0">Practice tools</h3><button class="b" id="lpx">✕</button></div>
+<div class="hd">Speed</div><div class="chips" id="spc"></div>
+<div class="hd">A–B loop <span class="pill" id="ab"></span></div><div class="row"><button class="b" id="lt2">Loop on/off</button><button class="b" id="cl2">Clear A–B</button><select class="b" id="pl"><option value="">Pack loops</option></select></div>
+<div class="hd">Snap markers to</div><div class="seg2" id="sg"><button data-s="0" class="on">Off</button><button data-s="1">Beat</button><button data-s=".5">1/2</button><button data-s="4">Bar</button><button data-s="16">4 bars</button></div><select id="sn" hidden><option value="0" selected></option><option value=".5"></option><option value="1"></option><option value="4"></option><option value="16"></option></select>
+<div class="hd">Tempo</div><div class="row">BPM <input class="b" id="bpm" type="number" step=".1"><button class="b" id="db" title="Mark current position as bar 1">Set downbeat</button></div>
+<div class="sub keys" style="margin-top:12px;font-size:12px">Keys: Space play · ←/→ 5 s · [ and ] set A/B · L loop · Esc clear</div></div>
 <div id="dlg"><div class="g box" style="width:min(780px,92vw)"><div class="row"><h3 style="margin-right:auto">Import</h3><button class="b" id="dc">✕</button></div>
 <div class="cols"><div class="col"><b>Audio + LRC</b><span class="sub">Plain lyrics file. Translations come from Google, so expect crappy, ass translations. Good enough to follow along.</span><button class="b" data-p="a1">Choose audio</button><span class="sub" id="na1">none</span><button class="b" data-p="a2">Choose .lrc</button><span class="sub" id="na2">none</span><button class="b" data-g="a">Import</button></div>
 <div class="col hi"><b>Audio + LYU pack</b><span class="sub">Recommended. A pack from ChatGPT has proper translation, romanization, word meanings, notes and practice loops.</span><button class="b" data-p="b1">Choose audio</button><span class="sub" id="nb1">none</span><button class="b" data-p="b2">Choose .lyu</button><span class="sub" id="nb2">none</span><button class="b on" data-g="b">Import</button></div></div></div></div>
@@ -171,8 +219,11 @@ function kill(){if(src){const s=src;src=null;try{s.stop()}catch(e){}}}
 function pause(){if(!playing)return;off0=pos();if(isYT())try{yp.pauseVideo()}catch(e){}kill();playing=0;ui()}
 function seek(t){t=Math.max(0,Math.min(t,dur()-.01));if(loopOn&&A!=null&&B>A&&(t<A||t>=B)){loopOn=0;applyLoop();ui()}playing?play(t):off0=t}
 function applyLoop(){if(!src)return;const on=loopOn&&A!=null&&B>A;src.loop=on;if(on){src.loopStart=A;src.loopEnd=B}}
-function ui(){{const on=!!loopOn&&A!=null&&B!=null,any=A!=null||B!=null;[["#cl",any],["#ab",any],["#lcb",on]].forEach(([q,v])=>{const e=$(q);e&&(e.style.display=v?"":"none")});if(!on)$("#lpn").style.display="none";$("#setA").classList.toggle("on",A!=null);$("#setA").textContent=A==null?"[ A":"A "+fmt(A)+" ✕";$("#setB").textContent=B==null?"B ]":"B "+fmt(B)+" ✕";$("#setB").classList.toggle("on",B!=null)}$("#pp").textContent=playing?"❚❚":"▶";document.querySelectorAll("#lt,#lt2").forEach(b=>b.classList.toggle("on",!!loopOn));{const e=$("#lps");if(e){e.textContent=loopOn&&A!=null?"Looping":"Off";e.classList.toggle("ok",!!loopOn)}}
- $("#ab").textContent=`A ${A==null?"–":A.toFixed(2)} / B ${B==null?"–":B.toFixed(2)}`;const len=A!=null&&B>A?Math.round((B-A)/(4*T)*100)/100:0;document.querySelectorAll("[data-n]").forEach(b=>b.classList.toggle("on",!!len&&+b.dataset.n==len))}
+function ui(){{const any=A!=null||B!=null;$("#cl").disabled=!any;$("#cl2").disabled=!any;
+ $("#setA").classList.toggle("on",A!=null);$("#setA").title=A==null?"Set loop start at playhead ( [ )":"Loop start "+fmt(A)+" · click to remove";
+ $("#setB").classList.toggle("on",B!=null);$("#setB").title=B==null?"Set loop end at playhead ( ] )":"Loop end "+fmt(B)+" · click to remove"}
+ $("#pp").innerHTML=playing?'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';$("#pp").setAttribute("aria-label",playing?"Pause":"Play");document.querySelectorAll("#lt,#lt2").forEach(b=>b.classList.toggle("on",!!loopOn));{const e=$("#lps");if(e){e.textContent=loopOn&&A!=null?"Looping":"Off";e.classList.toggle("ok",!!loopOn)}}
+ $("#ab").textContent=A==null&&B==null?"Not set":`A ${A==null?"–":fmt(A)} · B ${B==null?"–":fmt(B)}${loopOn?" · looping":""}`;const len=A!=null&&B>A?Math.round((B-A)/(4*T)*100)/100:0;document.querySelectorAll("[data-n]").forEach(b=>b.classList.toggle("on",!!len&&+b.dataset.n==len))}
 function rebase(){if(playing){off0=pos();t0=ctx.currentTime}}
 function setLoop(a,b,go=1){if(b<a)[a,b]=[b,a];if(b-a<.05)return;rebase();A=a;B=b;loopOn=1;if(go){const p=pos();if(p<A||p>=B)seek(A)}applyLoop();ui()}
 function clearLoop(){rebase();A=B=null;loopOn=0;applyLoop();ui()}
@@ -252,7 +303,7 @@ $("#ly").onclick=e=>{const w=e.target.closest(".w");if(!w){pop.style.display="no
  if(m){mk("pr",m[1]?m[0]+" · "+m[1]:m[0]);mk("pm",m[2]||"")}else{const q=w.dataset.o||t;mk("pr",q!=t?q:"");const d=document.createElement("div");d.className="pm";d.textContent="Looking up…";pop.append(d);gt(q).then(r=>{d.textContent=r.tr||"No result";if(r.bd){const b=document.createElement("div");b.className="pn";b.textContent=r.bd;d.after(b)}}).catch(()=>{d.textContent="Lookup needs internet (open the saved file locally)."})}
  if(l.e)mk("pl","“"+l.e+"”");if(l.n)mk("pn",l.n);
  const r=w.getBoundingClientRect();pop.style.display="block";pop.style.left=Math.min(r.left,innerWidth-260)+"px";pop.style.top=Math.min(r.bottom+8,innerHeight-220)+"px"};
-function tick(){requestAnimationFrame(tick);if(!buf&&!song)return;draw();{const f=L.find(x=>x.t!=null),k=$("#skp");k.style.display=f&&has()&&f.t+off-1>2&&pos()<f.t+off-1&&!skpX?"flex":"none"}$("#tm").textContent=fmt(pos())+" / "+fmt(dur());
+function tick(){requestAnimationFrame(tick);if(!buf&&!song)return;draw();{const f=L.find(x=>x.t!=null),k=$("#skp");k.style.display=f&&has()&&f.t+off-1>2&&pos()<f.t+off-1&&!skpX?"flex":"none"}updBar();
  const p=pos();if(isYT()&&playing&&loopOn&&A!=null&&B>A&&p>=B){play(A);return}let c=-1;for(let i=0;i<L.length;i++){if(L[i].t+off<=p)c=i;else break}
  if(c!=cur){cur=c;document.querySelectorAll(".l").forEach(e=>e.classList.toggle("on",+e.dataset.i==c));const e=document.querySelector(".l.on");if(e&&c>=0)e.scrollIntoView({block:"center",behavior:"smooth"})}}
 tick();
@@ -286,7 +337,7 @@ async function lib(){const a=((await idb("all"))||[]).sort((x,y)=>y.at-x.at),q=(
  $("#ed").textContent=editM?"Done":"Edit";$("#del").style.display=editM?"inline-block":"none";$("#ren").style.display=editM?"inline-block":"none";$("#del").textContent=`Delete (${sel.size})`}
 async function openSong(s){ens();song=s;rcA("s:"+s.id);go("p");
  {const bad=(s.lines||[]).some((x,i,a)=>!x||Array.isArray(x)||x.o==null||typeof x.t!="number"||(i&&a[i-1]&&x.t<a[i-1].t))||(s.loops||[]).some(x=>typeof x.start!="number"||typeof x.end!="number");s.lines=normLines(s.lines);s.loops=normLoops(s.loops);if(bad)idb("put",s)}
- L=s.lines;off=s.off||0;showOff();kill();playing=0;off0=0;A=B=null;loopOn=0;buf=null;peaks=[];ytStop();$("#svb").style.display=s._tmp?"":"none";
+ L=s.lines;off=s.off||0;showOff();kill();playing=0;off0=0;A=B=null;loopOn=0;buf=null;peaks=[];ytStop();svbSync();
  if(s.audio){try{await ctx.resume();buf=await ctx.decodeAudioData(await s.audio.arrayBuffer());analyze();if(s.T){T=s.T;b0=s.b0;$("#bpm").value=(60/T).toFixed(1)}else essBeat(buf)}catch(e){alert("Couldn’t decode that audio file.")}}else if(s.yt)await ytLoad(s.yt);ytBox();if(!s.audio&&!s.yt)autoVideo(s);
  skpX=0;vs=0;vl=Math.min(dur()||1,30);$("#tt").textContent=s.title;$("#ar").textContent=s.artist||"";$("#bt").textContent=s.title;$("#ba").textContent=s.artist||"";$("#bc").style.backgroundImage=s.cover?`url(${s.cover})`:"";$("#bar").classList.add("on");document.body.classList.add("hb");
  const pl=$("#pl");pl.innerHTML='<option value="">Pack loops</option>';(s.loops||[]).forEach((l,i)=>pl.add(new Option(l.name||"Loop "+(i+1),i)));
@@ -392,6 +443,20 @@ const findVideo=s=>{const k=ytKey();return k?ytFind(s,k).catch(()=>pipedFind(s))
 async function autoVideo(s){if(FILE||s.audio||s.yt)return;$("#ytn b").textContent="Finding a video…";const ids=await findVideo(s).catch(()=>[]);if(song!==s)return;
  $("#ytn b").textContent="No video for this song yet";if(!ids.length||s.yt)return;s.yt=ids[0];s.ytAlt=ids;idb("put",s);ytBox();await ytLoad(s.yt)}
 
+/* ---------- Bottom player bar ---------- */
+function updBar(){const D=dur(),p=pos(),pc=D?Math.min(100,p/D*100):0;$("#tm0").textContent=fmt(p);$("#tm1").textContent=fmt(D);if(!pgDrag)$("#pgf").style.width=pc+"%";
+ const l=$("#pgl");if(D&&A!=null&&B!=null&&B>A){l.style.display="block";l.style.left=A/D*100+"%";l.style.width=(B-A)/D*100+"%";l.classList.toggle("on",!!loopOn)}else l.style.display="none"}
+let pgDrag=0;{const pg=$("#pg"),fr=e=>{const r=pg.getBoundingClientRect();return Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))};
+ pg.onpointerdown=e=>{if(!has())return;pg.setPointerCapture(e.pointerId);pgDrag=1;$("#pgf").style.width=fr(e)*100+"%"};
+ pg.onpointermove=e=>{if(pgDrag)$("#pgf").style.width=fr(e)*100+"%"};
+ pg.onpointerup=e=>{if(!pgDrag)return;pgDrag=0;seek(fr(e)*dur())}}
+$("#bk").onclick=()=>has()&&seek(pos()-5);$("#fw").onclick=()=>has()&&seek(pos()+5);
+{const c=$("#spc");["0.5","0.75","0.9","1","1.1","1.25"].forEach(v=>{const b=document.createElement("button");b.className="b";b.textContent=v+"×";b.dataset.r=v;b.onclick=()=>{$("#sp").value=v;$("#sp").onchange({target:$("#sp")});spSync()};c.append(b)})}
+const spSync=()=>document.querySelectorAll("#spc .b").forEach(b=>b.classList.toggle("on",b.dataset.r==$("#sp").value));spSync();$("#sp").addEventListener("change",spSync);
+/* phones: tuck the less-used top-bar controls into the ⋯ menu */
+{const mq=matchMedia("(max-width:760px)"),ids=["#ofw","#fm","#fp","#bgm","#ntb"],fit=()=>{const box=$("#cfgx"),top=$("#top"),ref=$("#cfb");ids.forEach(q=>{const e=$(q);if(mq.matches)box.append(e);else top.insertBefore(e,ref)});ref.textContent=mq.matches?"⋯":"Configure";ref.setAttribute("aria-label","More")};mq.addEventListener("change",fit);fit()}
+$("#ntb").addEventListener("click",()=>{$("#cfg").style.display="none"});
+
 /* ---------- Lyrics-page background ---------- */
 let bgM=ls_("leyu_bg")||"sh",ytTap=0;
 const inPlayer=()=>$("#player").classList.contains("show");
@@ -460,7 +525,9 @@ async function openOnline(it){const ex=((await idb("all"))||[]).find(s=>s.lrclib
  const s={id:Date.now(),at:Date.now(),_tmp:1,lrclib:it.id,title:it.trackName||"Untitled",artist:it.artistName||"",album:it.albumName||"",dur:it.duration||0,lines:parse(it.syncedLyrics||""),grammar:[],loops:[],cover:it._cover||""};
  const g=lg(s);s.lang=g=="oth"?"":g;$("#dst").textContent="Opening “"+s.title+"”…";
  s.cover=s.cover||await itCover(s).catch(()=>"")||"";$("#dst").textContent="";openSong(s)}
-$("#svb").onclick=async()=>{if(!song)return;delete song._tmp;song.at=Date.now();await idb("put",song);$("#svb").style.display="none";lib()};
+/* Save button always shows the song's state: "＋ Save to library" or "✓ In library" */
+function svbSync(){const b=$("#svb");if(!song){b.style.display="none";return}b.style.display="";const t=!!song._tmp;b.textContent=t?"＋ Save to library":"✓ In library";b.classList.toggle("on",t);b.disabled=!t;b.title=t?"Keep this song in your library":"This song is in your library"}
+$("#svb").onclick=async()=>{if(!song||!song._tmp)return;delete song._tmp;song.at=Date.now();await idb("put",song);svbSync();lib()};
 const tab=v=>{$("#libv").hidden=v!="lib";$("#dscv").hidden=v!="dsc";document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));ls_("leyu_tab",v);if(v=="dsc")setTimeout(()=>$("#dq").focus(),0)};
 $("#tabs").onclick=e=>{const b=e.target.closest("button");b&&tab(b.dataset.v)};tab(ls_("leyu_tab")=="dsc"?"dsc":"lib");
 $("#dgo").onclick=()=>dSearch($("#dq").value);$("#dq").onkeydown=e=>{if(e.key=="Enter")dSearch($("#dq").value)};
@@ -513,7 +580,7 @@ async function essBeat(b){const bp=$("#bpm");bp.placeholder="detecting…";try{c
  const r=ess.RhythmExtractor2013(ess.arrayToVector(d),208,"multifeature",40),tk=ess.vectorToArray(r.ticks);if(b!==buf||tk.length<8)return;
  const df=[];for(let i=1;i<tk.length;i++)df.push(tk[i]-tk[i-1]);df.sort((x,y)=>x-y);const Tm=df[df.length>>1];
  const ph=tk.map(t=>t-Math.round((t-tk[0])/Tm)*Tm).sort((x,y)=>x-y);T=Tm;b0=((ph[ph.length>>1]%T)+T)%T;bp.value=(60/T).toFixed(1);bp.placeholder="BPM";sv()}catch(e){bp.placeholder="BPM"}}
-$("#ext").onclick=()=>{if(song)go("p")};$("#lcb").onclick=()=>{const q=$("#lpn");q.style.display=q.style.display=="block"?"none":"block"};
+$("#ext").onclick=()=>{if(!song)return;if($("#player").classList.contains("show")){go("h");lib()}else go("p")};$("#lcb").onclick=()=>{const q=$("#lpn");q.style.display=q.style.display=="block"?"none":"block"};
 $("#lt2").onclick=()=>$("#lt").click();
 $("#bkp").onclick=async()=>{const all=await idb("all");if(!all||!all.length)return alert("Library is empty.");const bl=[],meta=all.map(s=>{const c={...s};for(const k in c)if(c[k] instanceof Blob){bl.push(c[k]);c[k]={__blob:bl.length-1}}return c});const hd=new TextEncoder().encode(JSON.stringify({v:1,songs:meta,sizes:bl.map(b=>b.size),types:bl.map(b=>b.type)})),n=new Uint8Array(4);new DataView(n.buffer).setUint32(0,hd.length);const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([n,hd,...bl]));a.download="LeYu-backup-"+new Date().toISOString().slice(0,10)+".leyubackup";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
 $("#rst").onclick=()=>$("#rsf").click();
