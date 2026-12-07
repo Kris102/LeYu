@@ -332,7 +332,7 @@ addEventListener("pointerdown",e=>{const t=e.target;if(!t.closest)return;if(!t.c
 
 /* ---------- Online: YouTube player ---------- */
 const FILE=location.protocol=="file:";
-if(FILE){$("#ytn").innerHTML='<b>Online playback is off</b><span class="sub">You opened LeYu as a file, and YouTube refuses to play videos there. Open LeYu from its web address instead (your GitHub Pages link, or http://localhost:8431/LeYu.html on this Mac).</span>';$("#dst").textContent="Searching works here, but songs only play when LeYu is opened from its web address, not as a file."}
+if(FILE){$("#ytn b").textContent="Online playback is off";$("#ytn .sub").textContent="You opened LeYu as a file, and YouTube refuses to play videos there. Open it from its web address instead: https://kris102.github.io/LeYu/";$("#ytn .row").style.display="none";$("#dst").textContent="Searching works here, but songs only play when LeYu is opened from its web address, not as a file."}
 new ResizeObserver(()=>document.documentElement.style.setProperty("--barh",$("#bar").offsetHeight+"px")).observe($("#bar"));
 function loadYTApi(){return ytApi||(ytApi=new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();ok()};
  const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=()=>{ytApi=null;no(new Error("offline"))};document.head.append(s)}))}
