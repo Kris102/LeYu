@@ -125,7 +125,7 @@ select.b,input.b{outline:0}select option{background:#222}
 <span class="full"><button class="b" id="lt">Loop</button><button class="b" id="cl">✕ Stop loop</button><button class="b" id="lcb">Loop controls</button><button class="b" id="setA" title="Set loop start at playhead ( [ )">[ A</button><button class="b" id="setB" title="Set loop end at playhead ( ] )">B ]</button><span class="t" id="ab" style="min-width:110px"></span><select class="b" id="pl"><option value="">Pack loops</option></select>
 BPM <input class="b" id="bpm" type="number" step=".1"><button class="b" id="db" title="Mark current position as bar 1">Set downbeat</button></span>
 <span class="sp"></span><span id="spi" title="Speed"></span><select class="b" id="sp"><option>0.5</option><option>0.75</option><option>0.9</option><option selected>1</option><option>1.1</option><option>1.25</option></select><button class="b ic" id="mu" title="Mute"></button><input type="range" id="vol" min="0" max="1" step=".01" value="1"></div></div>
-<div id="pop" class="g"></div><div id="ytw"><div id="ytv"><div id="ytp"></div></div><div id="ytn"><b>No video for this song yet</b><span class="sub">Paste its YouTube link, or add a YouTube key in Discover so videos are found automatically.</span><div class="row"><button class="b on" id="ytl">Paste link</button><a class="b" id="yts" target="_blank" rel="noopener">Search YouTube ↗</a></div></div><button class="b" id="ytm" title="Shrink video">⤡</button></div>
+<div id="pop" class="g"></div><div id="ytw"><div id="ytv"><div id="ytp"></div></div><div id="ytn"><b>No video for this song yet</b><span class="sub">LeYu couldn’t find one automatically. Paste its YouTube link, or add a YouTube key in Discover for more reliable matching.</span><div class="row"><button class="b on" id="ytl">Paste link</button><a class="b" id="yts" target="_blank" rel="noopener">Search YouTube ↗</a></div></div><button class="b" id="ytm" title="Shrink video">⤡</button></div>
 <input type="file" id="fa" multiple hidden accept="audio/*,.lyu,.lrc,.txt,image/*"><div id="nt" class="g"></div><div id="cfg" class="g"><button class="b" id="ce">Edit title / artist</button><button class="b" id="cle">Edit lyrics (original / romanization / translation)</button><button class="b" id="cy">Change YouTube video</button><button class="b" id="cc">Change album cover</button><button class="b" id="ca">Replace audio file</button><button class="b" id="cr">Replace lyrics (.lrc / .lyu)</button></div>
 <input type="file" id="f1" hidden accept="audio/*,.m4a,.aac,.wav,.mp3,.flac"><input type="file" id="f2" hidden accept=".lrc,.lyu,.txt"><input type="file" id="f3" hidden accept="image/*">
 <div id="lpn" class="g"><div class="hd" style="margin:0 0 6px"><h3 style="margin:0">Loop controls</h3><button class="b" id="lpx">✕</button></div>
@@ -269,7 +269,7 @@ async function lib(){const a=((await idb("all"))||[]).sort((x,y)=>y.at-x.at),q=(
 async function openSong(s){ens();song=s;rcA("s:"+s.id);go("p");
  {const bad=(s.lines||[]).some((x,i,a)=>!x||Array.isArray(x)||x.o==null||typeof x.t!="number"||(i&&a[i-1]&&x.t<a[i-1].t))||(s.loops||[]).some(x=>typeof x.start!="number"||typeof x.end!="number");s.lines=normLines(s.lines);s.loops=normLoops(s.loops);if(bad)idb("put",s)}
  L=s.lines;off=s.off||0;showOff();kill();playing=0;off0=0;A=B=null;loopOn=0;buf=null;peaks=[];ytStop();$("#svb").style.display=s._tmp?"":"none";
- if(s.audio){try{await ctx.resume();buf=await ctx.decodeAudioData(await s.audio.arrayBuffer());analyze();if(s.T){T=s.T;b0=s.b0;$("#bpm").value=(60/T).toFixed(1)}else essBeat(buf)}catch(e){alert("Couldn’t decode that audio file.")}}else if(s.yt)await ytLoad(s.yt);ytBox();
+ if(s.audio){try{await ctx.resume();buf=await ctx.decodeAudioData(await s.audio.arrayBuffer());analyze();if(s.T){T=s.T;b0=s.b0;$("#bpm").value=(60/T).toFixed(1)}else essBeat(buf)}catch(e){alert("Couldn’t decode that audio file.")}}else if(s.yt)await ytLoad(s.yt);ytBox();if(!s.audio&&!s.yt)autoVideo(s);
  skpX=0;vs=0;vl=Math.min(dur()||1,30);$("#tt").textContent=s.title;$("#ar").textContent=s.artist||"";$("#bt").textContent=s.title;$("#ba").textContent=s.artist||"";$("#bc").style.backgroundImage=s.cover?`url(${s.cover})`:"";$("#bar").classList.add("on");document.body.classList.add("hb");
  const pl=$("#pl");pl.innerHTML='<option value="">Pack loops</option>';(s.loops||[]).forEach((l,i)=>pl.add(new Option(l.name||"Loop "+(i+1),i)));
  notes();
@@ -362,8 +362,17 @@ async function ytFind(s,k){const q=((s.artist||"")+" "+(s.title||"")).trim(),K="
  const r=await(await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=8&q="+encodeURIComponent(q+" audio")+K)).json();if(r.error)throw new Error(r.error.message);
  const ids=(r.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean);if(!ids.length)return[];
  const d=await(await fetch("https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id="+ids.join(",")+K)).json(),du={};(d.items||[]).forEach(x=>du[x.id]=isoD(x.contentDetails&&x.contentDetails.duration));
- /* prefer uploads whose length matches the lyrics' timing (within 3 s), keeping YouTube's ranking */
- return ids.map((id,i)=>({id,i,dd:s.dur&&du[id]?Math.abs(du[id]-s.dur):99})).sort((a,b)=>((a.dd>3)-(b.dd>3))||(a.dd>3?a.dd-b.dd:a.i-b.i)).map(x=>x.id)}
+ return rankV(ids.map(id=>({id,d:du[id]})),s)}
+/* prefer uploads whose length matches the lyrics' timing (within 3 s), keeping the search ranking */
+const rankV=(v,s)=>v.map((x,i)=>({id:x.id,i,dd:s.dur&&x.d?Math.abs(x.d-s.dur):99})).sort((a,b)=>((a.dd>3)-(b.dd>3))||(a.dd>3?a.dd-b.dd:a.i-b.i)).map(x=>x.id);
+/* No key: search through a community "Piped" server (free, no key, may go down) */
+const PIPED=["https://api.piped.private.coffee","https://pipedapi.kavin.rocks"];
+async function pipedFind(s){const q=((s.artist||"")+" "+(s.title||"")).trim()+" audio";
+ for(const b of PIPED){try{const r=await fetch(b+"/search?filter=videos&q="+encodeURIComponent(q));if(!r.ok)continue;const j=await r.json();
+  const v=(j.items||[]).map(x=>({id:(String(x.url||"").match(/v=([\w-]{11})/)||[])[1],d:x.duration})).filter(x=>x.id&&x.d>0).slice(0,8);if(v.length)return rankV(v,s)}catch(e){}}return[]}
+const findVideo=s=>{const k=ytKey();return k?ytFind(s,k).catch(()=>pipedFind(s)):pipedFind(s)};
+async function autoVideo(s){if(FILE||s.audio||s.yt)return;$("#ytn b").textContent="Finding a video…";const ids=await findVideo(s).catch(()=>[]);if(song!==s)return;
+ $("#ytn b").textContent="No video for this song yet";if(!ids.length||s.yt)return;s.yt=ids[0];s.ytAlt=ids;idb("put",s);ytBox();await ytLoad(s.yt)}
 
 /* ---------- Online: Discover (LRCLIB lyrics + iTunes covers) ---------- */
 const nrm=s=>String(s||"").toLowerCase().replace(/\(.*?\)|\[.*?\]|（.*?）/g,"").replace(/[\s\p{P}\p{S}]/gu,"");
@@ -387,9 +396,8 @@ async function dSearch(q){q=(q||"").trim();if(!q)return;$("#dq").value=q;const i
  try{const res=await itSearch(q,ctry(q));if(id!=dN)return;its.forEach(it=>{const m=itMatch(res,it.trackName,it.artistName);if(m){it._cover=art(m.artworkUrl100);it._el.textContent="";it._el.style.background="";it._el.style.backgroundImage=`url(${it._cover})`}})}catch(e){}}
 async function openOnline(it){const ex=((await idb("all"))||[]).find(s=>s.lrclib==it.id);if(ex)return openSong(ex);
  const s={id:Date.now(),at:Date.now(),_tmp:1,lrclib:it.id,title:it.trackName||"Untitled",artist:it.artistName||"",album:it.albumName||"",dur:it.duration||0,lines:parse(it.syncedLyrics||""),grammar:[],loops:[],cover:it._cover||""};
- const g=lg(s);s.lang=g=="oth"?"":g;$("#dst").textContent="Opening “"+s.title+"”…";const k=ytKey();
- const[cv,yt]=await Promise.all([s.cover||itCover(s).catch(()=>""),k?ytFind(s,k).catch(e=>{alert("YouTube search failed: "+e.message+"\nYou can still paste a link.");return[]}):[]]);
- s.cover=cv||"";if(yt.length){s.yt=yt[0];s.ytAlt=yt}$("#dst").textContent="";openSong(s)}
+ const g=lg(s);s.lang=g=="oth"?"":g;$("#dst").textContent="Opening “"+s.title+"”…";
+ s.cover=s.cover||await itCover(s).catch(()=>"")||"";$("#dst").textContent="";openSong(s)}
 $("#svb").onclick=async()=>{if(!song)return;delete song._tmp;song.at=Date.now();await idb("put",song);$("#svb").style.display="none";lib()};
 const tab=v=>{$("#libv").hidden=v!="lib";$("#dscv").hidden=v!="dsc";document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));ls_("leyu_tab",v);if(v=="dsc")setTimeout(()=>$("#dq").focus(),0)};
 $("#tabs").onclick=e=>{const b=e.target.closest("button");b&&tab(b.dataset.v)};tab(ls_("leyu_tab")=="dsc"?"dsc":"lib");
