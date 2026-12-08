@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kris102.github.io/LeYu/og.png">
 <script defer src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="14" fill="%23000"/%3E%3Cg transform="translate%288 8%29 scale%282%29"%3E%3Cpath fill="%23fff" fill-rule="evenodd" d="M12 2.5c5.5 0 9.5 3.9 9.5 8.9s-4 8.9-9.5 8.9c-1.2 0-2.4-.2-3.5-.6L3.5 21.5l1.3-4.2C3.3 15.7 2.5 13.7 2.5 11.4 2.5 6.4 6.5 2.5 12 2.5zM7.2 9.9v3h1.6v-3zM9.9 8.4v6h1.6v-6zM12.6 7.4v8h1.6v-8zM15.3 8.9v5h1.6v-5z"/%3E%3C/g%3E%3C/svg%3E"><style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffb3d1%22/%3E%3Cstop offset=%221%22 stop-color=%22%23b9a6ff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22url%28%23g%29%22/%3E%3Cpath fill=%22%23fff%22 d=%22M31 11c11.6 0 20 7.6 20 17.4S42.6 45.8 31 45.8c-2.4 0-4.7-.3-6.8-1L15 50.5l2.6-8.2C13.8 39.2 11 34.1 11 28.4 11 18.6 19.4 11 31 11z%22/%3E%3Ccircle cx=%2224%22 cy=%2227%22 r=%222.9%22 fill=%22%233b2a4a%22/%3E%3Ccircle cx=%2238%22 cy=%2227%22 r=%222.9%22 fill=%22%233b2a4a%22/%3E%3Ccircle cx=%2225%22 cy=%2226%22 r=%22.9%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2239%22 cy=%2226%22 r=%22.9%22 fill=%22%23fff%22/%3E%3Cellipse cx=%2219.5%22 cy=%2233%22 rx=%223.2%22 ry=%222%22 fill=%22%23ff8fb8%22 opacity=%22.75%22/%3E%3Cellipse cx=%2242.5%22 cy=%2233%22 rx=%223.2%22 ry=%222%22 fill=%22%23ff8fb8%22 opacity=%22.75%22/%3E%3Cpath d=%22M27.5 33.2q3.5 3.4 7 0%22 fill=%22none%22 stroke=%22%233b2a4a%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22%23fff%22%3E%3Cellipse cx=%2253%22 cy=%2218.5%22 rx=%223.4%22 ry=%222.6%22 transform=%22rotate%28-20 53 18.5%29%22/%3E%3Crect x=%2255.3%22 y=%226.5%22 width=%221.8%22 height=%2212%22 rx=%22.9%22/%3E%3Cpath d=%22M56.5 6.5c2.6 1 4.6 2.8 3.8 6.2-.8-1.8-2.2-2.8-3.8-3.1z%22/%3E%3C/g%3E%3C/svg%3E"><style>
 :root{color-scheme:dark;--bg:#0d0d0d;--fg:#f5f5f7;--dim:rgba(245,245,247,.45);--ac:#5B9BF6;--g:rgba(255,255,255,.07);--gb:rgba(255,255,255,.13)}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--bg);color:var(--fg);font:15px "Euclid Flex","Euclid Circular B",-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Noto Sans KR","Noto Sans SC",system-ui,sans-serif;overflow:hidden}
@@ -294,7 +294,9 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 @media(max-width:760px){.srh{font-size:32px;margin:4px 0 14px}.brw{grid-template-columns:1fr 1fr;gap:10px}.bc{height:110px;padding:12px}.bc b{font-size:16px;max-width:70%}.bc small{display:none}.bc i{width:84px;height:84px}#hm.sv #dsw,#hm.sv #dkey{display:none}}
 
 /* ===== Karaoke (word-by-word) ===== */
-.l.kar.on .kc{opacity:.38;transition:opacity .1s linear}.l.kar.on .kc.ks{opacity:1;text-shadow:0 0 18px rgba(255,255,255,.28)}.l .kc{font-style:normal}
+.l.kar.on .kc{opacity:var(--ko,.38);transition:opacity .1s linear}.l.kar.on .kc.ks{opacity:1;text-shadow:0 0 18px rgba(255,255,255,.28)}
+/* iPhone Safari often skips repainting opacity on inline text inside a scaled line: fill with colour instead */
+@supports (color:color-mix(in srgb,red 50%,transparent)){.l.kar.on .c-o{--kon:#fff}.l.kar.on .c-r{--kon:#8fb8ff}body.adp .l.kar.on .c-o{--kon:var(--ly-on)}body.adp .l.kar.on .c-r{--kon:var(--ly-r)}.l.kar.on .kc{opacity:1;color:color-mix(in srgb,var(--kon) calc(var(--ko,.38)*100%),transparent);transition:color .1s linear}.l.kar.on .kc.ks{color:var(--kon)}}.l .kc{font-style:normal}
 /* ===== Lyrics source pill + panel ===== */
 #lsp{position:fixed;left:18px;bottom:calc(var(--barh,90px) + 14px);z-index:40;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12px;color:rgba(255,255,255,.85);cursor:pointer;background:rgba(20,20,20,.55)!important;max-width:calc(100vw - 36px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lsp[hidden]{display:none}
 #lsm{position:fixed;left:18px;bottom:calc(var(--barh,90px) + 52px);z-index:46;width:min(360px,calc(100vw - 24px));max-height:min(72vh,620px);overflow:auto;display:none;flex-direction:column;border-radius:18px;background:rgba(14,14,14,.95)!important;padding:4px 0}
@@ -652,10 +654,10 @@ function kz(el){const out=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEX
  ns.forEach(n=>{const f=document.createDocumentFragment();for(const ch of n.data){if(/\s/.test(ch)){f.append(ch);continue}const i=document.createElement("i");i.className="kc";i.textContent=ch;f.append(i);out.push(i)}n.replaceWith(f)});return out}
 let kL=null;
 function kUp(p){const l=L[cur],e=cur>=0&&l&&l.k?document.querySelector('.l[data-i="'+cur+'"]'):null;
- if(kL&&kL!==e){(kL._k||[]).forEach(S=>S.forEach(x=>{x.className="kc";x.style.opacity=""}));kL._kn=null}kL=e;if(!e||!e._k)return;
+ if(kL&&kL!==e){(kL._k||[]).forEach(S=>S.forEach(x=>{x.className="kc";x.style.removeProperty("--ko")}));kL._kn=null}kL=e;if(!e||!e._k)return;
  const q=p-off;let sung=0,tot=0;for(const[a,b,i,j]of l.k){const n=j-i;tot+=n;sung+=q>=b?n:q>a&&b>a?n*(q-a)/(b-a):0}
  const f=tot?sung/tot:0;if(e._kn===f)return;e._kn=f;
- e._k.forEach(S=>{const n=f*S.length,fl=Math.floor(n);S.forEach((x,i)=>{if(i<fl){if(x.className!="kc ks"){x.className="kc ks";x.style.opacity=""}}else if(i==fl&&n>fl){x.className="kc";x.style.opacity=(.38+.62*(n-fl)).toFixed(2)}else if(x.className!="kc"||x.style.opacity){x.className="kc";x.style.opacity=""}})})}
+ e._k.forEach(S=>{const n=f*S.length,fl=Math.floor(n);S.forEach((x,i)=>{if(i<fl){if(x.className!="kc ks"){x.className="kc ks";x.style.removeProperty("--ko")}}else if(i==fl&&n>fl){x.className="kc";x.style.setProperty("--ko",(.38+.62*(n-fl)).toFixed(2))}else if(x.className!="kc"||x.style.length){x.className="kc";x.style.removeProperty("--ko")}})})}
 const shrink=f=>new Promise(r=>{const fr=new FileReader;fr.onload=()=>{const i=new Image;i.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,400/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.85))};i.src=fr.result};fr.readAsDataURL(f)});
 async function meta(f){const u=new Uint8Array(await f.arrayBuffer()),dv=new DataView(u.buffer);
  const at=k=>{for(let i=4;i<u.length-24;i++)if(u[i]==k[0]&&u[i+1]==k[1]&&u[i+2]==k[2]&&u[i+3]==k[3]&&u[i+8]==100&&u[i+9]==97&&u[i+10]==116&&u[i+11]==97)return u.subarray(i+20,i+4+dv.getUint32(i+4))},
@@ -904,7 +906,8 @@ async function xRender(){document.querySelectorAll("#xl button").forEach(b=>b.cl
   hero.querySelector(".xhc").onclick=hero.querySelector(".xplay").onclick=()=>xOpen(top,hero);if(top.cover)palette(top.cover,0).then(p=>{const c=p&&(p.acc||p.hi);if(c&&$("#libv").hidden&&!$("#hm").classList.contains("sv"))$("#hm").style.setProperty("--amb",`rgb(${c.map(Math.round).join(",")})`)})}
  xRow(sec,"Trending now",tr.slice(1),(it,i)=>xCard(it,i+2),"xtr");
  xRow(sec,"Artists",d.artists||[],a=>{const c=document.createElement("button");c.className="xa";c.innerHTML='<div class="xi"></div><b></b>';xCover(c.firstChild,a.pic,a.name.length*7,a.name);c.querySelector("b").textContent=a.name;c.title=a.en;c.onclick=()=>xArtist(a);return c},"xar");
- xRow(sec,"Start here · classics",d.classics||[],it=>xCard(it))}
+ xRow(sec,"Start here · classics",d.classics||[],it=>xCard(it));
+ if(d.special)xRow(sec,d.special.title,d.special.items||[],it=>xCard(it))}
 async function xOpen(it,el){if(el)el.classList.add("ld");try{const ex=((await idb("all"))||[]).find(s=>s.lrclib==it.lrclib);if(ex){openSong(ex);return}
   const r=await(await fetch("https://lrclib.net/api/get/"+it.lrclib)).json();if(!r||!r.syncedLyrics)throw 0;
   await openOnline({id:it.lrclib,trackName:it.title,artistName:it.artist,albumName:r.albumName||"",duration:r.duration||it.dur||0,syncedLyrics:r.syncedLyrics,_cover:it.cover||""})}
