@@ -459,6 +459,47 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 @media(max-width:560px){#anb{flex-direction:column;align-items:stretch}#anb div{justify-content:flex-end}}
 #pvm{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
 .pvc{background:#1c1c1c;border-radius:20px;padding:24px;max-width:520px;max-height:85vh;overflow:auto;font-size:14px;line-height:1.55;box-shadow:0 20px 60px rgba(0,0,0,.6)}.pvc h2{margin:0 0 12px}.pvc p{margin:0 0 12px;color:rgba(255,255,255,.85)}.pvc .sub{font-size:12.5px}
+
+/* ===== Anime hero v2: halftone background, giant title, pop-out character (Roshidere / Bocchi-style) ===== */
+.wh.wha{overflow:visible;height:clamp(340px,36vw,430px);margin-top:70px;background:none}
+.wha .whin{position:absolute;inset:0;border-radius:28px;overflow:hidden;isolation:isolate;background:#e9c8f3}
+.wha .whbg{position:absolute;inset:0;background:url("img/anime-bg.webp") center/cover;opacity:.95}
+.wha .whbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,235,247,.92) 0%,rgba(255,235,247,.65) 38%,rgba(255,235,247,0) 70%),linear-gradient(0deg,rgba(130,40,160,.25),transparent 40%)}
+.wha .whbig{position:absolute;right:-1%;top:4%;font-family:"Dela Gothic One",system-ui,sans-serif;font-size:clamp(90px,15vw,210px);line-height:.9;letter-spacing:-.02em;color:#fff;opacity:.88;text-shadow:0 10px 40px rgba(160,60,200,.25);white-space:nowrap;user-select:none}
+.wha .whai{position:absolute;right:12%;bottom:0;height:128%;max-height:560px;z-index:2;filter:drop-shadow(0 18px 30px rgba(90,20,120,.35));cursor:pointer;user-select:none;transition:transform .35s cubic-bezier(.2,.8,.3,1);transform-origin:bottom center}
+.wha .whai:hover{transform:translateY(-6px) rotate(-1deg)}
+.wha .wfx{z-index:3}
+.wha .wht{z-index:4;color:#3b1048;max-width:46%;padding:30px 32px}
+.wha .wht .wk{color:#b02a7a;letter-spacing:.25em;font-size:14px}
+.wha .wht h1{color:#fff;font-size:clamp(50px,6.4vw,84px);text-shadow:0 4px 0 #e0558f,0 0 1px #e0558f,0 14px 30px rgba(176,42,122,.35);-webkit-text-stroke:1px #e0558f}
+.wha .wht p{color:#5a2a66;text-shadow:none;font-weight:500}
+.wha .wht{top:0;display:flex;flex-direction:column;justify-content:flex-end}.wha .wchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}.wha .wchips::-webkit-scrollbar{display:none}.wha .wchips button{flex:none}
+.wha .wchips button{background:rgba(255,255,255,.7);border-color:rgba(224,85,143,.35);color:#7a1f5c}
+.wha .wchips button:hover{background:#fff}
+.wha .wpic.wstr{z-index:1;width:9%;aspect-ratio:3/4;border:4px solid #fff;border-radius:8px;box-shadow:0 10px 20px rgba(90,20,120,.25)}
+.wha .wpic.wstr.p0{right:2.2%;top:6%;transform:rotate(4deg)}.wha .wpic.wstr.p1{right:2.6%;top:37%;transform:rotate(-3deg)}.wha .wpic.wstr.p2{right:2%;top:68%;transform:rotate(3deg)}
+.wpick{position:absolute;right:13%;bottom:18px;z-index:5;width:240px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px;padding:10px 12px;box-shadow:0 12px 30px rgba(90,20,120,.2);cursor:pointer;color:#3b1048}
+.wpk{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b02a7a}
+.wpr{display:flex;align-items:center;gap:10px;margin-top:6px}.wpc{width:42px;height:42px;border-radius:8px;background:#ddd center/cover;flex:none}
+.wpt{min-width:0;flex:1}.wpt b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wpt span{font-size:12px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.wpr button{width:34px;height:34px;border-radius:50%;border:0;background:#2b0f3a;color:#fff;font-size:12px;flex:none;cursor:pointer}
+.wpb{height:3px;background:rgba(43,15,58,.12);border-radius:3px;margin-top:9px;overflow:hidden}.wpb i{display:block;height:100%;width:38%;background:#e0558f;border-radius:3px}
+.wpick.ld{opacity:.6}
+.wsun{box-shadow:inset 0 0 0 999px rgba(255,214,120,.35);transition:box-shadow .6s}
+.t-yourname{background:linear-gradient(180deg,#0f1a4a,#3a4fa5 50%,#f4a6c6 85%,#ffd5a8)}
+.t-aot{background:linear-gradient(135deg,#23211a,#4a3f2a 60%,#6b5a3a)}.t-aot h2{letter-spacing:.04em;text-transform:uppercase}
+.t-naruto{background:linear-gradient(135deg,#1b2550 0 55%,#f97316 55.2%)}
+.t-april{background:linear-gradient(135deg,#fde2ef,#cfeefc)}
+.t-violet{background:radial-gradient(circle at 85% 20%,rgba(232,200,110,.35),transparent 45%),linear-gradient(135deg,#0f3d36,#14524a)}.t-violet h2{color:#f3d98b}
+.t-shinkai{background:linear-gradient(180deg,#5b7fb8,#9cb9e0 55%,#ffd28a)}
+.t-oshinoko h2{text-shadow:0 0 18px #f472b6}
+@media(max-width:760px){
+ .wh.wha{height:500px;margin-top:40px}
+ .wha .whbig{font-size:92px;top:3%;right:auto;left:4%}
+ .wha .whai{height:76%;right:-4%;bottom:auto;top:-40px;-webkit-mask-image:linear-gradient(#000 72%,transparent 98%);mask-image:linear-gradient(#000 72%,transparent 98%)}
+ .wha .whbg::after{background:linear-gradient(0deg,rgba(255,235,247,.96) 0%,rgba(255,235,247,.85) 38%,rgba(255,235,247,0) 62%)}
+ .wha .wht{max-width:100%;padding:18px}.wha .wht::before{display:none}.wha .wht h1{font-size:48px}
+ .wha .wpic.wstr{display:none}.wpick{display:none}}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -1139,15 +1180,21 @@ accUI();if(FBC&&!FILE)setTimeout(fbInit,800);
    Each section has its own look, a background effect and a hidden easter egg (click the section). Typed eggs work on a keyboard. ===== */
 const WT={
  anime:{name:"Anime",kick:"アニメの世界",sub:"Openings, endings and movie songs. Every section hides a little magic, so click around.",fx:"petal",
-  hero:["img/anime-hero.webp","img/jjk.webp","img/frieren.webp","img/demonslayer.webp"],
-  s:{frieren:{c:["#e3f0f8","#8fb4cf"],ink:"#17324a",img:"img/frieren.webp",pos:"60% 18%",fx:"sparkle",egg:"flowers"},
-     demon:{c:["#2a0907","#b8360b"],ink:"#fff",img:"img/demonslayer.webp",pos:"50% 22%",fx:"ember",egg:"breath"},
+  hero:["img/frieren.webp","img/jjk.webp","img/oshinoko.webp"],
+  s:{ops:{c:["#0a0a0a","#1a1a1a"],ink:"#fff",egg:"hype"},
+     ghibli:{c:["#d4f0ff","#9acd5a"],ink:"#18300a",fx:"soot",egg:"soot"},
+     yourname:{c:["#16245e","#f4a6c6"],ink:"#fff",fx:"stars",egg:"comet"},
+     demon:{c:["#4a0b26","#b3134f"],ink:"#fff",img:"img/demonslayer.webp",pos:"40% 35%",fx:"ember",egg:"breath"},
+     oshinoko:{c:["#22062f","#9d174d"],ink:"#fff",img:"img/oshinoko.webp",pos:"50% 18%",fx:"sparkle",egg:"idol"},
+     frieren:{c:["#e3f0f8","#8fb4cf"],ink:"#17324a",img:"img/frieren.webp",pos:"60% 18%",fx:"sparkle",egg:"flowers"},
      jjk:{c:["#060a22","#3b30a8"],ink:"#fff",img:"img/jjk.webp",pos:"55% 35%",fx:"cursed",egg:"domain"},
+     aot:{c:["#23211a","#6b5a3a"],ink:"#f5efe0",egg:"sasageyo"},
+     naruto:{c:["#1b2550","#f97316"],ink:"#fff",egg:"ninja"},
+     april:{c:["#fde2ef","#9ad7f5"],ink:"#3b1630",fx:"petal",egg:"piano"},
+     violet:{c:["#0f3d36","#b8922a"],ink:"#fff8e7",fx:"sparkle",egg:"letter"},
      csm:{c:["#e3153f","#7a0f22"],ink:"#fff",img:"img/csm.webp",pos:"60% 15%",egg:"ink"},
      bocchi:{c:["#ffd9e6","#f58bb8"],ink:"#4a1030",egg:"shy"},
-     shinkai:{c:["#0f1d4a","#f0a7c8"],ink:"#fff",fx:"stars",egg:"comet"},
-     ghibli:{c:["#d4f0ff","#9acd5a"],ink:"#18300a",fx:"soot",egg:"soot"},
-     ops:{c:["#0a0a0a","#1a1a1a"],ink:"#fff",egg:"hype"},
+     shinkai:{c:["#5b7fb8","#ffd28a"],ink:"#fff",egg:"sunny"},
      tears:{c:["#fb923c","#4c1d95"],ink:"#fff",egg:"tissue"}}},
  kdrama:{name:"K-drama",kick:"드라마 속으로",sub:"Songs from the shows. It’s raining, so tap ☂ to close the umbrella. A few scenes have secrets.",fx:"rain",
   hero:["img/goblin.webp","img/kd-film.webp","img/kd-soft.webp","img/kd-night.webp","img/kd-dusk.webp"],
@@ -1180,7 +1227,12 @@ function wEgg(kind,b,e){track("egg_found",{egg:kind});const host=b||$("#wv .wh")
   case"shy":tmp("wshy",2400);wToast("Bocchi hid in a cardboard box… (｡•́︿•̀｡)");break;
   case"comet":one("wcomet","",2600);wToast("君の名は。 Your Name.");break;
   case"soot":burst(["●"],16,"soot");wToast("You scared the soot sprites!");break;
-  case"hype":tmp("wshake",700);wBig(host,"SASAGEYO!","");break;
+  case"hype":tmp("wshake",700);wBig(host,"神OP!!","God-tier opening");break;
+  case"sasageyo":tmp("wshake",900);wBig(host,"心臓を捧げよ！","Sasageyo!");break;
+  case"idol":burst(["⭐","✦","💜","🩷"],24);wToast("「嘘はとびきりの愛なんだよ」 Lies are the best kind of love ⭐");break;
+  case"piano":burst(["🎹","🎵","🎶","🌸"],18);wToast("Hikaru nara… 四月は君の嘘 🎹");break;
+  case"letter":burst(["✉️","💌","✒️"],14);wToast("I want to know what “I love you” means ✉️");break;
+  case"sunny":tmp("wsun",2200);wToast("☀️ The sunshine girl cleared the rain");break;
   case"tissue":burst(["💧"],10);wToast("🤧 Here, take a tissue.");break;
   case"snow":wFx(host.querySelector(".wfx"),"snow",36);wToast("첫눈이 오면… When the first snow falls ❄️");break;
   case"vhs":host.classList.toggle("wvhs");if(host.classList.contains("wvhs"))wToast("▶ PLAY · 1988, 쌍문동");break;
@@ -1197,10 +1249,14 @@ function wEgg(kind,b,e){track("egg_found",{egg:kind});const host=b||$("#wv .wh")
 async function wRender(k){const T=WT[k],v=$("#wv");if(!T)return;track("world_view",{world:k});wFont();const all=await xLoad(),secs=((all.worlds||{})[k]||[]).filter(S=>S.items&&S.items.length);
  v.className="wv-"+k;v.innerHTML="";$("#hm").scrollTop=0;
  const h=document.createElement("div");h.className="wh";h.innerHTML='<div class="whc"></div><div class="wfx"></div><div class="wht"><span class="wk"></span><h1></h1><p></p><div class="wchips"></div></div>';
+ if(k=="anime"){h.className="wh wha";h.innerHTML='<div class="whin"><div class="whbg"></div><div class="whbig" aria-hidden="true">ANIME</div><div class="whc"></div><div class="wfx"></div></div><img class="whai" src="img/ai-hoshino.webp" alt="" draggable="false"><div class="wht"><span class="wk"></span><h1></h1><p></p><div class="wchips"></div></div><div class="wpick"></div>';
+  const pool=secs.flatMap(S=>S.items),it=pool.length?pool[Math.floor(Date.now()/864e5)%pool.length]:null,pk=h.querySelector(".wpick");
+  if(it){pk.innerHTML='<span class="wpk">Today’s pick</span><div class="wpr"><div class="wpc"></div><div class="wpt"><b></b><span></span></div><button aria-label="Play">▶</button></div><div class="wpb"><i></i></div>';pk.querySelector(".wpc").style.backgroundImage=it.cover?`url("${it.cover}")`:"";pk.querySelector("b").textContent=it.title;pk.querySelector(".wpt span").textContent=it.artist;pk.onclick=()=>xOpen(it,pk)}else pk.remove();
+  h.querySelector(".whai").onclick=e=>wEgg("idol",h,e)}
  h.querySelector(".wk").textContent=T.kick;h.querySelector("h1").textContent=T.name;h.querySelector("p").textContent=T.sub;
- T.hero.forEach((u,i)=>{const d=document.createElement("div");d.className="wpic p"+i;d.style.backgroundImage=`url("${u}")`;h.querySelector(".whc").append(d)});
+ T.hero.forEach((u,i)=>{const d=document.createElement("div");d.className="wpic p"+i+(k=="anime"?" wstr":"");d.style.backgroundImage=`url("${u}")`;h.querySelector(".whc").append(d)});
  secs.forEach(S=>{const c=document.createElement("button");c.textContent=S.title;c.onclick=()=>$("#wb-"+S.k).scrollIntoView({behavior:"smooth",block:"start"});h.querySelector(".wchips").append(c)});
- const fx=h.querySelector(".wfx");wFx(fx,T.fx,k=="anime"?26:1);
+ const fx=h.querySelector(".wfx");wFx(fx,T.fx,k=="anime"?22:1);if(k=="anime")wFx(fx,"sparkle",18);
  if(k=="kdrama"){const u=document.createElement("button");u.className="wumb";u.textContent="☂";u.title="Rain on / off";u.onclick=()=>{const r=fx.querySelector(".frain");if(r){r.remove();u.textContent="☔";wToast("The rain stopped. 비가 그쳤어요")}else{wFx(fx,"rain",1);u.textContent="☂"}};h.append(u)}
  h.querySelector("h1").onclick=()=>{if(++wTitleN%5==0){document.body.classList.toggle("kawaii");wToast(document.body.classList.contains("kawaii")?"✧ Kawaii mode on ✧ (move your mouse)":"Kawaii mode off")}};
  fx.addEventListener("click",e=>{const p=e.target.closest(".fp");if(!p||p.classList.contains("caught"))return;p.classList.add("caught");setTimeout(()=>p.remove(),600);if(++wCaught==10)wToast("🌸 Sakura master! You caught 10 petals.");else if(wCaught<10&&wCaught%3==0)wToast("🌸 "+wCaught+" / 10 petals caught")});
