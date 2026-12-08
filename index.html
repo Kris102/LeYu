@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kris102.github.io/LeYu/og.png">
 <script defer src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffb3d1%22/%3E%3Cstop offset=%221%22 stop-color=%22%23b9a6ff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22url%28%23g%29%22/%3E%3Cpath fill=%22%23fff%22 d=%22M31 11c11.6 0 20 7.6 20 17.4S42.6 45.8 31 45.8c-2.4 0-4.7-.3-6.8-1L15 50.5l2.6-8.2C13.8 39.2 11 34.1 11 28.4 11 18.6 19.4 11 31 11z%22/%3E%3Ccircle cx=%2224%22 cy=%2227%22 r=%222.9%22 fill=%22%233b2a4a%22/%3E%3Ccircle cx=%2238%22 cy=%2227%22 r=%222.9%22 fill=%22%233b2a4a%22/%3E%3Ccircle cx=%2225%22 cy=%2226%22 r=%22.9%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2239%22 cy=%2226%22 r=%22.9%22 fill=%22%23fff%22/%3E%3Cellipse cx=%2219.5%22 cy=%2233%22 rx=%223.2%22 ry=%222%22 fill=%22%23ff8fb8%22 opacity=%22.75%22/%3E%3Cellipse cx=%2242.5%22 cy=%2233%22 rx=%223.2%22 ry=%222%22 fill=%22%23ff8fb8%22 opacity=%22.75%22/%3E%3Cpath d=%22M27.5 33.2q3.5 3.4 7 0%22 fill=%22none%22 stroke=%22%233b2a4a%22 stroke-width=%222.2%22 stroke-linecap=%22round%22/%3E%3Cg fill=%22%23fff%22%3E%3Cellipse cx=%2253%22 cy=%2218.5%22 rx=%223.4%22 ry=%222.6%22 transform=%22rotate%28-20 53 18.5%29%22/%3E%3Crect x=%2255.3%22 y=%226.5%22 width=%221.8%22 height=%2212%22 rx=%22.9%22/%3E%3Cpath d=%22M56.5 6.5c2.6 1 4.6 2.8 3.8 6.2-.8-1.8-2.2-2.8-3.8-3.1z%22/%3E%3C/g%3E%3C/svg%3E"><style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23000%22/%3E%3Cg transform=%22translate%288 8%29 scale%282%29%22%3E%3Cpath fill=%22%23fff%22 fill-rule=%22evenodd%22 d=%22M12 2.5c5.5 0 9.5 3.9 9.5 8.9s-4 8.9-9.5 8.9c-1.2 0-2.4-.2-3.5-.6L3.5 21.5l1.3-4.2C3.3 15.7 2.5 13.7 2.5 11.4 2.5 6.4 6.5 2.5 12 2.5zM7.2 9.9v3h1.6v-3zM9.9 8.4v6h1.6v-6zM12.6 7.4v8h1.6v-8zM15.3 8.9v5h1.6v-5z%22/%3E%3C/g%3E%3C/svg%3E"><style>
 :root{color-scheme:dark;--bg:#0d0d0d;--fg:#f5f5f7;--dim:rgba(245,245,247,.45);--ac:#5B9BF6;--g:rgba(255,255,255,.07);--gb:rgba(255,255,255,.13)}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;background:var(--bg);color:var(--fg);font:15px "Euclid Flex","Euclid Circular B",-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Noto Sans KR","Noto Sans SC",system-ui,sans-serif;overflow:hidden}
@@ -341,14 +341,121 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .acg{display:flex;align-items:center;gap:10px;background:#fff!important;color:#1f1f1f!important;font-weight:600;padding:10px 14px}.acg:disabled{opacity:.45}
 .ach{display:flex;gap:12px;align-items:center}.ach img{width:44px;height:44px;border-radius:50%}.ach div{display:flex;flex-direction:column;min-width:0}.ach .sub{font-size:12.5px;overflow:hidden;text-overflow:ellipsis}
 .acs{font-size:13px;color:#6fdc8c}.acs.err{color:#ff8a80}
+
+/* ===== Worlds (Anime / K-drama) ===== */
+.sbh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.38);padding:14px 12px 4px}
+.wcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+.wcard{position:relative;height:150px;border:0;border-radius:20px;overflow:hidden;background:#222 center 25%/cover;cursor:pointer;text-align:left;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;transition:transform .2s}
+.wcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.75))}
+.wcard.wc-anime::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(255,120,180,.35),transparent 60%)}
+.wcard:hover{transform:translateY(-3px)}.wcard span{font-size:13px;opacity:.85}.wcard b{font-size:26px;font-weight:800;letter-spacing:-.01em}
+#wv{position:relative;padding-bottom:30px;--wf:"Hiragino Sans","Apple SD Gothic Neo",system-ui,sans-serif}
+#wv.wv-anime{--wf:"Dela Gothic One","Hiragino Sans",system-ui,sans-serif}#wv.wv-kdrama{--wf:"Gowun Batang","Apple SD Gothic Neo",serif}
+.wh{position:relative;height:clamp(320px,40vw,460px);border-radius:28px;overflow:hidden;margin:4px 0 22px;isolation:isolate}
+.wv-anime .wh{background:linear-gradient(160deg,#ffc9de,#c9b6ff 55%,#8cc8ff)}
+.wv-kdrama .wh{background:linear-gradient(160deg,#0b1220,#1e293b 60%,#3b4a63)}
+.whc{position:absolute;inset:0;z-index:0}
+.wpic{position:absolute;background:#333 center/cover;border-radius:18px;box-shadow:0 22px 50px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.9);transition:transform .4s}
+.wpic.p0{right:4%;top:9%;width:30%;aspect-ratio:1;transform:rotate(4deg)}
+.wpic.p1{right:30%;top:46%;width:19%;aspect-ratio:4/3;transform:rotate(-7deg)}
+.wpic.p2{right:2%;bottom:-8%;width:17%;aspect-ratio:3/4;transform:rotate(-4deg);z-index:1}
+.wpic.p3{right:28%;top:-5%;width:14%;aspect-ratio:3/4;transform:rotate(9deg)}
+.wpic.p4{right:47%;top:8%;width:12%;aspect-ratio:1;transform:rotate(-10deg)}
+.wh:hover .wpic.p0{transform:rotate(2deg) scale(1.03)}
+.wv-kdrama .wpic{border:7px solid #f6f2e8;border-bottom-width:24px;border-radius:3px}
+.wht{position:absolute;left:0;bottom:0;padding:30px;z-index:3;max-width:52%;color:#fff}
+.wht .wk{font-family:var(--wf);font-size:15px;letter-spacing:.18em;opacity:.95}
+.wht h1{font-family:var(--wf);font-size:clamp(46px,7vw,88px);line-height:1;margin:8px 0 10px;cursor:default;user-select:none}
+.wv-anime .wht h1{text-shadow:0 4px 0 #e0558f,0 12px 34px rgba(120,40,90,.35)}
+.wv-kdrama .wht h1{text-shadow:0 10px 34px rgba(0,0,0,.5)}
+.wht p{font-size:14px;line-height:1.45;opacity:.92;max-width:430px;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+.wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.wchips button{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer}
+.wchips button:hover{background:rgba(255,255,255,.3)}
+.wumb{position:absolute;right:18px;top:16px;z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);color:#fff;font-size:22px;cursor:pointer}
+.wfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2;--h:520px}
+.wh .wfx .fp{pointer-events:auto;cursor:pointer;padding:0}
+.wb{position:relative;border-radius:26px;overflow:hidden;margin:0 0 18px;padding:22px 22px 8px;background:linear-gradient(135deg,var(--c1),var(--c2));color:var(--ink);isolation:isolate}
+.wbg{position:absolute;inset:0 0 0 38%;background:center/cover no-repeat;z-index:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 50%);mask-image:linear-gradient(90deg,transparent,#000 50%);opacity:.9;transition:filter .4s}
+.wb>header{position:relative;z-index:3;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.wb h2{font-family:var(--wf);font-size:clamp(26px,3.4vw,40px);margin:0;line-height:1.1}
+.wb .wk{font-size:14px;font-weight:700;opacity:.85}.wb .wn{font-size:12px;opacity:.7;margin-left:auto}
+.wb .xrow{position:relative;z-index:3}.wb .xc .sub{color:inherit;opacity:.75}.wb .xc b{color:inherit}
+.whint{text-align:center;font-size:12.5px;color:var(--dim);margin:20px 0 0}
+/* per-section looks */
+.t-jjk h2{text-shadow:0 0 22px #818cf8,0 0 4px #c7d2fe}.t-demon h2{text-shadow:0 0 20px rgba(255,120,40,.7)}
+.t-csm::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 12% 80%,#111 0 14px,transparent 15px),radial-gradient(circle at 18% 70%,#111 0 5px,transparent 6px),radial-gradient(circle at 30% 12%,#111 0 9px,transparent 10px),radial-gradient(circle at 8% 22%,#111 0 4px,transparent 5px);opacity:.8}
+.t-ops{background:repeating-linear-gradient(-45deg,#0b0b0b 0 22px,#141414 22px 44px)}.t-ops h2{color:#facc15;text-transform:uppercase;letter-spacing:.02em}
+.t-shinkai{background:linear-gradient(180deg,#0f1d4a,#33489a 45%,#e9a0c4 85%,#ffd4a6)}
+.t-ghibli{background:linear-gradient(180deg,#c9ecff,#eaf8cf 58%,#9ccd5c)}
+.t-tears{background:linear-gradient(135deg,#fb923c,#db2777 50%,#4c1d95)}
+.t-bocchi{background:linear-gradient(135deg,#ffe0ec,#f7a1c4);background-image:linear-gradient(rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.35) 1px,transparent 1px),linear-gradient(135deg,#ffe0ec,#f58bb8);background-size:24px 24px,24px 24px,auto}
+.t-reply .wbg{filter:sepia(.35) saturate(1.1)}
+.t-itaewon h2{color:#fdba74;text-shadow:0 0 6px #fb923c,0 0 22px #f97316;animation:neon 4s infinite}
+@keyframes neon{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.45}}
+.t-delluna{background:radial-gradient(circle at 88% 22%,#fde68a 0 46px,rgba(253,230,138,.25) 50px,transparent 90px),linear-gradient(160deg,#1a1105,#3d2a08)}
+.t-cloy{background:linear-gradient(180deg,#e6f4ff,#fbd3e5)}.t-dots{background:linear-gradient(135deg,#ecebdf,#9aa070)}
+.t-flutter{background:linear-gradient(135deg,#fff1f2,#fb8fa3)}
+/* particles */
+.fp,.fs,.fe,.fk,.fso{position:absolute;display:block;font-style:normal}
+.fp{left:var(--x);top:-24px;width:calc(13px*var(--s));height:calc(10px*var(--s));background:linear-gradient(135deg,#ffe0ec,#ff8fb8);border-radius:13px 2px 13px 2px;opacity:.92;animation:ffall var(--t) linear calc(var(--d)*-1) infinite}
+.fp.caught{animation:fcatch .5s forwards}
+@keyframes ffall{0%{transform:translate(0,0) rotate(var(--r))}50%{transform:translate(var(--w),calc(var(--h)*.5)) rotate(calc(var(--r) + 200deg))}100%{transform:translate(calc(var(--w)*-.4),var(--h)) rotate(calc(var(--r) + 400deg))}}
+@keyframes fcatch{to{transform:scale(2.4);opacity:0}}
+.fs{left:var(--x);top:-12px;width:calc(6px*var(--s));height:calc(6px*var(--s));border-radius:50%;background:#fff;filter:blur(.6px);opacity:.9;animation:ffall calc(var(--t)*1.1) linear calc(var(--d)*-1) infinite}
+.fe{left:var(--x);bottom:-10px;width:calc(5px*var(--s));height:calc(5px*var(--s));border-radius:50%;background:#ffb347;box-shadow:0 0 10px 2px #ff7a1a;animation:frise calc(var(--t)*.6) ease-in calc(var(--d)*-.6) infinite}
+.fe.fcu{background:#c4b5fd;box-shadow:0 0 14px 3px #7c3aed}
+@keyframes frise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--w),calc(var(--h)*-.9));opacity:0}}
+.fk{left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.9);animation:ftw calc(var(--t)*.35) ease-in-out calc(var(--d)*-1) infinite}
+@keyframes ftw{0%,100%{opacity:.1;transform:scale(.6)}50%{opacity:1;transform:scale(1.3)}}
+.fso{left:var(--x);bottom:10px;width:calc(16px*var(--s));height:calc(16px*var(--s));border-radius:50%;background:radial-gradient(circle at 35% 40%,#fff 0 12%,#000 14%) ,#111;background:radial-gradient(circle at 34% 42%,#fff 0 10%,transparent 12%),radial-gradient(circle at 66% 42%,#fff 0 10%,transparent 12%),#141414;box-shadow:0 0 0 2px rgba(20,20,20,.6);animation:fbob calc(var(--t)*.25) ease-in-out calc(var(--d)*-1) infinite alternate}
+@keyframes fbob{to{transform:translateY(-14px)}}
+.frain{position:absolute;inset:-60% -20% 0;background-image:linear-gradient(104deg,transparent 0 97%,rgba(200,220,255,.42) 97%),linear-gradient(104deg,transparent 0 98%,rgba(200,220,255,.25) 98%);background-size:23px 97px,37px 131px;animation:frn .45s linear infinite}
+@keyframes frn{to{background-position:-26px 97px,-30px 131px}}
+.fgrain{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.55;animation:fgr .3s steps(3) infinite}
+@keyframes fgr{33%{background-position:40px 20px}66%{background-position:-30px 50px}}
+/* easter eggs */
+.wburst{position:absolute;font-style:normal;font-size:24px;line-height:1;pointer-events:none;z-index:8;opacity:0;animation:wbu 1.5s cubic-bezier(.2,.7,.3,1) forwards}
+.wburst.soot{color:#111;font-size:30px;text-shadow:-5px -2px 0 #fff}
+@keyframes wbu{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}20%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 90px)) rotate(var(--r)) scale(1);opacity:0}}
+.wink{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;z-index:2;pointer-events:none;background:radial-gradient(circle,#111 0 30%,transparent 31%),radial-gradient(circle at 18% 28%,#111 0 9%,transparent 10%),radial-gradient(circle at 82% 22%,#111 0 7%,transparent 8%),radial-gradient(circle at 76% 82%,#111 0 10%,transparent 11%),radial-gradient(circle at 24% 80%,#111 0 6%,transparent 7%),radial-gradient(circle at 50% 4%,#111 0 5%,transparent 6%);animation:wnk .22s ease-out forwards,wfo 1s 3.1s forwards;transform:rotate(var(--r)) scale(0)}
+@keyframes wnk{to{transform:rotate(var(--r)) scale(1)}}@keyframes wfo{to{opacity:0}}
+.wcomet{position:absolute;left:-30%;top:12%;width:220px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#fff 70%,#ffe7f3);box-shadow:0 0 14px 3px rgba(255,200,230,.8);z-index:4;pointer-events:none;transform:rotate(18deg);animation:wcm 2.4s ease-in forwards}
+@keyframes wcm{to{left:120%;top:70%}}
+.wpara{position:absolute;left:-10%!important;top:18%!important;font-size:44px;font-style:normal;z-index:5;pointer-events:none;animation:wpr 5s ease-in-out forwards}
+@keyframes wpr{30%{transform:translate(35vw,30px) rotate(-6deg)}60%{transform:translate(70vw,-10px) rotate(6deg)}100%{transform:translate(120vw,60px)}}
+.wshy{filter:blur(7px) saturate(.5);transform:scale(.97);transition:.35s}
+.wshake{animation:wsh .55s}@keyframes wsh{20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-1px)}}
+.wwave::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;border:4px solid rgba(120,200,255,.9);box-shadow:0 0 30px rgba(80,170,255,.8);animation:wwv 1.3s ease-out forwards;z-index:6;pointer-events:none}
+@keyframes wwv{to{transform:scale(26);opacity:0}}
+.wvhs::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 2px,transparent 2px 4px)}
+.wvhs .wbg{filter:sepia(.9) contrast(1.15) saturate(1.3)}.wvhs>header::after{content:"▶ PLAY  1988.12.08";font:700 13px ui-monospace,monospace;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:4px;margin-left:8px}
+.wmoon{box-shadow:inset 0 0 160px rgba(253,224,71,.55);transition:box-shadow .8s}
+.wbig{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:9;pointer-events:none;animation:wbg 1.8s forwards}
+.wbig b{font-family:var(--wf);font-size:clamp(40px,8vw,96px);color:#fff;text-shadow:0 0 30px rgba(0,0,0,.6),0 4px 0 rgba(0,0,0,.35)}.wbig span{color:#fff;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+@keyframes wbg{0%{transform:scale(1.6);opacity:0}15%{transform:scale(1);opacity:1}80%{opacity:1}100%{opacity:0}}
+.wdom{position:fixed;inset:0;z-index:300;display:grid;place-content:center;text-align:center;color:#fff;pointer-events:none;background:radial-gradient(circle,#000 0 12%,#1e1b4b 35%,#4c1d95 58%,#020010 100%);animation:wdi .5s ease-out}
+.wdom::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(167,139,250,.35),transparent 30%,rgba(96,165,250,.3),transparent 60%);animation:wsp 2.5s linear infinite}
+.wdom b{position:relative;font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-size:clamp(48px,10vw,120px);text-shadow:0 0 30px #a78bfa}.wdom span{position:relative;font-weight:700;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.wdom.out{opacity:0;transition:opacity .7s}@keyframes wdi{from{clip-path:circle(0)}to{clip-path:circle(75%)}}@keyframes wsp{to{transform:rotate(360deg)}}
+#wtoast{position:fixed;left:50%;bottom:120px;z-index:310;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:rgba(20,20,20,.92);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.3s;max-width:calc(100vw - 32px);text-align:center}
+#wtoast.on{opacity:1;transform:translate(-50%,0)}
+.wspk{position:fixed;z-index:320;pointer-events:none;font-style:normal;color:#ff8fc8;font-size:14px;transform:translate(-50%,-50%);animation:wsk .9s ease-out forwards}@keyframes wsk{to{transform:translate(-50%,10px) scale(.4);opacity:0}}
+/* player effect for songs from a world */
+.pwfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;opacity:.4;--h:110vh}
+@media(max-width:760px){.wcards{gap:10px}.wcard{height:120px;padding:12px}.wcard b{font-size:21px}
+ .wh{height:440px;border-radius:22px}.wht{max-width:100%;padding:20px}.whc{opacity:.6}.wpic.p0{width:58%;top:4%}.wpic.p1{width:36%;top:30%;right:52%}.wpic.p2{width:30%;bottom:auto;top:40%}.wpic.p3{width:26%;right:56%;top:-2%}.wpic.p4{display:none}
+ .wht::before{content:"";position:absolute;inset:-60px 0 0;z-index:-1;background:linear-gradient(180deg,transparent,rgba(0,0,0,.45))}
+ .wb{padding:18px 16px 6px;border-radius:22px}.wbg{inset:0;opacity:.35;-webkit-mask-image:none;mask-image:none}}
+@media(prefers-reduced-motion:reduce){.wdom::before,.t-itaewon h2{animation:none}}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
-<section id="home" class="show"><button id="sbo" title="Expand sidebar" aria-label="Expand sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button><aside id="sb" class="g"><nav class="sbn"><button data-n="dsc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Explore</button><button data-n="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</button><button data-n="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16"/><path d="m14 4.5 5 15"/></svg>Library</button><button id="imp" data-n="imp" title="Import a song file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Import</button></nav><button class="b" id="npl">＋ New Playlist</button><div id="sl"></div><button id="sbt" title="Collapse sidebar" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg></button></aside>
+<section id="home" class="show"><button id="sbo" title="Expand sidebar" aria-label="Expand sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button><aside id="sb" class="g"><nav class="sbn"><button data-n="dsc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Explore</button><button data-n="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</button><button data-n="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16M9 4v16"/><path d="m14 4.5 5 15"/></svg>Library</button><button id="imp" data-n="imp" title="Import a song file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Import</button><div class="sbh">Worlds</div><button data-n="w:anime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-1.6-2-3.6-5.6-1.6-8 1 1.1 1.6 1.4 1.6 1.4s.6-.3 1.6-1.4c2 2.4 0 6-1.6 8z"/><path d="M12 12c2.5-.4 6.5.4 7.4 3.4-1.4.3-1.9.6-1.9.6s0 .7.4 2.1c-3 .9-5.4-2.4-5.9-6.1z"/><path d="M12 12c-2.5-.4-6.5.4-7.4 3.4 1.4.3 1.9.6 1.9.6s0 .7-.4 2.1c3 .9 5.4-2.4 5.9-6.1z"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg>Anime</button><button data-n="w:kdrama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6.5a2 2 0 0 1-4 0"/><path d="M12 3v-.5"/></svg>K-drama</button></nav><button class="b" id="npl">＋ New Playlist</button><div id="sl"></div><button id="sbt" title="Collapse sidebar" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg></button></aside>
 <main id="hm"><div class="top"><div id="logo" role="img" aria-label="LeYu"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 2.5c5.5 0 9.5 3.9 9.5 8.9s-4 8.9-9.5 8.9c-1.2 0-2.4-.2-3.5-.6L3.5 21.5l1.3-4.2C3.3 15.7 2.5 13.7 2.5 11.4 2.5 6.4 6.5 2.5 12 2.5zM7.2 9.9v3h1.6v-3zM9.9 8.4v6h1.6v-6zM12.6 7.4v8h1.6v-8zM15.3 8.9v5h1.6v-5z"/></svg><b>LeYu</b></div><div class="tabs2" id="tabs"><button data-v="dsc" class="on">Explore</button><button data-v="lib">Library</button></div><div class="srch dsrch" id="dsw"><button id="dgo" aria-label="Search" title="Search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><input id="dq" class="b" placeholder="Search or paste a YouTube link" enterkeyhint="search" autocomplete="off"><button class="b" id="dx" hidden aria-label="Clear search">✕</button></div><button class="ib3" id="dkey" title="YouTube key (optional): lets LeYu find each song’s video by itself" aria-label="YouTube key"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M16 7l3 3M14 9l2 2"/></svg></button><button class="ib3" id="acc" title="Sign in to sync" aria-label="Account"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button><div id="accm" class="gl" role="dialog" aria-label="Account"></div></div>
 <div id="libv"><div class="lbar"><h2 class="lt">Your Library</h2><span id="cnt"></span><span class="sp"></span><button class="b" id="ren" style="display:none">Edit info</button><button class="b" id="bkp" title="Download whole library">Backup</button><button class="b" id="rst" title="Restore from backup file">Restore</button><input type="file" id="rsf" hidden accept=".leyubackup"><button class="b" id="ed">Edit</button><button class="b" id="del" style="display:none">Delete</button><button class="b" id="apl" style="display:none">Add to playlist</button><button class="b" id="rpl" style="display:none">Remove from playlist</button></div><div class="srch lsr"><input id="sq" class="b" placeholder="Search your library"></div><div class="pills" id="pills"></div><div id="qt" class="qt"></div><div id="lib"></div></div>
 <div id="dscv" hidden><div class="seg2 xl" id="xl"><button data-l="zh">中文</button><button data-l="ja">日本語</button><button data-l="ko">한국어</button></div>
-<div id="srp"><h1 class="srh">Search</h1><div class="srch" id="sbx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dq2" placeholder="Search songs, artists, lyrics, or paste a YouTube link…" enterkeyhint="search" autocomplete="off"><button id="dx2" hidden aria-label="Clear search">✕</button></div><div id="srx"><div class="srs"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Recent searches</h3><span class="sp"></span><button id="rsc">Clear</button></div><div id="rsl" class="rsl"></div><div class="srs"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Browse</h3></div><div id="brw" class="brw"></div></div></div><div class="sub" id="dst"></div><div id="dres" class="dres"></div><div id="xp"><div id="xhero" hidden></div><div id="xsec"></div></div><div id="xav" hidden></div></div></main></section>
+<div id="srp"><h1 class="srh">Search</h1><div class="srch" id="sbx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dq2" placeholder="Search songs, artists, lyrics, or paste a YouTube link…" enterkeyhint="search" autocomplete="off"><button id="dx2" hidden aria-label="Clear search">✕</button></div><div id="srx"><div class="srs"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Recent searches</h3><span class="sp"></span><button id="rsc">Clear</button></div><div id="rsl" class="rsl"></div><div class="srs"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Browse</h3></div><div id="brw" class="brw"></div></div></div><div class="sub" id="dst"></div><div id="dres" class="dres"></div><div id="xp"><div id="xhero" hidden></div><div id="xsec"></div></div><div id="xav" hidden></div></div><div id="wv" hidden></div></main></section>
 <section id="player"><button id="lsp" class="g" hidden aria-haspopup="true"><span id="lsn">Lyrics</span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><div id="lsm" class="g" role="dialog" aria-label="Lyrics source"><div class="lsh"><b>Lyrics source</b><small>Just for this song.</small></div><button class="lso"><i class="lsi">✦</i><span><b>Automatic</b><small id="lsa"></small></span><em>✓</em></button><button class="lsx" data-k="lp"><i></i><span>LyricsPlus<small>Apple Music · QQ Music · Musixmatch · Spotify</small></span><em></em></button><button class="lsx" data-k="lr"><i></i><span>LRCLIB<small>Community synced lyrics</small></span><em></em></button><button class="lsx" data-k="file" hidden><i></i><span>Your own lyrics<small>Imported or edited</small></span><em></em></button><div class="lst"><span>Timing<small>Lyrics ahead of the singer? Move them later.</small></span><button class="b" id="lsmm" aria-label="Earlier">−</button><b id="lsov">0.0 s</b><button class="b" id="lsmp" aria-label="Later">+</button></div><button class="lss" id="lss"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Wrong song? Search by title <span style="margin-left:auto">›</span></button></div>
  <div id="top">
   <button class="b" id="back">‹ Home</button>
@@ -582,7 +689,7 @@ function plPick(ids,at){let m=$("#plm");if(!m){m=document.createElement("div");m
  plG().forEach(p=>add((ids.every(i=>p.ids.includes(i))?"✓ ":"")+p.name,()=>plAdd("p:"+p.id,ids)));add("＋ New playlist…",()=>{newPl(ids);if(editM){editM=0;sel.clear();lib()}});
  const r=at.getBoundingClientRect();m.style.display="flex";m.style.left=Math.max(8,Math.min(r.left,innerWidth-250))+"px";m.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-m.offsetHeight-8))+"px"}
 addEventListener("pointerdown",e=>{const m=$("#plm");if(m&&e.target.closest&&!e.target.closest("#plm,#apl,#cap"))m.style.display="none"});
-function sbnSync(){const h=$("#hm").classList,v=h.contains("sv")?"srch":h.contains("xv")?"dsc":"lib";document.querySelectorAll(".sbn [data-n]").forEach(b=>b.classList.toggle("on",b.dataset.n==v))}
+function sbnSync(){const h=$("#hm").classList,v=curTab.startsWith("w:")?curTab:h.contains("sv")?"srch":h.contains("xv")?"dsc":"lib";document.querySelectorAll(".sbn [data-n]").forEach(b=>b.classList.toggle("on",b.dataset.n==v))}
 /* Romanized search: pinyin / romaji / Korean romanization -> native script candidates */
 const KI={g:0,kk:1,n:2,d:3,tt:4,r:5,l:5,m:6,b:7,pp:8,s:9,ss:10,j:12,jj:13,ch:14,k:15,t:16,p:17,h:18},KIs=[...Object.keys(KI).sort((a,b)=>b.length-a.length),""],
  KV=["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"],KVs=[...KV].sort((a,b)=>b.length-a.length),KF={k:1,g:1,n:4,t:7,d:7,l:8,r:8,m:16,p:17,b:17,ng:21};
@@ -621,7 +728,7 @@ async function openSong(s){ens();song=s;rcA("s:"+s.id);go("p");
  skpX=0;vs=0;vl=Math.min(dur()||1,30);$("#tt").textContent=s.title;$("#ar").textContent=s.artist||"";$("#bt").textContent=s.title;$("#ba").textContent=s.artist||"";$("#bc").style.backgroundImage=s.cover?`url(${s.cover})`:"";$("#bar").classList.add("on");document.body.classList.add("hb");
  const pl=$("#pl");pl.innerHTML='<option value="">Pack loops</option>';(s.loops||[]).forEach((l,i)=>pl.add(new Option(l.name||"Loop "+(i+1),i)));
  notes();
- render();ui();go("p");enrich(s);lsUI();lsAuto(s)}
+ render();ui();go("p");enrich(s);lsUI();lsAuto(s);wTheme()}
 
 /* ===== Lyrics sources: LyricsPlus (Apple Music / QQ Music / Musixmatch / Spotify, often word-by-word) and LRCLIB. Automatic upgrades to word-by-word. ===== */
 const LPB=["https://lyricsplus.binimum.org","https://lyricsplus.atomix.one","https://lyricsplus-seven.vercel.app","https://lyrics-plus-backend.vercel.app"],LSC=new Map;
@@ -917,7 +1024,9 @@ async function xRender(){document.querySelectorAll("#xl button").forEach(b=>b.cl
  xRow(sec,"Trending now",tr.slice(1),(it,i)=>xCard(it,i+2),"xtr");
  xRow(sec,"Artists",d.artists||[],a=>{const c=document.createElement("button");c.className="xa";c.innerHTML='<div class="xi"></div><b></b>';xCover(c.firstChild,a.pic,a.name.length*7,a.name);c.querySelector("b").textContent=a.name;c.title=a.en;c.onclick=()=>xArtist(a);return c},"xar");
  xRow(sec,"Start here · classics",d.classics||[],it=>xCard(it));
- if(d.special)xRow(sec,d.special.title,d.special.items||[],it=>xCard(it))}
+ if(all.worlds){const h=document.createElement("div");h.className="xh";h.innerHTML="<h3>Worlds</h3>";const r=document.createElement("div");r.className="wcards";
+  [["anime","Anime","アニメの世界","img/anime-hero.webp"],["kdrama","K-drama","드라마 속으로","img/goblin.webp"]].forEach(([k,t,n,im])=>{const b=document.createElement("button");b.className="wcard wc-"+k;b.style.backgroundImage=`url("${im}")`;b.innerHTML="<span></span><b></b>";b.querySelector("span").textContent=n;b.querySelector("b").textContent=t;b.onclick=()=>tab("w:"+k);r.append(b)});
+  sec.prepend(h,r)}}
 async function xOpen(it,el){if(el)el.classList.add("ld");try{const ex=((await idb("all"))||[]).find(s=>s.lrclib==it.lrclib);if(ex){openSong(ex);return}
   const r=await(await fetch("https://lrclib.net/api/get/"+it.lrclib)).json();if(!r||!r.syncedLyrics)throw 0;
   await openOnline({id:it.lrclib,trackName:it.title,artistName:it.artist,albumName:r.albumName||"",duration:r.duration||it.dur||0,syncedLyrics:r.syncedLyrics,_cover:it.cover||""})}
@@ -944,7 +1053,7 @@ function xBack(){$("#xav").hidden=true;$("#xav").innerHTML="";$("#xp").hidden=fa
 function xClear(){dN++;$("#dq").value=$("#dq2").value="";$("#dres").innerHTML="";$("#dst").textContent="";$("#dx").hidden=$("#dx2").hidden=true;$("#srx").hidden=false;xBack();if($("#hm").classList.contains("sv"))srRender()}
 $("#dx").onclick=xClear;
 $("#xl").onclick=e=>{const b=e.target.closest("button");if(!b)return;xl=b.dataset.l;ls_("leyu_xl",xl);xClear();xRender()};
-const tab=v=>{const pv=$("#hm").classList.contains("sv");$("#libv").hidden=v!="lib";$("#dscv").hidden=v=="lib";$("#hm").classList.toggle("sv",v=="srch");document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));if(v!="srch")ls_("leyu_tab",v);$("#hm").classList.toggle("xv",v!="lib");$("#hm").style.setProperty("--amb",v=="lib"?"#4f46e5":v=="srch"?"#8e24aa":({zh:"#c62828",ja:"#d81b60",ko:"#3949ab"})[xl]||"#5a3dd6");if(v=="dsc"){if(pv&&!$("#dx").hidden)xClear();xRender()}if(v=="srch")srRender();sbnSync()};
+let curTab="dsc";const tab=v=>{const pv=$("#hm").classList.contains("sv"),W=v.startsWith("w:");curTab=v;$("#libv").hidden=v!="lib";$("#dscv").hidden=v=="lib"||W;$("#wv").hidden=!W;if(!W)wStop();$("#hm").classList.toggle("sv",v=="srch");document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));if(v!="srch"&&!v.startsWith("w:"))ls_("leyu_tab",v);$("#hm").classList.toggle("xv",v!="lib");$("#hm").style.setProperty("--amb",v=="lib"?"#4f46e5":v=="srch"?"#8e24aa":({zh:"#c62828",ja:"#d81b60",ko:"#3949ab"})[xl]||"#5a3dd6");if(v=="dsc"){if(pv&&!$("#dx").hidden)xClear();xRender()}if(v=="srch")srRender();if(W){$("#hm").style.setProperty("--amb",v=="w:anime"?"#e0558f":"#3b5b8f");wRender(v.slice(2))}sbnSync()};
 $("#hm").addEventListener("scroll",()=>$("#hm").classList.toggle("scr",$("#hm").scrollTop>8),{passive:true});
 
 $("#lsp").onclick=()=>{const m=$("#lsm"),o=m.style.display!="flex";m.style.display=o?"flex":"none";if(o&&song&&!lsOwn(song)){lsProbe(song,"lp");lsProbe(song,"lr")}lsUI()};
@@ -1014,6 +1123,95 @@ $("#acc").onclick=e=>{e.stopPropagation();const m=$("#accm"),o=m.style.display!=
 addEventListener("pointerdown",e=>{const m=$("#accm");if(m&&m.style.display=="flex"&&!e.target.closest("#accm,#acc"))m.style.display="none"});
 addEventListener("pagehide",()=>{if(fbQ.size)fbFlush()});
 accUI();if(FBC&&!FILE)setTimeout(fbInit,800);
+
+/* ===== Worlds: themed Anime and K-drama pages (sidebar → Worlds). Songs come from charts.json "worlds", built by charts.py.
+   Each section has its own look, a background effect and a hidden easter egg (click the section). Typed eggs work on a keyboard. ===== */
+const WT={
+ anime:{name:"Anime",kick:"アニメの世界",sub:"Openings, endings and movie songs. Every section hides a little magic, so click around.",fx:"petal",
+  hero:["img/anime-hero.webp","img/jjk.webp","img/frieren.webp","img/demonslayer.webp"],
+  s:{frieren:{c:["#e3f0f8","#8fb4cf"],ink:"#17324a",img:"img/frieren.webp",pos:"60% 18%",fx:"sparkle",egg:"flowers"},
+     demon:{c:["#2a0907","#b8360b"],ink:"#fff",img:"img/demonslayer.webp",pos:"50% 22%",fx:"ember",egg:"breath"},
+     jjk:{c:["#060a22","#3b30a8"],ink:"#fff",img:"img/jjk.webp",pos:"55% 35%",fx:"cursed",egg:"domain"},
+     csm:{c:["#e3153f","#7a0f22"],ink:"#fff",img:"img/csm.webp",pos:"60% 15%",egg:"ink"},
+     bocchi:{c:["#ffd9e6","#f58bb8"],ink:"#4a1030",egg:"shy"},
+     shinkai:{c:["#0f1d4a","#f0a7c8"],ink:"#fff",fx:"stars",egg:"comet"},
+     ghibli:{c:["#d4f0ff","#9acd5a"],ink:"#18300a",fx:"soot",egg:"soot"},
+     ops:{c:["#0a0a0a","#1a1a1a"],ink:"#fff",egg:"hype"},
+     tears:{c:["#fb923c","#4c1d95"],ink:"#fff",egg:"tissue"}}},
+ kdrama:{name:"K-drama",kick:"드라마 속으로",sub:"Songs from the shows. It’s raining, so tap ☂ to close the umbrella. A few scenes have secrets.",fx:"rain",
+  hero:["img/goblin.webp","img/kd-film.webp","img/kd-soft.webp","img/kd-night.webp","img/kd-dusk.webp"],
+  s:{goblin:{c:["#0f172a","#475569"],ink:"#fff",img:"img/goblin.webp",pos:"60% 30%",egg:"snow"},
+     reply:{c:["#f3e3c3","#b7792b"],ink:"#3b2306",img:"img/kd-film.webp",pos:"50% 35%",fx:"grain",egg:"vhs"},
+     itaewon:{c:["#0b0f1a","#7c2d12"],ink:"#fff",img:"img/kd-night.webp",pos:"50% 35%",egg:"soju"},
+     dots:{c:["#ecebdf","#8c9363"],ink:"#1f2611",egg:"salute"},
+     cloy:{c:["#eef8ff","#f9c5dc"],ink:"#3b0a24",fx:"snow",egg:"para"},
+     delluna:{c:["#1a1105","#3d2a08"],ink:"#fff",img:"img/kd-dusk.webp",pos:"50% 30%",egg:"moon"},
+     flutter:{c:["#fff1f2","#fb8fa3"],ink:"#4c0519",img:"img/kd-soft.webp",pos:"50% 22%",egg:"heart"}}}};
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let wFontOn=0,wCaught=0,wTitleN=0,wKeys="",WID=null;
+function wFont(){if(wFontOn++)return;const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Gowun+Batang:wght@700&display=swap";document.head.append(l)}
+function wFx(el,t,n){if(!el||RM||!t)return;const R=(a,b)=>(a+Math.random()*(b-a)).toFixed(2);
+ if(t=="rain"){const d=document.createElement("div");d.className="frain";el.append(d);return}
+ if(t=="grain"){el.classList.add("fgrain");return}
+ const c={petal:"fp",snow:"fs",ember:"fe",sparkle:"fk",stars:"fk",soot:"fso",cursed:"fe fcu"}[t];if(!c)return;
+ for(let i=0;i<n;i++){const p=document.createElement("i");p.className=c;p.style.cssText=`--x:${R(0,100)}%;--y:${R(4,92)}%;--d:${R(0,14)}s;--t:${R(7,15)}s;--s:${R(.6,1.35)};--w:${R(-70,70)}px;--r:${R(0,360)}deg`;el.append(p)}}
+function wToast(m){let t=$("#wtoast");if(!t){t=document.createElement("div");t.id="wtoast";document.body.append(t)}t.textContent=m;t.classList.remove("on");void t.offsetWidth;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),3200)}
+function wBig(host,t,sub){const d=document.createElement("div");d.className="wbig";d.innerHTML="<b></b><span></span>";d.firstChild.textContent=t;d.lastChild.textContent=sub||"";host.append(d);setTimeout(()=>d.remove(),1800)}
+function wDomain(){const d=document.createElement("div");d.className="wdom";d.innerHTML="<b>領域展開</b><span>Domain Expansion</span>";document.body.append(d);setTimeout(()=>{d.querySelector("b").textContent="無量空処";d.querySelector("span").textContent="Unlimited Void"},1300);setTimeout(()=>d.classList.add("out"),2700);setTimeout(()=>d.remove(),3400)}
+function wEgg(kind,b,e){const host=b||$("#wv .wh");if(!host)return;const r=host.getBoundingClientRect(),x=e?e.clientX-r.left:r.width/2,y=e?e.clientY-r.top:r.height/2;
+ const burst=(ch,n,cls)=>{if(RM)n=Math.min(n,5);for(let i=0;i<n;i++){const s=document.createElement("i");s.className="wburst "+(cls||"");s.textContent=ch[i%ch.length];const a=Math.random()*6.28,d=60+Math.random()*130;s.style.cssText=`left:${x}px;top:${y}px;--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d-50).toFixed(0)}px;--r:${(Math.random()*360).toFixed(0)}deg;animation-delay:${(Math.random()*.15).toFixed(2)}s`;host.append(s);setTimeout(()=>s.remove(),1700)}};
+ const tmp=(cls,ms)=>{host.classList.remove(cls);void host.offsetWidth;host.classList.add(cls);setTimeout(()=>host.classList.remove(cls),ms)},one=(cls,txt,ms)=>{const c=document.createElement("i");c.className=cls;if(txt)c.textContent=txt;c.style.left=x+"px";c.style.top=y+"px";c.style.setProperty("--r",(Math.random()*360|0)+"deg");host.append(c);setTimeout(()=>c.remove(),ms)};
+ switch(kind){
+  case"flowers":burst(["✿","❀","🌸","🌼","🌷"],28);wToast("Frieren’s favourite spell: a field of flowers ✿");break;
+  case"breath":tmp("wwave",1400);wBig(host,"全集中","Total Concentration · Water Breathing");break;
+  case"domain":wDomain();break;
+  case"ink":one("wink","",4200);if(Math.random()<.4)wToast("Woof! 🐶");break;
+  case"shy":tmp("wshy",2400);wToast("Bocchi hid in a cardboard box… (｡•́︿•̀｡)");break;
+  case"comet":one("wcomet","",2600);wToast("君の名は。 Your Name.");break;
+  case"soot":burst(["●"],16,"soot");wToast("You scared the soot sprites!");break;
+  case"hype":tmp("wshake",700);wBig(host,"SASAGEYO!","");break;
+  case"tissue":burst(["💧"],10);wToast("🤧 Here, take a tissue.");break;
+  case"snow":wFx(host.querySelector(".wfx"),"snow",36);wToast("첫눈이 오면… When the first snow falls ❄️");break;
+  case"vhs":host.classList.toggle("wvhs");if(host.classList.contains("wvhs"))wToast("▶ PLAY · 1988, 쌍문동");break;
+  case"soju":burst(["🍶","🥂","🍻"],14);wToast("건배! Cheers from DanBam");break;
+  case"salute":burst(["🫡"],6);wToast("단결! Salute!");break;
+  case"para":one("wpara","🪂",5200);wToast("A wrong landing, the right person 🪂");break;
+  case"moon":tmp("wmoon",3200);wToast("호텔 델루나에 오신 것을 환영합니다 🌕");break;
+  case"heart":burst(["🫰","💗","💕","🫶"],18);wToast("사랑해! 🫰");break;
+  case"daebak":burst(["대박","💥","🎉","✨"],24);wToast("대박!");break;
+  case"nani":wBig(host,"なにィ？！","");tmp("wshake",600);break;
+  case"aigoo":burst(["😩"],6);wToast("아이고~");break;
+  case"ninja":burst(["🍥","🍜"],12);wToast("Believe it! だってばよ");break;
+  case"fighting":burst(["💪","🔥"],12);wToast("화이팅! 💪")}}
+async function wRender(k){const T=WT[k],v=$("#wv");if(!T)return;wFont();const all=await xLoad(),secs=((all.worlds||{})[k]||[]).filter(S=>S.items&&S.items.length);
+ v.className="wv-"+k;v.innerHTML="";$("#hm").scrollTop=0;
+ const h=document.createElement("div");h.className="wh";h.innerHTML='<div class="whc"></div><div class="wfx"></div><div class="wht"><span class="wk"></span><h1></h1><p></p><div class="wchips"></div></div>';
+ h.querySelector(".wk").textContent=T.kick;h.querySelector("h1").textContent=T.name;h.querySelector("p").textContent=T.sub;
+ T.hero.forEach((u,i)=>{const d=document.createElement("div");d.className="wpic p"+i;d.style.backgroundImage=`url("${u}")`;h.querySelector(".whc").append(d)});
+ secs.forEach(S=>{const c=document.createElement("button");c.textContent=S.title;c.onclick=()=>$("#wb-"+S.k).scrollIntoView({behavior:"smooth",block:"start"});h.querySelector(".wchips").append(c)});
+ const fx=h.querySelector(".wfx");wFx(fx,T.fx,k=="anime"?26:1);
+ if(k=="kdrama"){const u=document.createElement("button");u.className="wumb";u.textContent="☂";u.title="Rain on / off";u.onclick=()=>{const r=fx.querySelector(".frain");if(r){r.remove();u.textContent="☔";wToast("The rain stopped. 비가 그쳤어요")}else{wFx(fx,"rain",1);u.textContent="☂"}};h.append(u)}
+ h.querySelector("h1").onclick=()=>{if(++wTitleN%5==0){document.body.classList.toggle("kawaii");wToast(document.body.classList.contains("kawaii")?"✧ Kawaii mode on ✧ (move your mouse)":"Kawaii mode off")}};
+ fx.addEventListener("click",e=>{const p=e.target.closest(".fp");if(!p||p.classList.contains("caught"))return;p.classList.add("caught");setTimeout(()=>p.remove(),600);if(++wCaught==10)wToast("🌸 Sakura master! You caught 10 petals.");else if(wCaught<10&&wCaught%3==0)wToast("🌸 "+wCaught+" / 10 petals caught")});
+ v.append(h);
+ if(!secs.length){const p=document.createElement("p");p.className="sub";p.textContent=FILE?"Open LeYu from https://kris102.github.io/LeYu/ to see these songs.":"Couldn’t load the songs right now.";v.append(p);return}
+ secs.forEach(S=>{const th=T.s[S.k]||{c:["#222","#444"],ink:"#fff"},b=document.createElement("section");b.className="wb t-"+S.k;b.id="wb-"+S.k;b.style.cssText=`--c1:${th.c[0]};--c2:${th.c[1]};--ink:${th.ink}`;
+  b.innerHTML='<div class="wbg"></div><div class="wfx"></div><header><span class="wk"></span><h2></h2><span class="wn"></span></header><div class="xrow"></div>';
+  if(th.img){const g=b.querySelector(".wbg");g.style.backgroundImage=`url("${th.img}")`;g.style.backgroundPosition=th.pos||"center"}
+  b.querySelector(".wk").textContent=S.native;b.querySelector("h2").textContent=S.title;b.querySelector(".wn").textContent=S.items.length+" songs";
+  S.items.forEach(it=>b.querySelector(".xrow").append(xCard(it)));wFx(b.querySelector(".wfx"),th.fx,14);
+  b.addEventListener("click",e=>{if(e.target.closest(".xc"))return;wEgg(th.egg,b,e)});v.append(b)});
+ const f=document.createElement("p");f.className="whint";f.textContent=k=="anime"?"psst… click the sections. Petals can be caught. On a keyboard, try typing “nani”, “dattebayo”, or a famous cheat code.":"psst… click the scenes. On a keyboard, try typing “saranghae”, “aigoo”, “hwaiting”, or a famous cheat code.";v.append(f)}
+function wStop(){document.body.classList.remove("kawaii")}
+addEventListener("keydown",e=>{if($("#wv").hidden||(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]")))return;
+ const k=e.key.length==1?e.key.toLowerCase():({ArrowUp:"U",ArrowDown:"D",ArrowLeft:"L",ArrowRight:"R"})[e.key]||"";if(!k)return;wKeys=(wKeys+k).slice(-16);const an=curTab=="w:anime",z=wKeys,end=w=>z.endsWith(w)&&(wKeys="",1);
+ if(end("UUDDLRLRba"))wEgg(an?"domain":"daebak");else if(end("nani"))wEgg("nani");else if(end("dattebayo"))wEgg("ninja");else if(end("saranghae"))wEgg("heart");else if(end("aigoo"))wEgg("aigoo");else if(end("hwaiting")||end("fighting"))wEgg("fighting")});
+addEventListener("pointermove",e=>{if(!document.body.classList.contains("kawaii")||Math.random()<.6)return;const s=document.createElement("i");s.className="wspk";s.textContent=["✦","✧","♡","⋆"][Math.random()*4|0];s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.append(s);setTimeout(()=>s.remove(),900)},{passive:true});
+/* Player: songs from a world get a light themed effect (petals, rain, or Goblin’s snow) */
+async function wTheme(){const p=$("#player");p.querySelectorAll(".pwfx").forEach(x=>x.remove());document.body.dataset.world="";if(!song)return;
+ if(!WID){const a=await xLoad();WID=new Map;for(const[w,ss]of Object.entries(a.worlds||{}))for(const S of ss)for(const it of S.items||[])WID.set(it.lrclib,[w,S.k])}
+ const m=song&&WID.get(song.lrclib);if(!m)return;document.body.dataset.world=m[0];const f=document.createElement("div");f.className="pwfx";p.prepend(f);
+ const fx=m[1]=="goblin"||m[1]=="cloy"?"snow":m[0]=="anime"?"petal":"rain";wFx(f,fx,fx=="rain"?1:14)}
 
 /* Search panel: recent searches + browse cards */
 const rsG=()=>{try{return JSON.parse(localStorage.getItem("leyu_rs")||"[]")}catch(e){return[]}},rsS=v=>{try{localStorage.setItem("leyu_rs",JSON.stringify(v.slice(0,14)))}catch(e){}},rsA=q=>rsS([q,...rsG().filter(x=>x.toLowerCase()!=q.toLowerCase())]);
