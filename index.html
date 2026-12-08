@@ -345,7 +345,7 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 /* ===== Worlds (Anime / K-drama) ===== */
 .sbh{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.38);padding:14px 12px 4px}
 .wcards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
-.wcard{position:relative;height:auto;aspect-ratio:16/10;max-height:400px;border:0;border-radius:20px;overflow:hidden;background:#222 center 25%/cover;cursor:pointer;text-align:left;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;transition:transform .2s}
+.wcard{position:relative;width:100%;height:clamp(200px,24vw,400px);border:0;border-radius:20px;overflow:hidden;background:#222 center 25%/cover;cursor:pointer;text-align:left;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;transition:transform .2s}
 .wcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.75))}
 .wcard.wc-anime::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(255,120,180,.35),transparent 60%)}
 .wcard:hover{transform:translateY(-3px)}.wcard span{font-size:14px;opacity:.85}.wcard b{font-size:clamp(26px,3vw,44px);font-weight:800;letter-spacing:-.01em}.wcard i{position:absolute;inset:0;z-index:-2;background:center/cover;opacity:0;transition:opacity 1.6s ease,transform 8s ease;transform:scale(1.04)}.wcard i.on{opacity:1;transform:scale(1.1)}
@@ -443,7 +443,7 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .wspk{position:fixed;z-index:320;pointer-events:none;font-style:normal;color:#ff8fc8;font-size:14px;transform:translate(-50%,-50%);animation:wsk .9s ease-out forwards}@keyframes wsk{to{transform:translate(-50%,10px) scale(.4);opacity:0}}
 /* player effect for songs from a world */
 .pwfx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0;opacity:.4;--h:110vh}
-@media(max-width:760px){.wcards{gap:10px}.wcard{aspect-ratio:3/2;padding:14px}.wcard b{font-size:24px}
+@media(max-width:760px){.wcards{gap:10px}.wcard{height:auto;aspect-ratio:3/2;padding:14px}.wcard b{font-size:24px}
  .wh{height:440px;border-radius:22px}.wht{max-width:100%;padding:20px}.whc{opacity:.6}.wpic.p0{width:58%;top:4%}.wpic.p1{width:36%;top:30%;right:52%}.wpic.p2{width:30%;bottom:auto;top:40%}.wpic.p3{width:26%;right:56%;top:-2%}.wpic.p4{display:none}
  .wht::before{content:"";position:absolute;inset:-60px 0 0;z-index:-1;background:linear-gradient(180deg,transparent,rgba(0,0,0,.45))}
  .wb{padding:18px 16px 6px;border-radius:22px}.wbg{inset:0;opacity:.35;-webkit-mask-image:none;mask-image:none}}
