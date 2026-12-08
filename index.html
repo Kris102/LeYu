@@ -321,6 +321,15 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .tri{flex:1;min-width:0}.tri b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tri .sub{font-size:14px}
 .tpl{width:54px;height:54px;border-radius:50%;border:0;background:var(--ac);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 8px 24px rgba(91,155,246,.45);transition:transform .15s}.tr1c:hover .tpl{transform:scale(1.07)}
 @media(max-width:760px){.tr1c{padding:14px;gap:14px}.tr1 .cv{width:80px;height:80px}.tri b{font-size:21px}.tpl{width:44px;height:44px}#lsp{left:12px;bottom:calc(var(--barh,90px) + 10px)}#lsm{left:12px;bottom:calc(var(--barh,90px) + 46px)}}
+
+/* ===== Word pop-up dictionary ===== */
+#pop{width:min(360px,calc(100vw - 16px));max-height:62vh;overflow:auto;padding:16px 18px!important}#pop .pw{font-size:30px;line-height:1.15}#pop .pr{font-size:15px;color:#9fb7ff;margin-top:4px}
+.pdx{margin-top:8px}.pe{padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}.pdx .pe:first-child{border-top:0;padding-top:2px}
+.pe .ph{font-size:17px;font-weight:700}.pe .ph small{font-weight:500;color:var(--dim);margin-left:8px;font-size:13px}
+.pwhy{font-size:12px;color:#ffc07a;margin-top:3px}.ptgs{margin-top:4px}.ptg{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.1);color:#cfd8ff;margin:0 4px 0 0}.ptg.c{background:rgba(80,200,120,.18);color:#6fdc8c}
+.pe ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.42}.pe li{margin:3px 0}.pe .pp{display:block;font-size:11px;color:var(--dim);font-style:italic}
+.psx{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-top:10px}
+.pf{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08);font-size:12px}.pf:empty{display:none}#pop .pf a{color:var(--ac);display:inline;margin:0}.pf .src{color:var(--dim);margin-left:auto}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -464,15 +473,78 @@ function render(){const ly=$("#ly");ly.innerHTML="";cur=-1;if(!L.length){ly.inne
   pt.forEach(([k,el],j)=>{el.className=(j&&!two?"sm ":"")+"c-"+k;m.append(el)});
   const b=document.createElement("button");b.className="b lp";b.textContent="↻";b.title="Loop this line";b.onclick=e=>{e.stopPropagation();const a=l.t+off,z=L[i+1]?L[i+1].t+off:a+4;let A2=sn(a),B2=sn(z);if(B2<=A2)B2=z;setLoop(A2,B2)};
   d.append(m,b);d.onclick=e=>{if(!e.target.closest(".w"))seek(l.t+off)};if(l.k){d.classList.add("kar");d._k=[...m.querySelectorAll(".c-o,.c-r")].map(kz)}ly.append(d)});kL=null}
+
+/* ===== Pop-up dictionary (like Yomitan / Zhongwen / 10ten): CC-CEDICT for Chinese, JMdict for Japanese (with de-conjugation),
+   kengdic for Korean (with ending stripping); Wiktionary, then Google, as fallbacks. Files: dict/{zh,ja,ko}/{shard}.json, built by tools/build_dict.py */
+const DN={zh:256,ja:1024,ko:256},DC=new Map;
+const dSh=(k,n)=>{const c=[...k];return(c[0].codePointAt(0)*65599+(c.length>1?c[1].codePointAt(0):0))%n};
+const dLoad=(g,i)=>{const k=g+i;if(!DC.has(k))DC.set(k,FILE?Promise.resolve({}):fetch("dict/"+g+"/"+i+".json").then(r=>r.ok?r.json():{}).catch(()=>({})));return DC.get(k)};
+const dGet=async(g,k)=>k?((await dLoad(g,dSh(k,DN[g])))[k]||null):null;
+/* Japanese de-conjugation: rules [ending, replacement, from-types, to-type, label] */
+const DR=[],DRr=(a,b,i,o,w)=>DR.push([a,b,i,o,w]);
+["ます","ました","ません","ませんでした","ましょう","まして"].forEach(x=>DRr(x,"",["*"],"stem","polite"));
+["たい","たかった","たくて","たければ"].forEach(x=>DRr(x,"",["*"],"stem","want to"));DRr("たくない","",["*"],"stem","don't want to");DRr("ながら","",["*"],"stem","while");DRr("なさい","",["*"],"stem","command");DRr("そう","",["*"],"stem","looks like");
+["ない","なかった","なくて","なければ","なきゃ","ず","ずに","ねえ","なく"].forEach(x=>DRr(x,"",["*"],"neg","negative"));
+DRr("れる","",["v1"],"neg","passive");DRr("られる","",["v1"],"neg","passive/potential");DRr("せる","",["v1"],"neg","causative");DRr("させる","",["v1"],"neg","causative");DRr("る","",["v1"],"pot","potential");
+[["ている","て"],["ていた","て"],["ていて","て"],["ています","て"],["ていました","て"],["ていない","て"],["てる","て"],["てた","て"],["てない","て"],["てく","て"],["ていく","て"],["てくる","て"],["てきた","て"],["てしまう","て"],["てしまった","て"],["ちゃう","て"],["ちゃった","て"],["てあげる","て"],["てくれる","て"],["てくれた","て"],["てもらう","て"],["てほしい","て"],["ても","て"],["てください","て"],["でいる","で"],["でいた","で"],["でる","で"],["でた","で"],["じゃう","で"],["じゃった","で"],["でも","で"],["でください","で"],["たら","た"],["だら","だ"],["たり","た"],["だり","だ"]].forEach(([a,b])=>DRr(a,b,["*"],"*","-te form"));
+[["う","い","わ","え","お","って","った"],["く","き","か","け","こ","いて","いた"],["ぐ","ぎ","が","げ","ご","いで","いだ"],["す","し","さ","せ","そ","して","した"],["つ","ち","た","て","と","って","った"],["ぬ","に","な","ね","の","んで","んだ"],["ぶ","び","ば","べ","ぼ","んで","んだ"],["む","み","ま","め","も","んで","んだ"],["る","り","ら","れ","ろ","って","った"]]
+ .forEach(([u,i,a,e,o,te,ta])=>{DRr(i,u,["stem"],"v5","");DRr(a,u,["neg"],"v5","");DRr(e,u,["pot"],"v5","");DRr(te,u,["*"],"v5","-te form");DRr(ta,u,["*"],"v5","past");DRr(o+"う",u,["*"],"v5","let's");DRr(e+"ば",u,["*"],"v5","if");DRr(e,u,["*"],"v5","command")});
+DRr("","る",["stem","neg"],"v1","");DRr("て","る",["*"],"v1","-te form");DRr("た","る",["*"],"v1","past");DRr("よう","る",["*"],"v1","let's");DRr("れば","る",["*"],"v1","if");DRr("ろ","る",["*"],"v1","command");DRr("よ","る",["*"],"v1","command");
+DRr("し","する",["stem","neg"],"vs","");DRr("して","する",["*"],"vs","-te form");DRr("した","する",["*"],"vs","past");DRr("しよう","する",["*"],"vs","let's");DRr("すれば","する",["*"],"vs","if");DRr("しろ","する",["*"],"vs","command");
+DRr("き","くる",["stem"],"vk","");DRr("こ","くる",["neg"],"vk","");DRr("きて","くる",["*"],"vk","-te form");DRr("きた","くる",["*"],"vk","past");DRr("こよう","くる",["*"],"vk","let's");DRr("来","来る",["stem","neg"],"vk","");DRr("来て","来る",["*"],"vk","-te form");DRr("来た","来る",["*"],"vk","past");
+DRr("行って","行く",["*"],"v5","-te form");DRr("行った","行く",["*"],"v5","past");DRr("いって","いく",["*"],"v5","-te form");DRr("いった","いく",["*"],"v5","past");
+[["く","adverb"],["くて","-te form"],["かった","past"],["くない","negative"],["くなかった","past negative"],["ければ","if"],["さ","-ness"],["そう","looks"],["すぎる","too"],["き",""]].forEach(([a,w])=>DRr(a,"い",["*"],"adj-i",w));
+function deinf(w){const out=[{w,t:"*",why:[]}],seen=new Set([w+"|*"]);
+ for(let i=0;i<out.length&&out.length<400;i++){const c=out[i];if(c.why.length>=4)continue;
+  for(const[a,b,ins,o,why]of DR){if(!ins.includes(c.t)||!c.w.endsWith(a)||(c.w.length<=a.length))continue;const nw=c.w.slice(0,c.w.length-a.length)+b,k=nw+"|"+o;if(seen.has(k))continue;seen.add(k);out.push({w:nw,t:o,why:why?[why,...c.why]:c.why})}}
+ return out.filter(c=>["*","v5","v1","vk","vs","adj-i"].includes(c.t))}
+const posOk=(e,t)=>{if(t=="*")return true;const P=e[2].flatMap(x=>x[0]);return t=="v5"?P.some(p=>p.startsWith("v5")):t=="v1"?P.some(p=>p=="v1"||p=="v1-s"):t=="vk"?P.includes("vk"):t=="vs"?P.some(p=>p.startsWith("vs")):t=="adj-i"?P.some(p=>p=="adj-i"||p=="adj-ix"):false};
+/* Korean: strip particles / verb endings and undo contractions (봤어 → 보다, 사랑해 → 사랑하다, 갑니다 → 가다) */
+const KEND=["었습니다","았습니다","했습니다","습니다","니다","었어요","았어요","했어요","어요","아요","해요","여요","으세요","세요","었어","았어","했어","어서","아서","해서","으면","면","으니까","니까","는데","은데","지만","거야","잖아","을게","겠어","겠다","을까","고","지","게","네","죠","자","던","는","은","을","를","이","가","에","에서","에게","의","도","로","으로","와","과","랑","만","까지","부터","처럼","보다","한테","께","어","아","해","요","야","다"];
+function krDe(w){const S=new Set([w]),hs=x=>{const c=x.charCodeAt(x.length-1)-0xAC00;return c>=0&&c<11172?c:-1},mk=(L,V,T)=>String.fromCharCode(0xAC00+(L*21+V)*28+T);
+ const add=st=>{if(!st)return;S.add(st);S.add(st+"다");if(st.endsWith("해"))S.add(st.slice(0,-1)+"하다");const c=hs(st);if(c<0)return;const L=Math.floor(c/588),V=Math.floor(c%588/28),T=c%28,b=st.slice(0,-1);
+  const un={9:8,14:13,6:20,10:11,1:L==18?0:1}[V];if(T==20){const v=un??V;S.add(b+mk(L,v,0)+"다");S.add(b+mk(L,V,0)+"다")}if([4,8,17].includes(T))S.add(b+mk(L,V,0)+"다");if(T==0&&un!=null)S.add(b+mk(L,un,0)+"다")};
+ add(w);for(const e of KEND)if(w.endsWith(e)&&w.length>e.length){const st=w.slice(0,-e.length);add(st);for(const e2 of KEND)if(st.endsWith(e2)&&st.length>e2.length)add(st.slice(0,-e2.length))}
+ return[...S].sort((a,b)=>b.length-a.length)}
+async function wikt(g,w){try{const j=await(await fetch("https://en.wiktionary.org/api/rest_v1/page/definition/"+encodeURIComponent(w))).json(),P=j[g]||[];if(!P.length)return null;const tx=h=>{const d=document.createElement("div");d.innerHTML=h;d.querySelectorAll("ul,ol,dl").forEach(x=>x.remove());return d.textContent.trim()};
+ return{m:w,src:"Wiktionary",items:P.slice(0,3).map(p=>({hw:w,rd:"",tags:[p.partOfSpeech],defs:p.definitions.slice(0,4).map(d=>["",tx(d.definition)]).filter(d=>d[1])}))}}catch(e){return null}}
+const JPOS={v1:"ichidan verb",v5:"godan verb",vk:"kuru verb",vs:"suru verb","vs-i":"suru verb","adj-i":"i-adjective","adj-na":"na-adjective","adj-no":"no-adjective",n:"noun",adv:"adverb",prt:"particle",exp:"expression",int:"interjection",pn:"pronoun",conj:"conjunction","aux-v":"auxiliary verb",ctr:"counter",suf:"suffix",pref:"prefix",vi:"intransitive",vt:"transitive","adj-pn":"pre-noun adjective","adv-to":"adverb (と)"};
+const jpos=p=>JPOS[p]||(p.startsWith("v5")?"godan verb":p.startsWith("v1")?"ichidan verb":p);
+async function dLook(g,tail){
+ if(g=="ko"){const w=tail.split(/\s/)[0].replace(/[^가-힯㄰-㆏]/g,"");if(!w)return null;
+  for(const c of krDe(w)){const e=await dGet("ko",c);if(e)return{m:c,src:"kengdic",items:e.map(([hw,h,d,a])=>({hw,rd:h,tags:a?["common"]:[],defs:d.map(x=>["",x])}))}}return wikt("ko",w)}
+ const T=[...tail].slice(0,16);
+ if(g=="zh"){const pre=T.map((_,i)=>T.slice(0,T.length-i).join("")),hits=await Promise.all(pre.map(k=>dGet("zh",k)));const i=hits.findIndex(Boolean);
+  if(i<0)return wikt("zh",T[0]);const k=pre[i],tr=/[一-鿿]/.test(k);
+  return{m:k,src:"CC-CEDICT",items:hits[i].map(([t,s,p,d])=>({hw:k==t&&t!=s?t+"  "+s:s!=t?s+"  "+t:s,rd:p,tags:[],defs:d.split("; ").map(x=>["",x])}))}}
+ for(let n=T.length;n>0;n--){const k=T.slice(0,n).join(""),C=deinf(k),R=[];
+  for(const c of C){const es=await dGet("ja",c.w);if(!es)continue;for(const e of es)if(posOk(e,c.t)&&!R.some(r=>r.e===e))R.push({e,c})}
+  if(R.length){R.sort((a,b)=>b.e[3]-a.e[3]);return{m:k,src:"JMdict",items:R.slice(0,4).map(({e,c})=>{const[kj,kn,ss,cm]=e,hw=kj.includes(c.w)?c.w:kn.includes(c.w)&&!kj.length?c.w:kj[0]||kn[0];
+   return{hw,rd:kn.filter(x=>x!=hw).join("・"),tags:cm?["common"]:[],why:c.why.length?c.why.join(" · ")+" ← "+c.w:"",defs:ss.map(([P,gl],i)=>[i&&String(P)==String(ss[i-1][0])?"":[...new Set(P.map(jpos))].join(", "),gl])}})}}}
+ return wikt("ja",T.slice(0,4).join(""))}
+const dLang=(t,l)=>/[가-힯]/.test(t)?"ko":/[぀-ヿ]/.test(t)||(song&&lg(song)=="ja"&&/[一-鿿]/.test(t))||/[぀-ヿ]/.test(l.o||"")?"ja":/[㐀-鿿]/.test(t)?"zh":"";
+function dTail(w,l){const row=w.closest(".c-o,.c-r");let tail=w.dataset.o||w.textContent;
+ if(row&&row.classList.contains("c-o")){let o=0;const tw=document.createTreeWalker(row,NodeFilter.SHOW_TEXT);while(tw.nextNode()){if(w.contains(tw.currentNode))break;o+=tw.currentNode.data.length}tail=row.textContent.slice(o)}
+ else if(w.dataset.o){const i=(l.o||"").indexOf(w.dataset.o);if(i>=0)tail=l.o.slice(i)}
+ return tail.replace(/^\s+/,"").split(/[\s、。，,.!?！？「」『』（）()…・~～“”"'：:；;]/)[0]}
+const dLinks=(g,w)=>g=="zh"?[["Pleco","plecoapi://x-callback-url/s?q="+encodeURIComponent(w)],["MDBG","https://www.mdbg.net/chinese/dictionary?wdqb="+encodeURIComponent(w)]]:g=="ja"?[["Jisho","https://jisho.org/search/"+encodeURIComponent(w)],["Weblio","https://ejje.weblio.jp/content/"+encodeURIComponent(w)]]:g=="ko"?[["Naver","https://korean.dict.naver.com/koendict/#/search?query="+encodeURIComponent(w)],["KRDict","https://krdict.korean.go.kr/eng/dicSearch/search?nation=eng&nationCode=6&mainSearchWord="+encodeURIComponent(w)]]:[];
 const pop=$("#pop");
 $("#ly").onclick=e=>{const w=e.target.closest(".w");if(!w){pop.style.display="none";return}const t=w.textContent,tk=t.toLowerCase(),l=L[+w.closest(".l").dataset.i]||{};
  const ws=(l.w||[]).filter(Array.isArray),lc=v=>String(v||"").toLowerCase(),key=lc(w.dataset.o||t);
  let m=w.dataset.k!=null?(l.w||[])[+w.dataset.k]:null;
  if(!m)m=ws.find(x=>x.slice(0,2).some(v=>lc(v)==key||lc(v).replace(/\s+/g,"")==key.replace(/\s+/g,"")))||ws.find(x=>x.slice(0,2).some(v=>v&&(lc(v).includes(tk)||(String(v).length>1&&tk.includes(lc(v))))));
- pop.innerHTML="";const mk=(c,x)=>{const d=document.createElement("div");d.className=c;d.textContent=x;pop.append(d)};mk("pw",t);
- if(m){mk("pr",m[1]?m[0]+" · "+m[1]:m[0]);mk("pm",m[2]||"")}else{const q=w.dataset.o||t;mk("pr",q!=t?q:"");const d=document.createElement("div");d.className="pm pld";d.textContent="Looking up the meaning";pop.append(d);gt(q).then(r=>{d.className="pm";d.textContent=r.tr||"No result";if(r.bd){const b=document.createElement("div");b.className="pn";b.textContent=r.bd;d.after(b)}}).catch(()=>{d.className="pm";d.textContent="Lookup needs internet (open the saved file locally)."})}
- if(l.e)mk("pl","“"+l.e+"”");if(l.n)mk("pn",l.n);
- const r=w.getBoundingClientRect();pop.style.display="block";pop.style.left=Math.min(r.left,innerWidth-260)+"px";pop.style.top=Math.min(r.bottom+8,innerHeight-220)+"px"};
+ pop.innerHTML="";const mk=(c,x,h)=>{const d=document.createElement("div");d.className=c;if(x!=null)d.textContent=x;(h||pop).append(d);return d};
+ const tail=dTail(w,l),g=dLang(tail,l),q=w.dataset.o||t,hd=mk("pw",m?m[0]:q),rd=mk("pr",m&&m[1]?m[1]:"");
+ if(m&&m[2]){mk("psx","In this song");mk("pm",m[2])}
+ const box=mk("pdx");mk("pm pld","Looking up the meaning",box);if(l.e)mk("pl","“"+l.e+"”");if(l.n)mk("pn",l.n);const foot=mk("pf");
+ const r=w.getBoundingClientRect(),place=()=>{pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pop.offsetWidth-8))+"px";pop.style.top=Math.max(8,Math.min(r.bottom+8,innerHeight-pop.offsetHeight-8))+"px"};pop.style.display="block";place();
+ const goo=()=>gt(q).then(x=>{box.innerHTML="";mk("pm",x.tr||"No result",box);if(x.bd)mk("pn",x.bd,box);place()}).catch(()=>{box.innerHTML="";mk("pm","Lookup needs internet.",box);place()});
+ if(!g){goo();return}
+ dLook(g,tail).then(res=>{if(!res){goo();return}box.innerHTML="";if(!m){hd.textContent=res.m;rd.textContent=res.items[0]&&res.items[0].hw==res.m?res.items[0].rd:""}
+  res.items.forEach((it,ix)=>{const pe=mk("pe",null,box),ph=mk("ph",null,pe);ph.append(it.hw);if(!ix&&it.hw==hd.textContent&&(!it.rd||it.rd==rd.textContent))ph.remove();if(it.rd&&!(it.hw==res.m&&rd.textContent==it.rd)){const s=document.createElement("small");s.textContent=it.rd;ph.append(s)}
+   if(it.why)mk("pwhy",it.why,pe);if(it.tags.length){const tg=mk("ptgs",null,pe);it.tags.forEach(x=>{const s=document.createElement("span");s.className="ptg"+(x=="common"?" c":"");s.textContent=x;tg.append(s)})}
+   const ol=document.createElement("ol");it.defs.slice(0,6).forEach(([pp,gl])=>{const li=document.createElement("li");if(pp){const s=document.createElement("span");s.className="pp";s.textContent=pp;li.append(s)}li.append(gl);ol.append(li)});pe.append(ol)});
+  dLinks(g,res.m).forEach(([n,u])=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent=n;foot.append(a)});const sc=document.createElement("span");sc.className="src";sc.textContent=res.src;foot.append(sc);place()}).catch(goo)};
 function tick(){requestAnimationFrame(tick);if(!buf&&!song)return;draw();{const f=L.find(x=>x.t!=null),k=$("#skp");k.style.display=f&&has()&&f.t+off-1>2&&pos()<f.t+off-1&&!skpX?"flex":"none"}updBar();
  const p=pos();if(isYT()&&playing&&loopOn&&A!=null&&B>A&&p>=B){play(A);return}let c=-1;for(let i=0;i<L.length;i++){if(L[i].t+off<=p)c=i;else break}
  if(c!=cur){cur=c;document.querySelectorAll(".l").forEach(e=>e.classList.toggle("on",+e.dataset.i==c));const e=document.querySelector(".l.on");if(e&&c>=0)e.scrollIntoView({block:"center",behavior:"smooth"})}kUp(p)}
