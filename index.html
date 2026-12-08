@@ -230,21 +230,31 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 
 /* iOS Safari ignores overflow+border-radius on blurred children: clip explicitly */
 #xhero,.xah{-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black);transform:translateZ(0)}
+
+/* Top bar: icon buttons, one line on phones; word popup loading state */
+#svb,#cfb{min-width:40px;justify-content:center}#svb:disabled{opacity:1;color:var(--ac)}#svb svg,#cfb svg{display:block}
+.pld{color:var(--dim);font-size:13px;display:flex;align-items:center;gap:8px}.pld::before{content:"";width:12px;height:12px;flex:none;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:pldsp .8s linear infinite}@keyframes pldsp{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+ #top{flex-wrap:nowrap!important;position:relative;gap:6px!important}
+ #top h2{flex:1 1 auto;min-width:0;margin-right:2px}#tt,#ar{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #top .b.ic{width:38px;height:38px;min-width:38px;padding:0!important;display:inline-grid;place-items:center;flex:none}
+ #top #st{position:absolute;left:0;top:calc(100% - 6px);font-size:11px;white-space:nowrap;pointer-events:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
 <section id="home" class="show"><button id="sbo" title="Expand sidebar" aria-label="Expand sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg></button><aside id="sb" class="g"><div class="sbh"><b>Your Library</b><button class="ib" id="imp" title="Import">＋</button></div><div class="srch"><input id="sq" class="b" placeholder="Search library"></div><div id="sl"></div><button id="sbt" title="Collapse sidebar" aria-label="Collapse sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"/></svg></button></aside>
 <main id="hm"><div class="top"><div id="logo" role="img" aria-label="LeYu 乐语"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="lgo" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#9cc2ff"/><stop offset=".42" stop-color="#7b5cff"/><stop offset=".8" stop-color="#5a23d6"/><stop offset="1" stop-color="#3a0f8f"/></radialGradient><radialGradient id="lgg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7b5cff" stop-opacity=".55"/><stop offset="1" stop-color="#7b5cff" stop-opacity="0"/></radialGradient></defs><rect width="64" height="64" rx="15" fill="#0c0a16"/><circle cx="32" cy="31" r="30" fill="url(#lgg)"/><path d="M32 10a20 20 0 1 1-10.6 37l-8.4 4.6 2.6-9A20 20 0 0 1 32 10z" fill="url(#lgo)"/><g fill="#fff"><rect x="20.2" y="26.5" width="3.6" height="9" rx="1.8"/><rect x="26.2" y="21.5" width="3.6" height="19" rx="1.8"/><rect x="32.2" y="17.5" width="3.6" height="27" rx="1.8"/><rect x="38.2" y="23.5" width="3.6" height="15" rx="1.8"/><rect x="44.2" y="28" width="3.6" height="6" rx="1.8"/></g></svg><b>LeYu</b><span>乐语</span></div><span id="cnt"></span><div class="seg2" id="tabs"><button data-v="dsc" class="on">Explore</button><button data-v="lib">Library</button></div><span class="sp"></span><button class="b" id="ren" style="display:none">Edit info</button><button class="b" id="bkp" title="Download whole library">Backup</button><button class="b" id="rst" title="Restore from backup file">Restore</button><input type="file" id="rsf" hidden accept=".leyubackup"><button class="b" id="ed">Edit</button><button class="b" id="del" style="display:none">Delete</button></div>
 <div id="libv"><div class="pills" id="pills"></div><div id="qt" class="qt"></div><div id="lib"></div></div>
-<div id="dscv" hidden><div class="seg2 xl" id="xl"><button data-l="zh">中文</button><button data-l="ja">日本語</button><button data-l="ko">한국어</button></div><div class="srch dsrch"><input id="dq" class="b" placeholder="Search any song, artist or lyric…" enterkeyhint="search"><button class="b on" id="dgo">Search</button><button class="b" id="dkey" title="Optional: lets the app find each song's YouTube video by itself">YouTube key</button><button class="b" id="dx" hidden aria-label="Clear search">✕</button></div>
+<div id="dscv" hidden><div class="seg2 xl" id="xl"><button data-l="zh">中文</button><button data-l="ja">日本語</button><button data-l="ko">한국어</button></div><div class="srch dsrch"><input id="dq" class="b" placeholder="Song, artist, lyric or YouTube link…" enterkeyhint="search"><button class="b on" id="dgo">Search</button><button class="b" id="dkey" title="Optional: lets the app find each song's YouTube video by itself">YouTube key</button><button class="b" id="dx" hidden aria-label="Clear search">✕</button></div>
 <div class="sub" id="dst"></div><div id="dres" class="dres"></div><div id="xp"><div id="xhero" hidden></div><div id="xsec"></div></div><div id="xav" hidden></div></div></main></section>
 <section id="player">
  <div id="top">
   <button class="b" id="back">‹ Home</button>
-  <h2><span id="tt">Untitled</span><small id="ar"></small></h2><button class="b on" id="svb" style="display:none">＋ Save to library</button>
+  <h2><span id="tt">Untitled</span><small id="ar"></small></h2><button class="b ic" id="svb" style="display:none" aria-label="Save to library"></button>
   <button class="b ic" id="vo" title="Original script"></button><button class="b ic on" id="vr" title="Romanization"></button><button class="b ic" id="vt" title="Translation"></button>
   <span class="row" id="ofw">Lyrics offset <button class="b" id="om">−</button><span id="ov" style="min-width:48px;text-align:center">0.0s</span><button class="b" id="op">+</button></span>
-  <span class="sub" id="st"></span><div id="skp"><span id="skg" title="Jump to first lyric">Skip intro</span><span id="skx" title="Dismiss for this song" aria-label="Dismiss">✕</span></div><button class="b" id="fm">A−</button><button class="b" id="fp">A+</button><select class="b" id="bgm" title="Lyrics background"><option value="sh">Background: Flow</option><option value="vid">Background: Video</option><option value="art">Background: Album art</option></select><button class="b" id="ntb">Notes</button><button class="b" id="cfb">Configure</button>
+  <span class="sub" id="st"></span><div id="skp"><span id="skg" title="Jump to first lyric">Skip intro</span><span id="skx" title="Dismiss for this song" aria-label="Dismiss">✕</span></div><button class="b" id="fm">A−</button><button class="b" id="fp">A+</button><select class="b" id="bgm" title="Lyrics background"><option value="sh">Background: Flow</option><option value="vid">Background: Video</option><option value="art">Background: Album art</option></select><button class="b" id="ntb">Notes</button><button class="b ic" id="cfb" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
  </div>
  <div id="ly"><div class="l on" style="filter:none">Load an .lrc file to begin.<br><small style="font-size:.4em;font-weight:400;font-family:monospace">Per timestamp, up to 3 lines: original / romanization / translation</small></div></div>
  </section>
@@ -366,7 +376,7 @@ function normLines(a){return(Array.isArray(a)?a:[]).map(x=>{if(Array.isArray(x))
 const normLoops=a=>(Array.isArray(a)?a:[]).map(l=>({name:l&&l.name,start:toSec(l&&l.start),end:toSec(l&&l.end)})).filter(l=>isFinite(l.start)&&isFinite(l.end)&&l.end>l.start);
 function parse(t){const m=new Map,JA=/[\u3040-\u30ff]/.test(t);for(const ln of t.split(/\r?\n/)){const r=[...ln.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];if(!r.length)continue;const x=ln.replace(/\[[^\]]*\]/g,"").trim();if(!x||/^(作词|作曲|编曲|制作人|作詞|編曲|词|曲|歌手|专辑|Lyrics|Lyricist|Composer|Arranger|Producer|Written by|Music)\s*[:：]/i.test(x))continue;for(const q of r){const k=(+q[1]*60+ +q[2]).toFixed(2);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}}
  return[...m].map(([k,p])=>({t:+k,o:p[0],r:p[1],e:p[2]})).sort((a,b)=>a.t-b.t).map(l=>{if(!l.r&&!JA&&/[\u4e00-\u9fff]/.test(l.o)&&window.pinyinPro)try{l.r=pinyinPro.pinyin(l.o)}catch(e){}return l})}
-function render(){const ly=$("#ly");ly.innerHTML="";cur=-1;if(!L.length){ly.innerHTML='<div class="l on" style="filter:none">No lyrics yet — use Configure → Replace lyrics.</div>';return}
+function render(){const ly=$("#ly");ly.innerHTML="";cur=-1;if(!L.length){ly.innerHTML='<div class="l on" style="filter:none">No lyrics yet — use ⚙ Settings → Replace lyrics.</div>';return}
  L.forEach((l,i)=>{const d=document.createElement("div");d.className="l";d.dataset.i=i;const m=document.createElement("div"),o=l.o||"",r=l.r||"",tr=l.e||"",pt=[];
   if(VF.vo&&o)pt.push(["o",wd(o,l.w)]);if(VF.vr&&(r||!VF.vo))pt.push(["r",r?rw(o,r,l.w):wd(o,l.w)]);if(VF.vt&&tr){const a=document.createElement("div");a.textContent=tr;pt.push(["t",a])}
   if(!pt.length)pt.push(["o",wd(o,l.w)]);const two=pt.length==2&&pt[0][0]=="o"&&pt[1][0]=="t";m.className="m"+(two?" two":"");
@@ -379,7 +389,7 @@ $("#ly").onclick=e=>{const w=e.target.closest(".w");if(!w){pop.style.display="no
  let m=w.dataset.k!=null?(l.w||[])[+w.dataset.k]:null;
  if(!m)m=ws.find(x=>x.slice(0,2).some(v=>lc(v)==key||lc(v).replace(/\s+/g,"")==key.replace(/\s+/g,"")))||ws.find(x=>x.slice(0,2).some(v=>v&&(lc(v).includes(tk)||(String(v).length>1&&tk.includes(lc(v))))));
  pop.innerHTML="";const mk=(c,x)=>{const d=document.createElement("div");d.className=c;d.textContent=x;pop.append(d)};mk("pw",t);
- if(m){mk("pr",m[1]?m[0]+" · "+m[1]:m[0]);mk("pm",m[2]||"")}else{const q=w.dataset.o||t;mk("pr",q!=t?q:"");const d=document.createElement("div");d.className="pm";d.textContent="Looking up…";pop.append(d);gt(q).then(r=>{d.textContent=r.tr||"No result";if(r.bd){const b=document.createElement("div");b.className="pn";b.textContent=r.bd;d.after(b)}}).catch(()=>{d.textContent="Lookup needs internet (open the saved file locally)."})}
+ if(m){mk("pr",m[1]?m[0]+" · "+m[1]:m[0]);mk("pm",m[2]||"")}else{const q=w.dataset.o||t;mk("pr",q!=t?q:"");const d=document.createElement("div");d.className="pm pld";d.textContent="Looking up the meaning";pop.append(d);gt(q).then(r=>{d.className="pm";d.textContent=r.tr||"No result";if(r.bd){const b=document.createElement("div");b.className="pn";b.textContent=r.bd;d.after(b)}}).catch(()=>{d.className="pm";d.textContent="Lookup needs internet (open the saved file locally)."})}
  if(l.e)mk("pl","“"+l.e+"”");if(l.n)mk("pn",l.n);
  const r=w.getBoundingClientRect();pop.style.display="block";pop.style.left=Math.min(r.left,innerWidth-260)+"px";pop.style.top=Math.min(r.bottom+8,innerHeight-220)+"px"};
 function tick(){requestAnimationFrame(tick);if(!buf&&!song)return;draw();{const f=L.find(x=>x.t!=null),k=$("#skp");k.style.display=f&&has()&&f.t+off-1>2&&pos()<f.t+off-1&&!skpX?"flex":"none"}updBar();
@@ -495,7 +505,7 @@ function ytState(d){if(!isYT())return;if(d==1){if(!playing){playing=1;ui()}}else
 function ytErr(c){if(!song||!song.yt)return;const a=song.ytAlt||[],i=a.indexOf(song.yt);playing=0;ui();
  if(location.protocol=="file:"){$("#st").textContent="YouTube won’t play in a page opened as a file. Open LeYu from http://localhost (see notes).";return}
  if(i>=0&&i<a.length-1){song.yt=a[i+1];idb("put",song);$("#st").textContent="That video can’t be embedded, trying the next match…";ytLoad(song.yt)}
- else $("#st").textContent="This video can’t play here (YouTube error "+c+"). Use Configure → Change YouTube video."}
+ else $("#st").textContent="This video can’t play here (YouTube error "+c+"). Use ⚙ Settings → Change YouTube video."}
 function ytBox(){const w=$("#ytw"),home=$("#home").classList.contains("show"),on=!!(song&&!song.audio);w.classList.toggle("on",on);w.classList.toggle("vid",!FILE&&!!(song&&song.yt));w.classList.toggle("file",FILE);w.classList.toggle("home",home);
  const bgv=bgOn("vid");w.classList.toggle("bg",bgv);document.body.classList.toggle("ytv",on&&!home&&!bgv&&!!(song&&song.yt)&&!w.classList.contains("min"));ytDock();applyBg();if(song)$("#yts").href="https://www.youtube.com/results?search_query="+encodeURIComponent(((song.artist||"")+" "+(song.title||"")).trim())}
 function ytDock(){const w=$("#ytw"),dock=w.classList.contains("home")&&w.classList.contains("vid")&&!w.classList.contains("bg");w.classList.toggle("dock",dock);
@@ -538,7 +548,7 @@ $("#bk").onclick=()=>has()&&seek(pos()-5);$("#fw").onclick=()=>has()&&seek(pos()
 {const c=$("#spc");["0.5","0.75","0.9","1","1.1","1.25"].forEach(v=>{const b=document.createElement("button");b.className="b";b.textContent=v+"×";b.dataset.r=v;b.onclick=()=>{$("#sp").value=v;$("#sp").onchange({target:$("#sp")});spSync()};c.append(b)})}
 const spSync=()=>document.querySelectorAll("#spc .b").forEach(b=>b.classList.toggle("on",b.dataset.r==$("#sp").value));spSync();$("#sp").addEventListener("change",spSync);
 /* phones: tuck the less-used top-bar controls into the ⋯ menu */
-{const mq=matchMedia("(max-width:760px)"),ids=["#ofw","#fm","#fp","#bgm","#ntb"],fit=()=>{const box=$("#cfgx"),top=$("#top"),ref=$("#cfb");ids.forEach(q=>{const e=$(q);if(mq.matches)box.append(e);else top.insertBefore(e,ref)});ref.textContent=mq.matches?"⋯":"Configure";ref.setAttribute("aria-label","More")};mq.addEventListener("change",fit);fit()}
+{const mq=matchMedia("(max-width:760px)"),ids=["#ofw","#fm","#fp","#bgm","#ntb"],fit=()=>{const box=$("#cfgx"),top=$("#top"),ref=$("#cfb");ids.forEach(q=>{const e=$(q);if(mq.matches)box.append(e);else top.insertBefore(e,ref)});};mq.addEventListener("change",fit);fit()}
 $("#ntb").addEventListener("click",()=>{$("#cfg").style.display="none"});
 
 /* ---------- Lyrics-page background ---------- */
@@ -593,7 +603,17 @@ async function itSearch(term,c){const r=await(await fetch("https://itunes.apple.
 const itMatch=(res,t,a)=>{const T=nrm(t),A=nrm(a);return res.find(x=>{const xt=nrm(x.trackName),xa=nrm(x.artistName);return xt&&(xt==T||xt.includes(T)||T.includes(xt))&&(!A||xa.includes(A)||A.includes(xa))})};
 async function itCover(s){const q=(s.artist+" "+s.title).trim();for(const c of [...new Set([ctry(s.title+s.artist),"US"])]){const m=itMatch(await itSearch(q,c),s.title,s.artist);if(m)return art(m.artworkUrl100)}return""}
 let dN=0;
-async function dSearch(q){q=(q||"").trim();if(!q)return;$("#xp").hidden=$("#xav").hidden=true;$("#dx").hidden=false;$("#dq").value=q;const id=++dN,st=$("#dst"),box=$("#dres");st.textContent="Searching…";box.innerHTML="";let r;
+
+/* Paste a YouTube link in search: read the video title, then look for its lyrics */
+const ytClean=t=>String(t||"").replace(/[【「『《\[\(（].*?[】」』》\]\)）]/g," ").replace(/\b(official|music|video|mv|m\/v|lyrics?|audio|hd|4k|visualizer)\b/gi," ").replace(/官方|完整版|高音質|高音质|歌詞|歌词|動態|动态|MV/g," ").replace(/[|｜/\-–—_·•~:]+/g," ").replace(/\s+/g," ").trim();
+async function ytSearch(u){const id=ytId(u),n=++dN,st=$("#dst");$("#xp").hidden=$("#xav").hidden=true;$("#dx").hidden=false;$("#dres").innerHTML="";st.textContent="Reading the YouTube video…";
+ let v={};try{v=await(await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+id))).json()}catch(e){}
+ if(n!=dN)return;const raw=v.title||"",ch=(v.author_name||"").replace(/\s*-\s*Topic$|VEVO$/i,"").replace(/\s*(official|官方).*$/i,"").trim(),br=((raw.match(/[【「『《](.+?)[】」』》]/)||[])[1]||"").trim(),cl=ytClean(raw);
+ const cj=x=>/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(x)?x.replace(/[A-Za-z][A-Za-z .'&]*/g," ").replace(/\s+/g," ").trim():x,cb=cj(br),cc=cj(ch),cf=cj(ytClean(raw.replace(/[【「『《》』」】]/g," ")));
+ const qs=[...new Set([cb&&cc&&cc+" "+cb,cb,br&&ch&&ch+" "+br,br,cf,cl,ch&&!cl.includes(ch)&&ch+" "+cl].filter(Boolean))];let best=qs[0]||"";
+ for(const q of qs){try{const r=await(await fetch("https://lrclib.net/api/search?q="+encodeURIComponent(q))).json();if((r||[]).some(x=>x.syncedLyrics)){best=q;break}}catch(e){}if(n!=dN)return}
+ if(n!=dN)return;if(!best){st.textContent="Couldn’t read that video. Check the link.";return}dSearch(best,id,raw)}
+async function dSearch(q,yt,vt){q=(q||"").trim();if(!q)return;if(!yt&&/youtu\.?be/i.test(q)&&ytId(q))return ytSearch(q);$("#xp").hidden=$("#xav").hidden=true;$("#dx").hidden=false;$("#dq").value=q;const id=++dN,st=$("#dst"),box=$("#dres");st.textContent="Searching…";box.innerHTML="";let r;
  try{r=await(await fetch("https://lrclib.net/api/search?q="+encodeURIComponent(q))).json()}catch(e){if(id==dN)st.textContent="Couldn’t reach the online library. Check your internet connection.";return}
  if(id!=dN)return;const seen=new Set,its=(r||[]).filter(x=>x.syncedLyrics&&!x.instrumental&&!seen.has(nrm(x.trackName)+"|"+nrm(x.artistName))&&seen.add(nrm(x.trackName)+"|"+nrm(x.artistName)));
  st.textContent=its.length?its.length+(its.length==1?" song":" songs")+" with synced lyrics":"No songs with synced lyrics found. Try the title in its original script, or add the artist.";
@@ -602,15 +622,16 @@ async function dSearch(q){q=(q||"").trim();if(!q)return;$("#xp").hidden=$("#xav"
   cv.textContent=(it.trackName||"♪")[0];cv.style.background=`linear-gradient(135deg,hsl(${(it.id*37)%360} 60% 45%),#0b1f66)`;
   d.querySelector("b").textContent=it.trackName;if(mine.includes(it.id)){const p=document.createElement("span");p.className="pill ok";p.textContent="In library";d.querySelector("b").append(p)}
   d.querySelector(".sub").textContent=[it.artistName,it.albumName].filter(Boolean).join(" · ");d.lastChild.textContent=fmt(it.duration||0);
-  it._el=cv;d.onclick=()=>openOnline(it);box.append(d)});
+  it._el=cv;it._yt=yt;d.onclick=()=>openOnline(it);box.append(d)});
+ if(yt){st.textContent=(its.length?"Pick the matching lyrics for":"No synced lyrics found for")+" “"+(vt||q)+"”";const d=document.createElement("div");d.className="dr";d.innerHTML='<div class="cv"></div><div style="min-width:0"><b>Play the video without lyrics</b><div class="sub">You can add lyrics later in ⚙ Settings</div></div><span></span>';d.firstChild.style.backgroundImage=`url(https://i.ytimg.com/vi/${yt}/mqdefault.jpg)`;d.firstChild.style.backgroundSize="cover";d.onclick=()=>openSong({id:Date.now(),at:Date.now(),_tmp:1,title:ytClean(vt)||vt||"YouTube video",artist:"",lines:[],grammar:[],loops:[],cover:`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`,yt,ytAlt:[yt]});box.prepend(d)}
  /* covers, best effort: one iTunes search for the whole result list */
  try{const res=await itSearch(q,ctry(q));if(id!=dN)return;its.forEach(it=>{const m=itMatch(res,it.trackName,it.artistName);if(m){it._cover=art(m.artworkUrl100);it._el.textContent="";it._el.style.background="";it._el.style.backgroundImage=`url(${it._cover})`}})}catch(e){}}
-async function openOnline(it){const ex=((await idb("all"))||[]).find(s=>s.lrclib==it.id);if(ex)return openSong(ex);
- const s={id:Date.now(),at:Date.now(),_tmp:1,lrclib:it.id,title:it.trackName||"Untitled",artist:it.artistName||"",album:it.albumName||"",dur:it.duration||0,lines:parse(it.syncedLyrics||""),grammar:[],loops:[],cover:it._cover||""};
+async function openOnline(it){const ex=((await idb("all"))||[]).find(s=>s.lrclib==it.id);if(ex){if(it._yt&&ex.yt!=it._yt){ex.yt=it._yt;ex.ytAlt=[...new Set([it._yt,...(ex.ytAlt||[])])];idb("put",ex)}return openSong(ex)}
+ const s={id:Date.now(),at:Date.now(),_tmp:1,lrclib:it.id,title:it.trackName||"Untitled",artist:it.artistName||"",album:it.albumName||"",dur:it.duration||0,lines:parse(it.syncedLyrics||""),grammar:[],loops:[],cover:it._cover||""};if(it._yt){s.yt=it._yt;s.ytAlt=[it._yt]}
  const g=lg(s);s.lang=g=="oth"?"":g;$("#dst").textContent="Opening “"+s.title+"”…";
  s.cover=s.cover||await itCover(s).catch(()=>"")||"";$("#dst").textContent="";openSong(s)}
 /* Save button always shows the song's state: "＋ Save to library" or "✓ In library" */
-function svbSync(){const b=$("#svb");if(!song){b.style.display="none";return}b.style.display="";const t=!!song._tmp;b.textContent=t?"＋ Save to library":"✓ In library";b.classList.toggle("on",t);b.disabled=!t;b.title=t?"Keep this song in your library":"This song is in your library"}
+function svbSync(){const b=$("#svb");if(!song){b.style.display="none";return}b.style.display="";const t=!!song._tmp;b.innerHTML=t?'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>':'<svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>';b.disabled=!t;b.title=t?"Save to library":"In your library";b.setAttribute("aria-label",b.title)}
 $("#svb").onclick=async()=>{if(!song||!song._tmp)return;delete song._tmp;song.at=Date.now();await idb("put",song);svbSync();lib()};
 /* Explore: language switch, #1 hero, trending, artists, classics. Data: charts.json, built by charts.py on publish */
 const XL={zh:{c:"TW",where:"Taiwan & Hong Kong"},ja:{c:"JP",where:"Japan"},ko:{c:"US",where:"Korea"}};
