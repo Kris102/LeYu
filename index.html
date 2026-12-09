@@ -348,7 +348,7 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .wcard{position:relative;width:100%;height:clamp(200px,24vw,400px);border:0;border-radius:20px;overflow:hidden;background:#222 center 25%/cover;cursor:pointer;text-align:left;padding:16px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;transition:transform .2s}
 .wcard::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.75))}
 .wcard.wc-anime::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,rgba(255,120,180,.35),transparent 60%)}
-.wcard:hover{transform:translateY(-3px)}.wcard span{font-size:14px;opacity:.85}.wcard b{font-size:clamp(26px,3vw,44px);font-weight:800;letter-spacing:-.01em}.wcard i{position:absolute;inset:0;z-index:-2;background:center/cover;opacity:0;transition:opacity 1.6s ease,transform 8s ease;transform:scale(1.04)}.wcard i.on{opacity:1;transform:scale(1.1)}
+.wcard:hover{transform:translateY(-3px)}.wcard span{font-size:14px;opacity:.85}.wcard b{font-size:clamp(26px,3vw,44px);font-weight:800;letter-spacing:-.01em}.wcard i{position:absolute;inset:0;z-index:-2;background:center/cover;opacity:0;transition:opacity 1.6s ease,transform 8s ease;transform:scale(1.04)}.wcard i.on{opacity:1}
 #wv{position:relative;padding-bottom:30px;--wf:"Hiragino Sans","Apple SD Gothic Neo",system-ui,sans-serif}
 #wv.wv-anime{--wf:"Dela Gothic One","Hiragino Sans",system-ui,sans-serif}#wv.wv-kdrama{--wf:"Gowun Batang","Apple SD Gothic Neo",serif}
 .wh{position:relative;height:clamp(320px,40vw,460px);border-radius:28px;overflow:hidden;margin:4px 0 22px;isolation:isolate}
@@ -1141,7 +1141,7 @@ async function xRender(){const my=++xRN;document.querySelectorAll("#xl button").
  xRow(sec,"Start here · Creator’s picks",d.classics||[],it=>xCard(it));
  xRow(sec,{zh:"C-pop",ja:"J-pop",ko:"K-pop"}[xl]+" essentials",d.pop||[],it=>xCard(it));
  if(all.worlds){const h=document.createElement("div");h.className="xh";h.innerHTML="<h3>Worlds</h3>";const r=document.createElement("div");r.className="wcards";
-  [["anime","Anime","アニメの世界",WCI.anime],["kdrama","K-drama","드라마 속으로",WCI.kdrama]].forEach(([k,t,n,ims])=>{const b=document.createElement("button");b.className="wcard wc-"+k;b.innerHTML=ims.map((u,i)=>`<i${i?"":' class="on"'} style="background-image:url('${u}');background-position:${WCP[u]||"center 30%"}"></i>`).join("")+"<span></span><b></b>";if(ims.length>1){let j=0;const it=setInterval(()=>{if(!b.isConnected)return clearInterval(it);const I=b.querySelectorAll("i");I[j].classList.remove("on");j=(j+1)%I.length;I[j].classList.add("on")},5200)}b.querySelector("span").textContent=n;b.querySelector("b").textContent=t;b.onclick=()=>tab("w:"+k);r.append(b)});
+  [["anime","Anime","アニメの世界",WCI.anime],["kdrama","K-drama","드라마 속으로",WCI.kdrama]].forEach(([k,t,n,ims])=>{const b=document.createElement("button");b.className="wcard wc-"+k;b.innerHTML=ims.slice(0,1).map((u,i)=>`<i${i?"":' class="on"'} style="background-image:url('${u}');background-position:${WCP[u]||"center 30%"}"></i>`).join("")+"<span></span><b></b>";b.querySelector("span").textContent=n;b.querySelector("b").textContent=t;b.onclick=()=>tab("w:"+k);r.append(b)});
   sec.prepend(h,r)}
  await fyRow(sec,my)}
 async function xOpen(it,el){if(el)el.classList.add("ld");try{const ex=((await idb("all"))||[]).find(s=>s.lrclib==it.lrclib);if(ex){openSong(ex);return}
