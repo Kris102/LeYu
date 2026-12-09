@@ -661,6 +661,13 @@ body.tson #tst2{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
 #xhero.pk .xk::before{content:"";width:6px;height:6px;border-radius:50%;background:#ffd3e6;box-shadow:0 0 8px #ff8fc0}
 .xdots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;z-index:2}.xdots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.35);cursor:pointer;transition:width .3s,background .3s}.xdots button.on{width:22px;background:#fff}
 #bi{cursor:pointer}body:not(:has(#home.show)) #bi{cursor:default}
+
+/* sidebar toggle at the top; sidebar ends above the player bar */
+@media(min-width:761px){
+#sb #sbt{order:-1;align-self:flex-end!important;margin:0 0 4px!important;flex:none}
+#home.sbc #sb #sbt{align-self:center!important;margin:0 0 6px!important}
+body.hb #sb{margin-bottom:calc(var(--barh,70px) + 12px)!important;padding-bottom:16px!important}
+}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
