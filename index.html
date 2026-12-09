@@ -539,6 +539,38 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .wlogo.dk{filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.8))}
 .wb h2.hl{display:flex;align-items:center;gap:clamp(14px,3vw,34px);flex-wrap:wrap}.wlogo.two{max-width:min(44%,300px)}
 .wlogo.sh{filter:drop-shadow(0 1px 1px rgba(0,20,30,.6)) drop-shadow(0 0 12px rgba(0,30,45,.45))}
+
+#xhero{grid-template-columns:auto minmax(0,1fr) minmax(250px,300px);gap:30px;min-height:260px;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px -20px rgba(0,0,0,.6)}
+#xhero .xglow{opacity:.55}
+.xbig{position:absolute;top:0;right:0;bottom:0;width:62%;background:center 30%/cover;z-index:-2;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%);filter:saturate(1.15)}
+.xgrain{position:absolute;inset:0;z-index:-1;opacity:.13;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#xhero::after{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.2) 55%,rgba(0,0,0,.35))}
+.xht h2{font-size:clamp(34px,4vw,56px);letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.xbtns{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.xmeta{font-size:13px;color:rgba(255,255,255,.65);font-variant-numeric:tabular-nums}
+.xnext{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px;border-radius:20px;background:rgba(10,10,12,.28);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.xnh{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);padding:0 6px 6px}
+.xnr{display:flex;align-items:center;gap:12px;padding:7px 6px;border:0;border-radius:12px;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .15s}.xnr:hover{background:rgba(255,255,255,.08)}.xnr.ld{opacity:.6}
+.xnn{width:16px;font-weight:800;font-size:15px;color:rgba(255,255,255,.55);text-align:center}
+.xni{width:44px;height:44px;flex:none;border-radius:9px;background:#222 center/cover;display:grid;place-items:center;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.xnt{min-width:0;display:flex;flex-direction:column}.xnt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xnt small{font-size:12px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1100px){#xhero{grid-template-columns:auto minmax(0,1fr)}.xnext{display:none}}
+@media(max-width:760px){#xhero{grid-template-columns:118px 1fr;gap:16px}.xbig{width:75%;opacity:.4}.xht h2{font-size:26px}.xmeta{display:none}}
+
+/* Sidebar: floating frosted-glass panel */
+#home{background:radial-gradient(60% 50% at 0% 0%,color-mix(in srgb,var(--sba,#6d5bd0) 22%,transparent),transparent 70%),radial-gradient(50% 45% at 0% 100%,color-mix(in srgb,var(--sba,#6d5bd0) 12%,transparent),transparent 70%)}
+#sb{margin:12px 0 12px 12px!important;border-radius:24px!important;position:relative;overflow:hidden;
+ background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 45%,rgba(255,255,255,.04)),rgba(22,22,28,.55)!important;
+ backdrop-filter:blur(28px) saturate(170%)!important;-webkit-backdrop-filter:blur(28px) saturate(170%)!important;
+ border:1px solid rgba(255,255,255,.1)!important;border-right:1px solid rgba(255,255,255,.1)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.02),0 20px 50px -18px rgba(0,0,0,.7)!important}
+#sb::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;border-radius:inherit;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#sb::after{content:"";position:absolute;left:-30%;top:-20%;width:120%;height:45%;pointer-events:none;z-index:0;background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent);transform:rotate(-12deg)}
+#sb>*{position:relative;z-index:1}
+.sbn button{position:relative;overflow:visible}
+.sbn button.on{background:linear-gradient(90deg,rgba(255,255,255,.11),rgba(255,255,255,.03))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.sbn button.on::before{content:"";position:absolute;left:-10px;top:50%;width:3px;height:20px;margin-top:-10px;border-radius:0 3px 3px 0;background:#fff;box-shadow:0 0 10px 2px rgba(255,255,255,.55),0 0 22px 4px color-mix(in srgb,var(--sba,#8b7cf6) 60%,transparent)}
+#sb #sl{border-top:1px solid transparent!important;border-image:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent) 1!important}
+#sb .row2:hover{background:rgba(255,255,255,.06)!important}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -1132,7 +1164,9 @@ async function xRender(){const my=++xRN;document.querySelectorAll("#xl button").
  xRow(sec,"Keep learning",mine,s=>xCard({title:s.title||"Untitled",artist:s.artist||"",cover:s.cover,lrclib:s.id},0,()=>{rcA("s:"+s.id);openSong(s)}));
  if(!d){const p=document.createElement("p");p.className="sub";p.textContent=FILE?"Trending songs and artists show when LeYu is opened from https://kris102.github.io/LeYu/. Search works here.":"Couldn’t load trending songs right now. Search still works.";sec.prepend(p);return}
  const tr=d.trending||[],top=tr[0];
- if(top){hero.hidden=false;hero.innerHTML='<div class="xglow"></div><div class="xhc" role="button" tabindex="0"></div><div class="xht"><span class="xk"></span><h2></h2><p class="sub"></p><button class="b on xplay">▶  Play &amp; learn</button></div>';
+ if(top){hero.hidden=false;hero.innerHTML='<div class="xglow"></div><div class="xbig"></div><div class="xgrain"></div><div class="xhc" role="button" tabindex="0"></div><div class="xht"><span class="xk"></span><h2></h2><p class="sub"></p><div class="xbtns"><button class="b on xplay">▶  Play &amp; learn</button><span class="xmeta"></span></div></div><div class="xnext"><div class="xnh">Also trending</div></div>';
+  hero.querySelector(".xbig").style.backgroundImage=top.cover?`url("${top.cover}")`:"";hero.querySelector(".xmeta").textContent=[top.dur?fmt(top.dur):"",ctl(top.title)!=top.title?top.title.replace(ctl(top.title),"").replace(/^[\s\-–(（]+|[)）\s]+$/g,""):""].filter(Boolean).join(" · ");
+  tr.slice(1,4).forEach((it,i)=>{const r=document.createElement("button");r.className="xnr";r.innerHTML='<span class="xnn"></span><span class="xni"></span><span class="xnt"><b></b><small></small></span>';r.querySelector(".xnn").textContent=i+2;xCover(r.querySelector(".xni"),it.cover,it.lrclib||i,it.title);r.querySelector("b").textContent=ctl(it.title);r.querySelector("small").textContent=it.artist;r.onclick=()=>xOpen(it,r);hero.querySelector(".xnext").append(r)});
   hero.querySelector(".xglow").style.backgroundImage=hero.querySelector(".xhc").style.backgroundImage=top.cover?`url("${top.cover}")`:"";
   hero.querySelector(".xk").textContent="#1 trending · "+XL[xl].where;hero.querySelector("h2").textContent=ctl(top.title);hero.querySelector(".sub").textContent=top.artist;
   hero.querySelector(".xhc").onclick=hero.querySelector(".xplay").onclick=()=>xOpen(top,hero);if(top.cover)palette(top.cover,0).then(p=>{const c=p&&(p.acc||p.hi);if(c&&$("#libv").hidden&&!$("#hm").classList.contains("sv"))$("#hm").style.setProperty("--amb",`rgb(${c.map(Math.round).join(",")})`)})}
