@@ -1649,7 +1649,7 @@ const WT={
      tears:{c:["#fb923c","#4c1d95"],ink:"#fff",egg:"tissue"}}},
  kdrama:{name:"K-drama",kick:"드라마 속으로",sub:"Songs from the shows. It’s raining, so tap ☂ to close the umbrella. A few scenes have secrets.",fx:"rain",
   hero:["img/goblin.webp","img/queen.webp","img/wc-kd1.webp","img/okay.webp","img/twenty.webp"],
-  s:{goblin:{logo:"img/logo/goblin.webp",c:["#0f172a","#475569"],ink:"#fff",img:"img/goblin.webp",pos:"60% 45%",egg:"snow"},
+  s:{goblin:{logo:"img/logo/goblin.webp",c:["#0f172a","#475569"],ink:"#fff",img:"img/goblin.webp?v=2",pos:"70% 30%",egg:"snow"},
      reply:{logo:"img/logo/reply.webp",c:["#f3e3c3","#b7792b"],ink:"#3b2306",img:"img/reply1988.webp",pos:"60% 40%",fx:"grain",egg:"vhs"},
      itaewon:{logo:"img/logo/itaewon.webp",c:["#0b0f1a","#7c2d12"],ink:"#fff",img:"img/itaewon.webp",pos:"50% 45%",egg:"soju"},
      dots:{logo:"img/logo/dots.webp",c:["#3a2a1c","#b8743a"],ink:"#fff",img:"img/dots.webp",pos:"50% 60%",egg:"salute"},
@@ -1720,7 +1720,7 @@ function wEgg(kind,b,e){track("egg_found",{egg:kind});const host=b||$("#wv .wh")
   case"ninja":burst(["🍥","🍜"],12);wToast("Believe it! だってばよ");break;
   case"fighting":burst(["💪","🔥"],12);wToast("화이팅! 💪")}}
 async function wRender(k){const T=WT[k],v=$("#wv");if(!T)return;track("world_view",{world:k});tstWorld(k);wFont();const all=await xLoad(),secs=((all.worlds||{})[k]||[]).filter(S=>S.items&&S.items.length);
- if(k=="anime"){const PRI=["csm","demon","naruto","april","jjk"],rk=S=>{const i=PRI.indexOf(S.k);return i<0?99:i};secs.sort((a,b)=>rk(a)-rk(b))}
+ {const PRI={anime:["csm","demon","naruto","april","jjk"],kdrama:["queen","okay","goblin"]}[k]||[],rk=S=>{const i=PRI.indexOf(S.k);return i<0?99:i};secs.sort((a,b)=>rk(a)-rk(b))}
  v.className="wv-"+k;v.innerHTML="";$("#hm").scrollTop=0;
  const h=document.createElement("div");h.className="wh";h.innerHTML='<div class="whc"></div><div class="wfx"></div><div class="wht"><span class="wk"></span><h1></h1><p></p><div class="wchips"></div></div>';
  if(k=="anime"){h.className="wh wha";h.innerHTML='<div class="whin"><div class="whbg"></div><div class="whbig" aria-hidden="true">ANIME</div><div class="whc"></div><div class="wfx"></div></div><img class="whai" src="img/ai-hoshino.webp" alt="" draggable="false"><div class="wht"><span class="wk"></span><h1></h1><p></p><div class="wchips"></div></div><div class="wpick"></div>';
