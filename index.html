@@ -817,6 +817,46 @@ input,textarea,select{font-size:16px!important}
 #lsm{box-shadow:0 18px 50px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 @media(max-width:760px){#top #lsp{width:34px;min-width:34px;height:34px}}
 #lsm{z-index:300!important}
+
+/* video picker */
+#vpk{position:fixed;inset:0;z-index:400;display:none;place-items:center;background:rgba(0,0,0,.45)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:0!important;padding:16px}
+#vpk.o{display:grid}
+#vpk>*{width:min(620px,100%)}
+#vpk .vph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;background:rgba(22,20,34,.92);border:1px solid rgba(255,255,255,.1);border-bottom:0;border-radius:22px 22px 0 0;padding:18px 18px 10px}
+#vpk .vph b{display:block;font-size:18px}#vpk .vph small{color:rgba(255,255,255,.55);font-size:13px}
+#vpk .vpx{background:rgba(255,255,255,.1);border:0;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;flex:none}
+#vpk .vpl{background:rgba(22,20,34,.92);border-left:1px solid rgba(255,255,255,.1);border-right:1px solid rgba(255,255,255,.1);max-height:min(60vh,560px);overflow:auto;padding:4px 10px;display:flex;flex-direction:column;gap:4px}
+#vpk .vpw{color:rgba(255,255,255,.6);padding:20px 8px;margin:0;text-align:center}
+#vpk .vpi{display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:center;text-align:left;background:transparent;border:1px solid transparent;border-radius:14px;padding:6px;color:#fff;cursor:pointer;font:inherit}
+#vpk .vpi:hover{background:rgba(255,255,255,.07)}
+#vpk .vpi.on{background:rgba(255,255,255,.09);border-color:color-mix(in srgb,var(--ac) 60%,transparent)}
+#vpk .vpi img{width:132px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#222}
+#vpk .vpi span{min-width:0;display:flex;flex-direction:column;gap:2px}
+#vpk .vpi b{font-size:13.5px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#vpk .vpi small{font-size:12px;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vpk .vpi em{font-style:normal;font-size:11.5px;color:#5eead4}#vpk .vpi em.warn{color:#fbbf24}#vpk .vpi em:empty{display:none}
+#vpk .vpp{display:flex;gap:8px;background:rgba(22,20,34,.92);border:1px solid rgba(255,255,255,.1);border-top:1px solid rgba(255,255,255,.08);border-radius:0 0 22px 22px;padding:12px 14px 14px;margin:0}
+#vpk .vpp input{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:999px;color:#fff;padding:0 14px;height:38px;font-size:16px}
+#ytc{position:absolute;top:6px;left:44px;width:30px;height:26px;padding:0;display:none;place-items:center;background:rgba(0,0,0,.65)}
+#ytw.vid #ytc{display:grid}
+#ytw.bg #ytc,#ytw.dock #ytc{display:none!important}
+@media(max-width:760px){#vpk{place-items:end center;padding:0}#vpk .vph{border-radius:22px 22px 0 0}#vpk .vpp{border-radius:0;padding-bottom:calc(14px + env(safe-area-inset-bottom))}#vpk .vpi{grid-template-columns:110px 1fr}#vpk .vpi img{width:110px}}
+
+/* hero play: triangle centred regardless of the hidden label text */
+#xhero .xplay{position:relative;display:block!important;color:transparent!important;overflow:hidden;line-height:0}
+#xhero .xplay::after{position:absolute;left:50%;top:50%;margin:0!important;transform:translate(-38%,-50%)}
+
+/* tidy player bar: extras live in settings on every screen */
+#st.prog{display:none!important}
+#top #lsp{overflow:visible!important}
+#top #lsp.busy::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--ac) var(--pg,0%),rgba(255,255,255,.14) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));transition:background .3s}
+#cfg{width:min(380px,calc(100vw - 24px));background:rgba(22,20,34,.92)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 50px rgba(0,0,0,.5);z-index:300!important}
+#cfg>.b{text-align:left;justify-content:flex-start;background:transparent;border:0;border-radius:12px;padding:9px 12px;font-size:13.5px}
+#cfg>.b:hover{background:rgba(255,255,255,.08)}
+#cfgx{gap:8px;align-items:center}
+#cfgx #ofw{display:flex;align-items:center;gap:4px;width:100%;font-size:12.5px;color:rgba(255,255,255,.65)}
+#cfgx #ofw #ov{margin-left:auto}
+#cfgx #bgm{flex:1}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -825,7 +865,7 @@ input,textarea,select{font-size:16px!important}
 <div id="libv"><div class="lbar"><h2 class="lt">Your Library</h2><span id="cnt"></span><span class="sp"></span><button class="b" id="ren" style="display:none">Edit info</button><button class="b" id="bkp" title="Download whole library">Backup</button><button class="b" id="rst" title="Restore from backup file">Restore</button><input type="file" id="rsf" hidden accept=".leyubackup"><button class="b" id="ed">Edit</button><button class="b" id="del" style="display:none">Delete</button><button class="b" id="apl" style="display:none">Add to playlist</button><button class="b" id="rpl" style="display:none">Remove from playlist</button></div><div class="srch lsr"><input id="sq" class="b" placeholder="Search your library"></div><div class="pills" id="pills"></div><div id="qt" class="qt"></div><div id="lib"></div></div>
 <div id="dscv" hidden><div class="seg2 xl" id="xl"><button data-l="zh">中文</button><button data-l="ja">日本語</button><button data-l="ko">한국어</button></div>
 <div id="srp"><h1 class="srh">Search</h1><div class="srch" id="sbx"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dq2" placeholder="Search songs, artists, lyrics, or paste a YouTube link…" enterkeyhint="search" autocomplete="off"><button id="dx2" hidden aria-label="Clear search">✕</button></div><div id="srx"><div class="srs"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Recent searches</h3><span class="sp"></span><button id="rsc">Clear</button></div><div id="rsl" class="rsl"></div><div class="srs"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Browse</h3></div><div id="brw" class="brw"></div></div></div><div class="sub" id="dst"></div><div id="dres" class="dres"></div><div id="xp"><div id="xhero" hidden></div><div id="xsec"></div></div><div id="xav" hidden></div></div><div id="wv" hidden></div></main></section>
-<section id="player"><button id="lsp" class="b ic" hidden aria-haspopup="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 11h10M4 16h6"/><path d="M18 17.5V5l3 1.5"/><circle cx="16.5" cy="17.5" r="2"/></svg><i class="lsdot"></i><span id="lsn" class="vh">Lyrics</span></button><div id="lsm" class="g" role="dialog" aria-label="Lyrics source"><div class="lsh"><b>Lyrics source</b><small>Just for this song.</small></div><button class="lso"><i class="lsi">✦</i><span><b>Automatic</b><small id="lsa"></small></span><em>✓</em></button><button class="lsx" data-k="lp"><i></i><span>LyricsPlus<small>Apple Music · QQ Music · Musixmatch · Spotify</small></span><em></em></button><button class="lsx" data-k="lr"><i></i><span>LRCLIB<small>Community synced lyrics</small></span><em></em></button><button class="lsx" data-k="file" hidden><i></i><span>Your own lyrics<small>Imported or edited</small></span><em></em></button><div class="lst"><span>Timing<small>Lyrics ahead of the singer? Move them later.</small></span><button class="b" id="lsmm" aria-label="Earlier">−</button><b id="lsov">0.0 s</b><button class="b" id="lsmp" aria-label="Later">+</button></div><button class="lss" id="lss"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Wrong song? Search by title <span style="margin-left:auto">›</span></button></div>
+<section id="player"><button id="lsp" class="b ic" hidden aria-haspopup="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 11h10M4 16h6"/><path d="M18 17.5V5l3 1.5"/><circle cx="16.5" cy="17.5" r="2"/></svg><i class="lsdot"></i><span id="lsn" class="vh">Lyrics</span></button><div id="lsm" class="g" role="dialog" aria-label="Lyrics source"><div class="lsh"><b>Lyrics source</b><small>Just for this song.</small></div><button class="lso"><i class="lsi">✦</i><span><b>Automatic</b><small id="lsa"></small></span><em>✓</em></button><button class="lsx" data-k="lp"><i></i><span>LyricsPlus<small>Apple Music · QQ Music · Musixmatch · Spotify</small></span><em></em></button><button class="lsx" data-k="lr"><i></i><span>LRCLIB<small>Community synced lyrics</small></span><em></em></button><button class="lsx" data-k="file" hidden><i></i><span>Your own lyrics<small>Imported or edited</small></span><em></em></button><div class="lst"><span>Timing<small>Lyrics ahead of the singer? Move them later.</small></span><button class="b" id="lsmm" aria-label="Earlier">−</button><b id="lsov">0.0 s</b><button class="b" id="lsmp" aria-label="Later">+</button></div><button class="lss" id="lsv"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg> Wrong video? Choose another <span style="margin-left:auto">›</span></button><button class="lss" id="lss"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Wrong song? Search by title <span style="margin-left:auto">›</span></button></div>
  <div id="top">
   <button class="b" id="back">‹ Home</button>
   <h2><span id="tt">Untitled</span><small id="ar"></small></h2><button class="b ic" id="svb" style="display:none" aria-label="Save to library"></button>
@@ -853,7 +893,7 @@ input,textarea,select{font-size:16px!important}
   <button class="ib2" id="lcb" title="Practice tools: speed, pack loops, snap, BPM" aria-label="Practice tools"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
   <button class="ib2" id="ext" title="Open / close the lyrics player" aria-label="Toggle player"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
 </div></div>
-<div id="pop" class="g"></div><div id="ytw"><div id="ytv"><div id="ytp"></div></div><div id="ytn"><b>No video for this song yet</b><span class="sub">LeYu couldn’t find one automatically. Paste its YouTube link, or add a YouTube key in Discover for more reliable matching.</span><div class="row"><button class="b on" id="ytl">Paste link</button><a class="b" id="yts" target="_blank" rel="noopener">Search YouTube ↗</a></div></div><button class="b" id="ytm" title="Shrink video">⤡</button></div>
+<div id="pop" class="g"></div><div id="ytw"><div id="ytv"><div id="ytp"></div></div><div id="ytn"><b>No video for this song yet</b><span class="sub">LeYu couldn’t find one automatically. Paste its YouTube link, or add a YouTube key in Discover for more reliable matching.</span><div class="row"><button class="b on" id="ytl">Paste link</button><a class="b" id="yts" target="_blank" rel="noopener">Search YouTube ↗</a></div></div><button class="b" id="ytm" title="Shrink video">⤡</button><button class="b" id="ytc" title="Wrong video? Choose another" aria-label="Choose another video"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg></button></div>
 <input type="file" id="fa" multiple hidden accept="audio/*,.lyu,.lrc,.txt,image/*"><div id="nt" class="g"></div><div id="cfg" class="g"><div id="cfgx"></div><button class="b" id="ce">Edit title / artist</button><button class="b" id="cle">Edit lyrics (original / romanization / translation)</button><button class="b" id="cy">Change YouTube video</button><button class="b" id="cap">Add to playlist</button><button class="b" id="cc">Change album cover</button><button class="b" id="ca">Replace audio file</button><button class="b" id="cr">Replace lyrics (.lrc / .lyu)</button></div>
 <input type="file" id="f1" hidden accept="audio/*,.m4a,.aac,.wav,.mp3,.flac"><input type="file" id="f2" hidden accept=".lrc,.lyu,.txt"><input type="file" id="f3" hidden accept="image/*">
 <div id="lpn" class="g"><div class="hd" style="margin:0 0 6px"><h3 style="margin:0">Practice tools</h3><button class="b" id="lpx">✕</button></div>
@@ -1095,6 +1135,7 @@ async function openSong(s,quiet){ens();song=s;apSong=quiet?null:s;if(!quiet){tra
  {const bad=(s.lines||[]).some((x,i,a)=>!x||Array.isArray(x)||x.o==null||typeof x.t!="number"||(i&&a[i-1]&&x.t<a[i-1].t))||(s.loops||[]).some(x=>typeof x.start!="number"||typeof x.end!="number");s.lines=normLines(s.lines);s.loops=normLoops(s.loops);if(bad)idb("put",s)}
  {const PY=/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;if(lg(s)=="ja"&&s.lines.some(l=>l.r&&PY.test(l.r)&&/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.r))){s.lines.forEach(l=>{if(l.r&&(PY.test(l.r)&&/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.r)||/[\u4e00-\u9fff]/.test(l.o)&&PY.test(l.r)&&/[ǎěǐǒǔàèìòùáéíú]/.test(l.r))){delete l.r;delete l.x}});if(!s._tmp)idb("put",s)}}
  L=s.lines;off=s.off||0;scApply(s);showOff();kill();playing=0;off0=0;A=B=null;loopOn=0;buf=null;peaks=[];ytStop();svbSync();
+ {const pk=vpG()[vpKey(s)];if(pk&&!s.audio&&s.yt!=pk){s.yt=pk;s.ytAlt=[...new Set([pk,...(s.ytAlt||[])])]}}
  if(s.audio){try{await ctx.resume();buf=await ctx.decodeAudioData(await s.audio.arrayBuffer());analyze();if(s.T){T=s.T;b0=s.b0;$("#bpm").value=(60/T).toFixed(1)}else essBeat(buf);if(buf)apGo(s)}catch(e){alert("Couldn’t decode that audio file.")}}else if(s.yt)await ytLoad(s.yt);ytBox();if(!s.audio&&!s.yt)autoVideo(s);
  skpX=0;vs=0;vl=Math.min(dur()||1,30);$("#tt").textContent=s.title;$("#ar").textContent=s.artist||"";$("#bt").textContent=s.title;$("#ba").textContent=s.artist||"";$("#bc").style.backgroundImage=s.cover?`url(${s.cover})`:"";$("#bar").classList.add("on");document.body.classList.add("hb");
  const pl=$("#pl");pl.innerHTML='<option value="">Pack loops</option>';(s.loops||[]).forEach((l,i)=>pl.add(new Option(l.name||"Loop "+(i+1),i)));
@@ -1240,7 +1281,36 @@ $("#bi").addEventListener("click",e=>{if(song&&$("#home").classList.contains("sh
 const ytId=s=>{s=(s||"").trim();const m=s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(s)?s:""};
 async function ytAsk(){if(!song)return;const a=song.ytAlt||[],nx=a[a.indexOf(song.yt)+1];const v=prompt("Paste a YouTube link for “"+song.title+"”"+(nx?"\n(leave empty to try the next automatic match)":""),"");if(v==null)return;
  const id=v.trim()?ytId(v):nx;if(!id)return alert("That doesn’t look like a YouTube link.");song.yt=id;song.ytAlt=[...new Set([...a,id])];idb("put",song);if(!song.audio)await ytLoad(id)}
-$("#ytl").onclick=ytAsk;$("#cy").onclick=()=>{$("#cfg").style.display="none";ytAsk()};$("#ytm").onclick=()=>{$("#ytw").classList.toggle("min");ytBox()};
+$("#ytl").onclick=()=>vpOpen();$("#cy").onclick=()=>{$("#cfg").style.display="none";vpOpen()};$("#ytm").onclick=()=>{$("#ytw").classList.toggle("min");ytBox()};
+/* ===== Choose the video: the search's ranked candidates as thumbnails, or paste a link. The pick is remembered per song. ===== */
+const VC={};
+const vpKey=s=>s.lrclib?"l"+s.lrclib:"t"+vNorm(s.artist)+"|"+vNorm(s.title);
+const vpG=()=>{try{return JSON.parse(ls_("leyu_vp")||"{}")}catch(e){return{}}};
+function vpSet(s,id){const m=vpG();delete m[vpKey(s)];m[vpKey(s)]=id;const k=Object.keys(m);while(k.length>300)delete m[k.shift()];ls_("leyu_vp",JSON.stringify(m))}
+const mss=d=>d?Math.floor(d/60)+":"+String(Math.round(d%60)).padStart(2,"0"):"";
+async function vpMeta(id){if(VC[id])return;try{const v=await(await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+id))).json();VC[id]={t:v.title||"",c:v.author_name||""}}catch(e){VC[id]={t:"",c:""}}}
+async function vpOpen(){const s=song;if(!s||FILE)return;let m=$("#vpk");if(!m){m=document.createElement("div");m.id="vpk";m.className="g";m.setAttribute("role","dialog");
+  m.innerHTML='<div class="vph"><div><b>Choose the video</b><small></small></div><button class="vpx" aria-label="Close">✕</button></div><div class="vpl"></div><form class="vpp"><input type="url" inputmode="url" placeholder="Or paste a YouTube link"><button class="b on">Use</button></form>';
+  document.body.append(m);m.querySelector(".vpx").onclick=()=>m.classList.remove("o");
+  m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("o")});
+  m.querySelector("form").onsubmit=e=>{e.preventDefault();const id=ytId(m.querySelector("input").value);if(!id){m.querySelector("input").setCustomValidity("That doesn’t look like a YouTube link");m.querySelector("input").reportValidity();return}vpChoose(id)};
+  m.querySelector("input").oninput=e=>e.target.setCustomValidity("")}
+ m.querySelector(".vph small").textContent=(s.artist?s.artist+" · ":"")+s.title;m.querySelector("input").value="";m.classList.add("o");
+ const L=m.querySelector(".vpl");L.innerHTML='<p class="vpw">Finding videos…</p>';
+ let ids=[...new Set([s.yt,...(s.ytAlt||[])].filter(Boolean))];
+ if(ids.length<4||ids.some(id=>!VC[id])){const f=await findVideo(s).catch(()=>[]);if(song!==s)return;ids=[...new Set([s.yt,...f,...ids].filter(Boolean))];s.ytAlt=[...new Set([...(s.ytAlt||[]),...f])]}
+ await Promise.all(ids.slice(0,12).map(vpMeta));if(song!==s||!m.classList.contains("o"))return;
+ if(!ids.length){L.innerHTML='<p class="vpw">No videos found. Paste a link below.</p>';return}
+ const best=ids.find(id=>id!=s.yt)&&(s.ytAlt||[])[0];L.innerHTML="";
+ ids.slice(0,12).forEach(id=>{const v=VC[id]||{},b=document.createElement("button");b.className="vpi"+(id==s.yt?" on":"");
+  const dd=v.d&&s.dur?Math.abs(v.d-s.dur):null;
+  b.innerHTML='<img loading="lazy" alt=""><span><b></b><small></small><em></em></span>';b.querySelector("img").src="https://i.ytimg.com/vi/"+id+"/mqdefault.jpg";
+  b.querySelector("b").textContent=v.t||"YouTube video";b.querySelector("small").textContent=[v.c,mss(v.d)].filter(Boolean).join(" · ");
+  const tags=[];if(id==s.yt)tags.push("Playing now");if(dd!=null&&dd<=3)tags.push("Matches the lyrics");else if(dd!=null&&dd>20)tags.push("Different length: lyrics may be off");b.querySelector("em").textContent=tags.join(" · ");if(dd!=null&&dd>20)b.querySelector("em").classList.add("warn");
+  b.onclick=()=>vpChoose(id);L.append(b)})}
+async function vpChoose(id){const s=song;if(!s)return;$("#vpk").classList.remove("o");if(id==s.yt)return;
+ s.yt=id;s.ytAlt=[...new Set([id,...(s.ytAlt||[])])];idb("put",s);vpSet(s,id);track("video_change",{});
+ if(!s.audio){const p=Math.max(0,Math.min(pos(),(dur()||1)-2));apSong=s;ytBox();await ytLoad(id);if(song===s&&p>2)setTimeout(()=>{if(song===s)play(p)},400)}}
 /* iPhone sometimes refuses the first programmatic play: ask for one tap on the video */
 setInterval(()=>{if(isYT()&&playing){let s=-1;try{s=yp.getPlayerState()}catch(e){}if(s==5||s==-1){if(!ytW||performance.now()-ytW>2500){playing=0;ui();$("#st").textContent="Tap the video once to start (needed the first time on iPhone).";if(!ytTap){ytTap=1;ytBox()}}}else if(s==1){if(/Tap the video/.test($("#st").textContent))$("#st").textContent="";if(ytTap){ytTap=0;ytBox()}}}},1000);
 const isoD=s=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(s||"")||[];return(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)};
@@ -1276,7 +1346,7 @@ async function pipedFind(s,x=""){const q=((s.artist||"")+" "+(s.title||"")).trim
 async function findVideo(s){const k=ytKey(),get=x=>k?ytFind(s,k,x).catch(()=>pipedFind(s,x)):pipedFind(s,x);
  let v=await get("").catch(()=>[]),R=rankS(v,s);
  if(!R.length||R[0].sc>-6){const w=await get(" official audio").catch(()=>[]),seen=new Set(v.map(y=>y.id));v=v.concat(w.filter(y=>!seen.has(y.id)));R=rankS(v,s)}
- return R.map(y=>y.id)}
+ v.forEach(y=>{VC[y.id]={t:y.t,c:y.c,d:y.d}});return R.map(y=>y.id)}
 async function autoVideo(s){if(FILE||s.audio||s.yt)return;$("#ytn b").textContent="Finding a video…";const ids=await findVideo(s).catch(()=>[]);if(song!==s)return;
  $("#ytn b").textContent="No video for this song yet";if(!ids.length||s.yt)return;s.yt=ids[0];s.ytAlt=ids;idb("put",s);ytBox();await ytLoad(s.yt)}
 
@@ -1291,7 +1361,7 @@ $("#bk").onclick=()=>has()&&seek(pos()-5);$("#fw").onclick=()=>has()&&seek(pos()
 {const c=$("#spc");["0.5","0.75","0.9","1","1.1","1.25"].forEach(v=>{const b=document.createElement("button");b.className="b";b.textContent=v+"×";b.dataset.r=v;b.onclick=()=>{$("#sp").value=v;$("#sp").onchange({target:$("#sp")});spSync()};c.append(b)})}
 const spSync=()=>document.querySelectorAll("#spc .b").forEach(b=>b.classList.toggle("on",b.dataset.r==$("#sp").value));spSync();$("#sp").addEventListener("change",spSync);
 /* phones: tuck the less-used top-bar controls into the ⋯ menu */
-{const mq=matchMedia("(max-width:760px)"),ids=["#ofw","#fm","#fp","#bgm","#ntb"],fit=()=>{const box=$("#cfgx"),top=$("#top"),ref=$("#cfb");ids.forEach(q=>{const e=$(q);if(mq.matches)box.append(e);else top.insertBefore(e,ref)});};mq.addEventListener("change",fit);fit()}
+{const box=$("#cfgx");["#ofw","#fm","#fp","#bgm","#ntb"].forEach(q=>box.append($(q)))}
 $("#ntb").addEventListener("click",()=>{$("#cfg").style.display="none"});
 
 /* ---------- Lyrics-page background ---------- */
@@ -1495,7 +1565,11 @@ const WCI={anime:["img/wc-anime1.webp","img/anime-hero.webp","img/oshinoko.webp"
 let curTab="dsc";const tab=v=>{const pv=$("#hm").classList.contains("sv"),W=v.startsWith("w:");curTab=v;$("#libv").hidden=v!="lib";$("#dscv").hidden=v=="lib"||W;$("#wv").hidden=!W;if(!W)wStop();$("#hm").classList.toggle("sv",v=="srch");document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));if(v!="srch"&&!v.startsWith("w:"))ls_("leyu_tab",v);$("#hm").classList.toggle("xv",v!="lib");$("#home").style.removeProperty("--amb2");$("#home").style.setProperty("--amb",v=="lib"?"#4f46e5":v=="srch"?"#8e24aa":({zh:"#c62828",ja:"#d81b60",ko:"#3949ab"})[xl]||"#5a3dd6");if(v=="dsc"){if(pv&&!$("#dx").hidden)xClear();xRender()}if(v=="srch")srRender();if(W){$("#home").style.removeProperty("--amb2");$("#home").style.setProperty("--amb",v=="w:anime"?"#e0558f":"#3b5b8f");wRender(v.slice(2))}sbnSync()};
 $("#hm").addEventListener("scroll",()=>$("#hm").classList.toggle("scr",$("#hm").scrollTop>8),{passive:true});
 
-$("#top").insertBefore($("#lsp"),$("#cfb"));document.body.append($("#lsm"));
+$("#top").insertBefore($("#lsp"),$("#cfb"));
+/* translation progress shows as a ring on the lyrics icon instead of text in the bar */
+{const st=$("#st"),P=$("#lsp");new MutationObserver(()=>{const m=/^Translating (\d+)\/(\d+)/.exec(st.textContent||"");st.classList.toggle("prog",!!m);P.classList.toggle("busy",!!m);
+ if(m){P.style.setProperty("--pg",Math.round(m[1]/m[2]*100)+"%");P.title="Translating and romanizing "+m[1]+" of "+m[2]+" lines…"}else if(song)try{lsUI()}catch(e){}}).observe(st,{childList:true,characterData:true,subtree:true})}document.body.append($("#lsm"));
+$("#ytc").onclick=e=>{e.stopPropagation();vpOpen()};$("#lsv").onclick=()=>{$("#lsm").style.display="none";vpOpen()};
 $("#lsp").onclick=()=>{const m=$("#lsm"),o=m.style.display!="flex";m.style.display=o?"flex":"none";if(o){const R=$("#lsp").getBoundingClientRect(),w=Math.min(360,innerWidth-24);m.style.top=Math.round(R.bottom+10)+"px";m.style.bottom="auto";m.style.left=Math.round(Math.max(12,Math.min(R.right-w,innerWidth-w-12)))+"px"}if(o&&song&&!lsOwn(song)){lsProbe(song,"lp");lsProbe(song,"lr")}lsUI()};
 $(".lso").onclick=()=>{if(!song||lsOwn(song))return;song.lsLock=0;idb("put",song);lsUI();lsAuto(song)};
 document.querySelectorAll(".lsx").forEach(b=>b.onclick=async()=>{const s=song,k=b.dataset.k;if(!s||k=="file")return;const v=await lsProbe(s,k);if(v&&s===song){s.lsLock=1;lsUse(s,k,v)}});
@@ -1510,7 +1584,7 @@ addEventListener("pointerdown",e=>{const m=$("#lsm");if(m&&e.target.closest&&!e.
    Songs → users/{uid}/songs/{id} as JSON (audio files stay on each device, small covers go along);
    playlists, recent searches and view settings → users/{uid}/meta/prefs. Newest change wins. ===== */
 const FBC={apiKey:"AIzaSyCP5Su1rSJ6aUpIuSW776W34YGEoLmjDI8",authDomain:"leyu-ff702.firebaseapp.com",projectId:"leyu-ff702",storageBucket:"leyu-ff702.firebasestorage.app",messagingSenderId:"352853395098",appId:"1:352853395098:web:7c06467bf9d077b4390123",measurementId:"G-EK5XWSYPNV"}; /* Firebase web config (public by design; access is limited by the Firestore rules) */
-const FBV="12.0.0",SYK=["leyu_pl","leyu_rs","leyu_rc","leyu_vf","leyu_xl","leyu_bg","leyu_onb","leyu_tst","leyu_sc","leyu_fs","leyu_ws","leyu_est"];
+const FBV="12.0.0",SYK=["leyu_pl","leyu_rs","leyu_rc","leyu_vf","leyu_xl","leyu_bg","leyu_onb","leyu_tst","leyu_sc","leyu_fs","leyu_ws","leyu_est","leyu_vp"];
 let FB=null,fbQ=new Map,fbT=0,fbPull=0,fbSeen=0,fbLast=0,fbBusy=0,fbErr="",fbOff=[];
 async function fbInit(){if(FB||!FBC||FILE)return FB;const u=m=>import("https://www.gstatic.com/firebasejs/"+FBV+"/firebase-"+m+".js");
  const[A,Au,F]=await Promise.all([u("app"),u("auth"),u("firestore")]);const app=A.initializeApp(FBC);
@@ -2014,7 +2088,8 @@ const pk=(acc,cb)=>{const i=document.createElement("input");i.type="file";i.acce
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const k=b.dataset.p;pk(k[1]=="1"?"audio/*,.m4a,.aac,.wav,.mp3,.flac":k[0]=="a"?".lrc,.txt":".lyu,.json,.lrc,.txt",f=>{dl[k]=f;$("#n"+k).textContent=f.name})});
 document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=b.dataset.g,fs=[dl[g+"1"],dl[g+"2"]].filter(Boolean);if(!fs.length)return;att=0;$("#dlg").classList.remove("o");imp(fs)});
 $("#dc").onclick=()=>$("#dlg").classList.remove("o");
-$("#cfb").onclick=()=>{const q=$("#cfg");q.style.display=q.style.display=="flex"?"none":"flex"};
+document.body.append($("#cfg"));
+$("#cfb").onclick=()=>{const q=$("#cfg"),o=q.style.display!="flex";q.style.display=o?"flex":"none";if(o&&innerWidth>760){const R=$("#cfb").getBoundingClientRect();q.style.setProperty("top",Math.round(R.bottom+10)+"px","important");q.style.setProperty("right",Math.round(innerWidth-R.right)+"px","important");q.style.setProperty("left","auto","important")}};
 [["cc","image/*"],["ca","audio/*,.m4a,.aac,.wav,.mp3,.flac"],["cr",".lrc,.lyu,.txt"]].forEach(([id,ac])=>$("#"+id).onclick=()=>{$("#cfg").style.display="none";pk(ac,f=>{att=1;if(id=="cr"&&song){song.ls="file";song.lsLock=1}imp([f])})});
 $("#lpx").onclick=()=>$("#lpn").style.display="none";
 const abu=()=>{rebase();loopOn=A!=null&&B!=null&&B>A?1:0;applyLoop();ui()};
