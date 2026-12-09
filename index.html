@@ -536,6 +536,7 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .lsrep{display:block;width:100%;margin-top:6px;padding:10px 12px;border:0;border-top:1px solid rgba(255,255,255,.1);background:none;color:inherit;opacity:.8;font:inherit;font-size:13px;text-align:left;cursor:pointer}.lsrep:hover{opacity:1}
 .wb h2.hl{line-height:0}.wlogo{height:clamp(38px,5.5vw,70px);max-width:min(72%,420px);object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
 @media(max-width:760px){.fbm,.fbct{font-size:16px}}
+.wlogo.dk{filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.8))}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -591,7 +592,7 @@ let ctx,buf,src,gain,playing=0,t0=0,off0=0,rate=1,A=null,B=null,loopOn=0,T=.5,b0
 let song=null,att=0,skpX=0;
 const ens=()=>{if(!ctx){ctx=new AudioContext();gain=ctx.createGain();gain.connect(ctx.destination)}return ctx};
 /* Online songs play through an embedded YouTube player; local songs through Web Audio */
-let yp=null,ypReady=0,ytApi=null,ytT=0,ytW=0;
+let yp=null,ypP=null,ypReady=0,ytApi=null,ytT=0,ytW=0;
 const isYT=()=>!buf&&!!(song&&song.yt&&yp&&ypReady),has=()=>!!buf||isYT();
 const dur=()=>buf?buf.duration:isYT()?(yp.getDuration()||song.dur||0):0;
 function ytPos(){let c=0;try{c=yp.getCurrentTime()||0}catch(e){}if(c!==ytT){ytT=c;ytW=performance.now()}return playing?Math.min(ytT+Math.min(.5,(performance.now()-ytW)/1000*rate),dur()||1e9):off0}
@@ -808,7 +809,7 @@ async function lib(){const a=((await idb("all"))||[]).sort((x,y)=>y.at-x.at),q=(
  (flt?[flt]:ls).forEach(l=>{const m=f.filter(s=>inP(s,l,PL));if(!m.length&&!flt)return;const d=document.createElement("div");d.className="sec";d.innerHTML='<h2></h2><div class="grid"></div>';{const h=d.querySelector("h2");h.textContent=nm(l)+" ";const sm=document.createElement("small");sm.textContent=m.length+(m.length==1?" song":" songs");h.append(sm);if(l.startsWith("p:"))[["Rename",()=>plRen(l)],["Delete playlist",()=>plDel(l)]].forEach(([t,fn])=>{const b=document.createElement("button");b.className="b sm2";b.textContent=t;b.onclick=fn;h.append(b)});if(!m.length){const x=document.createElement("div");x.className="sub";x.textContent=l.startsWith("p:")?(q?"No matches in this playlist.":"No songs yet. Tap Edit, select songs, then “Add to playlist”. Inside a song: ⚙ → Add to playlist."):"No songs in this language yet.";d.append(x)}}m.forEach(s=>mk(d.lastChild,"cd",'<div class="cv"></div><b></b><div class="sub"></div>',s,c=>{c.children[1].textContent=s.title;c.children[2].textContent=s.artist||""}));g.append(d)});
  if(!a.length)g.innerHTML='<div class="sub">Nothing yet — press ＋ to import a song.</div>';
  $("#ed").textContent=editM?"Done":"Edit";$("#del").style.display=editM?"inline-block":"none";$("#ren").style.display=editM?"inline-block":"none";$("#del").textContent=`Delete (${sel.size})`;$("#apl").style.display=editM?"inline-block":"none";$("#apl").textContent=`Add to playlist (${sel.size})`;$("#rpl").style.display=editM&&String(flt).startsWith("p:")?"inline-block":"none";sbnSync()}
-async function openSong(s){ens();song=s;trackSong(s);rcA("s:"+s.id);go("p");
+async function openSong(s,quiet){ens();song=s;if(!quiet){trackSong(s);rcA("s:"+s.id);go("p")}
  {const bad=(s.lines||[]).some((x,i,a)=>!x||Array.isArray(x)||x.o==null||typeof x.t!="number"||(i&&a[i-1]&&x.t<a[i-1].t))||(s.loops||[]).some(x=>typeof x.start!="number"||typeof x.end!="number");s.lines=normLines(s.lines);s.loops=normLoops(s.loops);if(bad)idb("put",s)}
  {const PY=/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;if(lg(s)=="ja"&&s.lines.some(l=>l.r&&PY.test(l.r)&&/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.r))){s.lines.forEach(l=>{if(l.r&&(PY.test(l.r)&&/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.r)||/[\u4e00-\u9fff]/.test(l.o)&&PY.test(l.r)&&/[ǎěǐǒǔàèìòùáéíú]/.test(l.r))){delete l.r;delete l.x}});if(!s._tmp)idb("put",s)}}
  L=s.lines;off=s.off||0;scApply(s);showOff();kill();playing=0;off0=0;A=B=null;loopOn=0;buf=null;peaks=[];ytStop();svbSync();
@@ -816,7 +817,7 @@ async function openSong(s){ens();song=s;trackSong(s);rcA("s:"+s.id);go("p");
  skpX=0;vs=0;vl=Math.min(dur()||1,30);$("#tt").textContent=s.title;$("#ar").textContent=s.artist||"";$("#bt").textContent=s.title;$("#ba").textContent=s.artist||"";$("#bc").style.backgroundImage=s.cover?`url(${s.cover})`:"";$("#bar").classList.add("on");document.body.classList.add("hb");
  const pl=$("#pl");pl.innerHTML='<option value="">Pack loops</option>';(s.loops||[]).forEach((l,i)=>pl.add(new Option(l.name||"Loop "+(i+1),i)));
  notes();
- render();ui();go("p");enrich(s);lsUI();lsAuto(s);wTheme()}
+ render();ui();if(!quiet)go("p");enrich(s);lsUI();lsAuto(s);wTheme();if(!quiet)lastKeep(s)}
 
 /* ===== Lyrics sources: LyricsPlus (Apple Music / QQ Music / Musixmatch / Spotify, often word-by-word) and LRCLIB. Automatic upgrades to word-by-word. ===== */
 const LPB=["https://lyricsplus.binimum.org","https://lyricsplus.atomix.one","https://lyricsplus-seven.vercel.app","https://lyrics-plus-backend.vercel.app"],LSC=new Map;
@@ -936,8 +937,8 @@ function loadYTApi(){return ytApi||(ytApi=new Promise((ok,no)=>{if(window.YT&&YT
  const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=()=>{ytApi=null;no(new Error("offline"))};document.head.append(s)}))}
 async function ytLoad(id){const want=song;ypReady=0;ytBox();if(FILE)return;try{await loadYTApi()}catch(e){$("#st").textContent="Couldn’t reach YouTube (are you online?)";return}
  if(song!==want)return;
- if(!yp){await new Promise(r=>{yp=new YT.Player("ytp",{width:"100%",height:"100%",videoId:id,playerVars:{origin:location.origin,playsinline:1,rel:0,modestbranding:1,disablekb:1,fs:0,iv_load_policy:3},events:{onReady:()=>r(),onStateChange:e=>ytState(e.data),onError:e=>ytErr(e.data)}})})}
- else yp.cueVideoById(id);
+ if(!yp){ypP=new Promise(r=>{yp=new YT.Player("ytp",{width:"100%",height:"100%",videoId:id,playerVars:{origin:location.origin,playsinline:1,rel:0,modestbranding:1,disablekb:1,fs:0,iv_load_policy:3},events:{onReady:()=>r(),onStateChange:e=>ytState(e.data),onError:e=>ytErr(e.data)}})});await ypP}
+ else{await ypP;if(song!==want)return;yp.cueVideoById(id)}
  if(song!==want)return;ypReady=1;ytVol();ytRate();const fit=()=>{if(song===want&&!buf){vs=0;vl=Math.min(dur()||30,30);cV()}};fit();setTimeout(fit,1500);ytBox()}
 function ytStop(){if(yp&&ypReady)try{yp.stopVideo()}catch(e){}}
 function ytState(d){if(!isYT())return;if(d==1){if(!playing){playing=1;ui()}}else if((d==2||d==0)&&playing){off0=d==0?0:ytPos();playing=0;ui()}}
@@ -1237,7 +1238,13 @@ function accUI(){const b=$("#acc"),m=$("#accm");if(!b)return;b.hidden=FILE;
 $("#acc").onclick=e=>{e.stopPropagation();const m=$("#accm"),o=m.style.display!="flex";m.style.display=o?"flex":"none";if(o){const r=$("#acc").getBoundingClientRect();m.style.top=r.bottom+8+"px";m.style.right=Math.max(8,innerWidth-r.right)+"px";accUI()}};
 addEventListener("pointerdown",e=>{const m=$("#accm");if(m&&m.style.display=="flex"&&!e.target.closest("#accm,#acc"))m.style.display="none"});
 addEventListener("pagehide",()=>{if(fbQ.size)fbFlush()});
-accUI();if(FBC&&!FILE)setTimeout(fbInit,800);{const b=document.createElement("button");b.className="lsrep";b.textContent="⚑  Report wrong lyrics";b.onclick=()=>{$("#lsm").style.display="none";fbkShow("lyrics")};$("#lsm").append(b)}
+accUI();if(FBC&&!FILE)setTimeout(fbInit,800);
+/* Last song: remembered across closing/refreshing and loaded (paused, same spot) in the bottom player. leyu_last = the song (a copy if it isn't saved), leyu_lastp = position. */
+function lastKeep(s){try{const o={id:s.id,at:Date.now()};if(s._tmp){const c={};for(const k in s)if(!(s[k]instanceof Blob)&&!k.startsWith("_l")&&k!="_hist")c[k]=s[k];o.s=c}localStorage.setItem("leyu_last",JSON.stringify(o))}catch(e){}lastPos()}
+function lastPos(){if(song)try{localStorage.setItem("leyu_lastp",JSON.stringify({id:song.id,p:Math.round(pos()*10)/10}))}catch(e){}}
+setInterval(()=>{if(song)lastPos()},4000);addEventListener("pagehide",lastPos);document.addEventListener("visibilitychange",()=>{if(document.hidden)lastPos()});
+(async()=>{const o=jG("leyu_last");if(!o||song)return;let s=((await idb("all"))||[]).find(x=>x.id==o.id)||o.s;if(!s||song)return;if(o.s&&!((await idb("all"))||[]).some(x=>x.id==o.id))s._tmp=1;
+ const P=jG("leyu_lastp");await openSong(s,1);if(P&&P.id==s.id&&P.p>0&&song===s){off0=dur()?Math.min(P.p,dur()-1):P.p;ytT=off0;cur=-1;ui()}})();{const b=document.createElement("button");b.className="lsrep";b.textContent="⚑  Report wrong lyrics";b.onclick=()=>{$("#lsm").style.display="none";fbkShow("lyrics")};$("#lsm").append(b)}
 
 /* ===== Worlds: themed Anime and K-drama pages (sidebar → Worlds). Songs come from charts.json "worlds", built by charts.py.
    Each section has its own look, a background effect and a hidden easter egg (click the section). Typed eggs work on a keyboard. ===== */
@@ -1246,8 +1253,8 @@ const WT={
   hero:["img/frieren.webp","img/jjk.webp","img/oshinoko.webp"],
   s:{ops:{c:["#0a0a0a","#1a1a1a"],ink:"#fff",egg:"hype"},
      ghibli:{c:["#d4f0ff","#9acd5a"],ink:"#18300a",fx:"soot",egg:"soot"},
-     yourname:{c:["#16245e","#f4a6c6"],ink:"#fff",fx:"stars",egg:"comet"},
-     demon:{c:["#4a0b26","#b3134f"],ink:"#fff",img:"img/demonslayer.webp",pos:"40% 35%",fx:"ember",egg:"breath"},
+     yourname:{logo:"img/logo/yourname.webp",c:["#16245e","#f4a6c6"],ink:"#fff",fx:"stars",egg:"comet"},
+     demon:{logo:"img/logo/demon.webp",c:["#4a0b26","#b3134f"],ink:"#fff",img:"img/demonslayer.webp",pos:"40% 35%",fx:"ember",egg:"breath"},
      oshinoko:{c:["#22062f","#9d174d"],ink:"#fff",img:"img/oshinoko.webp",pos:"50% 18%",fx:"sparkle",egg:"idol"},
      frieren:{c:["#e3f0f8","#8fb4cf"],ink:"#17324a",img:"img/frieren.webp",pos:"60% 18%",fx:"sparkle",egg:"flowers"},
      jjk:{c:["#060a22","#3b30a8"],ink:"#fff",img:"img/jjk.webp",pos:"55% 35%",fx:"cursed",egg:"domain"},
@@ -1261,23 +1268,23 @@ const WT={
      tears:{c:["#fb923c","#4c1d95"],ink:"#fff",egg:"tissue"}}},
  kdrama:{name:"K-drama",kick:"드라마 속으로",sub:"Songs from the shows. It’s raining, so tap ☂ to close the umbrella. A few scenes have secrets.",fx:"rain",
   hero:["img/goblin.webp","img/queen.webp","img/wc-kd1.webp","img/okay.webp","img/twenty.webp"],
-  s:{goblin:{c:["#0f172a","#475569"],ink:"#fff",img:"img/goblin.webp",pos:"60% 30%",egg:"snow"},
-     reply:{c:["#f3e3c3","#b7792b"],ink:"#3b2306",img:"img/reply1988.webp",pos:"60% 40%",fx:"grain",egg:"vhs"},
-     itaewon:{c:["#0b0f1a","#7c2d12"],ink:"#fff",img:"img/itaewon.webp",pos:"50% 45%",egg:"soju"},
-     dots:{c:["#3a2a1c","#b8743a"],ink:"#fff",img:"img/dots.webp",pos:"50% 60%",egg:"salute"},
-     cloy:{c:["#14110c","#4a3320"],ink:"#fff",img:"img/cloy.webp",pos:"55% 55%",fx:"ember",egg:"para"},
-     delluna:{c:["#05070f","#1a1d33"],ink:"#fff",img:"img/delluna.webp",pos:"65% 35%",egg:"moon"},
-     queen:{c:["#140d24","#6d4c9f"],ink:"#fff",img:"img/queen.webp",pos:"55% 30%",fx:"sparkle",egg:"crown"},
-     runner:{c:["#fde68a","#3b6fd8"],ink:"#0f1f4d",img:"img/wc-kd1.webp",pos:"50% 30%",egg:"runner"},
-     okay:{c:["#0d0d12","#7a1f3d"],ink:"#fff",img:"img/okay.webp",pos:"50% 30%",egg:"okay"},
+  s:{goblin:{logo:"img/logo/goblin.webp",c:["#0f172a","#475569"],ink:"#fff",img:"img/goblin.webp",pos:"60% 45%",egg:"snow"},
+     reply:{logo:"img/logo/reply.webp",c:["#f3e3c3","#b7792b"],ink:"#3b2306",img:"img/reply1988.webp",pos:"60% 40%",fx:"grain",egg:"vhs"},
+     itaewon:{logo:"img/logo/itaewon.webp",c:["#0b0f1a","#7c2d12"],ink:"#fff",img:"img/itaewon.webp",pos:"50% 45%",egg:"soju"},
+     dots:{logo:"img/logo/dots.webp",c:["#3a2a1c","#b8743a"],ink:"#fff",img:"img/dots.webp",pos:"50% 60%",egg:"salute"},
+     cloy:{logo:"img/logo/cloy.webp",c:["#14110c","#4a3320"],ink:"#fff",img:"img/cloy.webp",pos:"55% 55%",fx:"ember",egg:"para"},
+     delluna:{logo:"img/logo/delluna.webp",c:["#05070f","#1a1d33"],ink:"#fff",img:"img/delluna.webp",pos:"65% 35%",egg:"moon"},
+     queen:{logo:"img/logo/queen.webp",c:["#140d24","#6d4c9f"],ink:"#fff",img:"img/queen.webp",pos:"55% 30%",fx:"sparkle",egg:"crown"},
+     runner:{logo:"img/logo/runner.webp",c:["#fde68a","#3b6fd8"],ink:"#0f1f4d",img:"img/wc-kd1.webp",pos:"50% 30%",egg:"runner"},
+     okay:{logo:"img/logo/okay.webp",c:["#0d0d12","#7a1f3d"],ink:"#fff",img:"img/okay.webp",pos:"50% 30%",egg:"okay"},
      squid:{c:["#0b3b36","#e7317b"],ink:"#fff",egg:"squid"},
-     alchemy:{c:["#0b132b","#3a506b"],ink:"#fff",img:"img/alchemy.webp",pos:"50% 25%",fx:"stars",egg:"alchemy"},
-     watermelon:{c:["#dcfce7","#f43f5e"],ink:"#14532d",img:"img/watermelon.webp",pos:"50% 70%",egg:"watermelon"},
-     hospital:{c:["#e0f2fe","#38bdf8"],ink:"#0c4a6e",img:"img/hospital.webp",pos:"50% 25%",egg:"band"},
-     business:{c:["#fdf2f8","#f472b6"],ink:"#500724",img:"img/business.webp",pos:"50% 35%",egg:"date"},
-     twenty:{c:["#fff7ed","#fb923c"],ink:"#431407",img:"img/twenty.webp",pos:"50% 55%",fx:"grain",egg:"fencing"},
-     summer:{c:["#ecfdf5","#34d399"],ink:"#064e3b",img:"img/summer.webp",pos:"40% 35%",egg:"draw"},
-     mister:{c:["#111827","#374151"],ink:"#e5e7eb",img:"img/mister.webp",pos:"50% 45%",egg:"mister"},
+     alchemy:{logo:"img/logo/alchemy.webp",c:["#0b132b","#3a506b"],ink:"#fff",img:"img/alchemy.webp",pos:"50% 25%",fx:"stars",egg:"alchemy"},
+     watermelon:{logo:"img/logo/watermelon.webp",c:["#dcfce7","#f43f5e"],ink:"#14532d",img:"img/watermelon.webp",pos:"50% 70%",egg:"watermelon"},
+     hospital:{logo:"img/logo/hospital.webp",lgd:1,c:["#e0f2fe","#38bdf8"],ink:"#0c4a6e",img:"img/hospital.webp",pos:"50% 25%",egg:"band"},
+     business:{logo:"img/logo/business.webp",c:["#fdf2f8","#f472b6"],ink:"#500724",img:"img/business.webp",pos:"50% 35%",egg:"date"},
+     twenty:{logo:"img/logo/twenty.webp",lgd:1,c:["#fff7ed","#fb923c"],ink:"#431407",img:"img/twenty.webp",pos:"50% 55%",fx:"grain",egg:"fencing"},
+     summer:{logo:"img/logo/summer.webp",c:["#ecfdf5","#34d399"],ink:"#064e3b",img:"img/summer.webp",pos:"40% 35%",egg:"draw"},
+     mister:{logo:"img/logo/mister.webp",c:["#111827","#374151"],ink:"#e5e7eb",img:"img/mister.webp",pos:"50% 45%",egg:"mister"},
      flutter:{c:["#fff1f2","#fb8fa3"],ink:"#4c0519",img:"img/kd-soft.webp",pos:"50% 22%",egg:"heart"}}}};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let wFontOn=0,wCaught=0,wTitleN=0,wKeys="",WID=null;
@@ -1350,7 +1357,7 @@ async function wRender(k){const T=WT[k],v=$("#wv");if(!T)return;track("world_vie
  secs.forEach(S=>{const th=T.s[S.k]||{c:["#222","#444"],ink:"#fff"},b=document.createElement("section");b.className="wb t-"+S.k;b.id="wb-"+S.k;b.style.cssText=`--c1:${th.c[0]};--c2:${th.c[1]};--ink:${th.ink}`;
   b.innerHTML='<div class="wbg"></div><div class="wfx"></div><header><span class="wk"></span><h2></h2><span class="wn"></span></header><div class="xrow"></div>';
   if(th.img){const g=b.querySelector(".wbg");g.style.backgroundImage=`url("${th.img}")`;g.style.backgroundPosition=th.pos||"center"}
-  b.querySelector(".wk").textContent=S.native;{const h=b.querySelector("h2");if(th.logo){const im=new Image();im.className="wlogo";im.alt=S.title;im.src=th.logo;im.onerror=()=>{h.textContent=S.title};h.append(im);h.classList.add("hl")}else h.textContent=S.title}b.querySelector(".wn").textContent=S.items.length+" songs";
+  b.querySelector(".wk").textContent=S.native;{const h=b.querySelector("h2");if(th.logo){const im=new Image();im.className="wlogo";im.alt=S.title;im.src=th.logo;if(th.lgd)im.classList.add("dk");im.onerror=()=>{h.textContent=S.title};h.append(im);h.classList.add("hl")}else h.textContent=S.title}b.querySelector(".wn").textContent=S.items.length+" songs";
   S.items.forEach(it=>b.querySelector(".xrow").append(xCard(it)));wFx(b.querySelector(".wfx"),th.fx,14);
   b.addEventListener("click",e=>{if(e.target.closest(".xc"))return;wEgg(th.egg,b,e)});v.append(b)});
  const f=document.createElement("p");f.className="whint";f.textContent=k=="anime"?"psst… click the sections. Petals can be caught. On a keyboard, try typing “nani”, “dattebayo”, or a famous cheat code.":"psst… click the scenes. On a keyboard, try typing “saranghae”, “aigoo”, “hwaiting”, or a famous cheat code.";v.append(f)}
