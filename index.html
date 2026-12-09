@@ -626,6 +626,34 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 #home #hm::before{display:none}
 #sb{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 45%,rgba(255,255,255,.045)),rgba(16,16,22,.42)!important}
 }
+
+/* ===== Tap-to-sync editor ===== */
+#tsx{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,6,10,.55);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+#tsx.on{display:flex}
+.tsc{width:min(760px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03) 50%,rgba(255,255,255,.05)),rgba(18,18,24,.72);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 30px 80px -20px rgba(0,0,0,.8)}
+.tsh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.tsh b{display:block;font-size:20px}.tsh small{color:rgba(255,255,255,.6);font-size:13px}
+.tsq{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:14px;flex:none}
+.tsb{display:flex;flex-wrap:wrap;gap:8px}.tseg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}.tseg[hidden]{display:none}
+.tseg button{border:0;background:none;color:rgba(255,255,255,.7);font:600 13px/1 inherit;padding:8px 13px;border-radius:999px;cursor:pointer}.tseg button.on{background:rgba(255,255,255,.16);color:#fff}
+.tsi{margin:0;font-size:13px;color:rgba(255,255,255,.55)}
+.tsv{display:flex;flex-direction:column;gap:10px;padding:18px 6px;text-align:center;min-height:150px;justify-content:center}
+.tsp,.tsx2{font-size:15px;color:rgba(255,255,255,.35);min-height:1.3em}
+.tsn{font-size:clamp(24px,4vw,34px);font-weight:700;line-height:1.35;display:flex;flex-wrap:wrap;justify-content:center;gap:.08em .32em}.tsn.dn{font-size:18px;color:#9fe6b8}
+.tsn span{color:rgba(255,255,255,.35);transition:color .1s;border-radius:8px;padding:0 .06em}.tsn span.d{color:#fff}.tsn span.nx{color:#fff;background:color-mix(in srgb,var(--amb,#5b9bf6) 45%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--amb,#5b9bf6) 60%,transparent)}
+.tsk{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tsk button{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#fff;font:600 13px/1 inherit;padding:10px 14px;border-radius:999px;cursor:pointer}.tsk button:hover{background:rgba(255,255,255,.12)}
+.tsk .tspl{background:#fff;color:#111}
+.tstap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:clamp(96px,16vh,140px);border-radius:24px;border:1px solid rgba(255,255,255,.16);cursor:pointer;color:#fff;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+ background:radial-gradient(120% 140% at 50% 0%,color-mix(in srgb,var(--amb,#5b9bf6) 55%,transparent),transparent 70%),rgba(255,255,255,.06);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:transform .06s}
+.tstap:active{transform:scale(.98);background:radial-gradient(120% 140% at 50% 0%,color-mix(in srgb,var(--amb,#5b9bf6) 80%,transparent),transparent 70%),rgba(255,255,255,.1)}
+.tstap span{font-size:24px;font-weight:800;letter-spacing:.02em}.tstap small{font-size:13px;color:rgba(255,255,255,.7);min-height:1.2em}
+.tsf{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tsg{flex:1;font-size:13px;color:rgba(255,255,255,.6)}.tsl{border:0;background:none;color:rgba(255,255,255,.5);font:inherit;font-size:12.5px;cursor:pointer;text-decoration:underline}.tsf .b{padding:10px 22px;font-weight:700}
+.tsd summary{cursor:pointer;font-size:13px;color:rgba(255,255,255,.6)}.tsall{display:flex;flex-direction:column;margin-top:8px;max-height:240px;overflow:auto}
+.tsall button{display:flex;gap:12px;align-items:baseline;border:0;background:none;color:rgba(255,255,255,.7);text-align:left;font:inherit;font-size:14px;padding:7px 8px;border-radius:8px;cursor:pointer}.tsall button:hover{background:rgba(255,255,255,.06)}
+.tsall button.on{background:rgba(255,255,255,.1);color:#fff}.tsall button.ok em::after{content:" ✓";color:#7ee2a8}.tsall em{font-style:normal;font-size:12px;color:rgba(255,255,255,.45);width:56px;flex:none;font-variant-numeric:tabular-nums}
+#tst2{position:fixed;left:50%;bottom:calc(var(--barh,80px) + 24px);transform:translate(-50%,20px);z-index:95;padding:11px 18px;border-radius:999px;background:rgba(20,20,26,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);font-size:14px;opacity:0;pointer-events:none;transition:.25s}#tst2.on{opacity:1;transform:translate(-50%,0)}
+.lsy{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:#fff;text-align:left;padding:10px 16px;cursor:pointer;font-size:14px;font-family:inherit}.lsy:hover{background:rgba(255,255,255,.05)}.lsy span{flex:1;min-width:0}.lsy small{display:block;color:var(--dim);font-size:12px;margin-top:2px}.lsy i{width:16px;flex:none}.lsyn em{font-style:normal;opacity:.6}.lest{cursor:pointer}.lest input{width:18px;height:18px;accent-color:#5b9bf6;flex:none}
+@media(max-width:760px){#tsx{padding:0;align-items:stretch}.tsc{border-radius:0;max-height:none;height:100%;padding:16px 14px calc(16px + env(safe-area-inset-bottom));gap:10px}.tsv{flex:1;min-height:0}.tsk button{padding:9px 11px}.tstap{height:120px}}
+body.tson #tst2{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -762,13 +790,13 @@ function normLines(a){return(Array.isArray(a)?a:[]).map(x=>{if(Array.isArray(x))
 const normLoops=a=>(Array.isArray(a)?a:[]).map(l=>({name:l&&l.name,start:toSec(l&&l.start),end:toSec(l&&l.end)})).filter(l=>isFinite(l.start)&&isFinite(l.end)&&l.end>l.start);
 function parse(t){const m=new Map,JA=/[\u3040-\u30ff]/.test(t);for(const ln of t.split(/\r?\n/)){const r=[...ln.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];if(!r.length)continue;const x=ln.replace(/\[[^\]]*\]/g,"").trim();if(!x||/^(作词|作曲|编曲|制作人|作詞|編曲|词|曲|歌手|专辑|Lyrics|Lyricist|Composer|Arranger|Producer|Written by|Music)\s*[:：]/i.test(x))continue;for(const q of r){const k=(+q[1]*60+ +q[2]).toFixed(2);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}}
  return[...m].map(([k,p])=>({t:+k,o:p[0],r:p[1],e:p[2]})).sort((a,b)=>a.t-b.t).map(l=>{if(!l.r&&!JA&&/[\u4e00-\u9fff]/.test(l.o)&&window.pinyinPro)try{l.r=pinyinPro.pinyin(l.o)}catch(e){}return l})}
-function render(){const ly=$("#ly");ly.innerHTML="";cur=-1;if(!L.length){ly.innerHTML='<div class="l on" style="filter:none">'+(song&&song._lf?"Looking for lyrics…":"No synced lyrics found yet. Tap “Lyrics” at the bottom left to search by title, or use ⚙ → Replace lyrics.")+'</div>';return}
+function render(){const ly=$("#ly");ly.innerHTML="";cur=-1;if(song&&L===song.lines)wsApply(song);const est=ESTon();if(!L.length){ly.innerHTML='<div class="l on" style="filter:none">'+(song&&song._lf?"Looking for lyrics…":"No synced lyrics found yet. Tap “Lyrics” at the bottom left to search by title, or use ⚙ → Replace lyrics.")+'</div>';return}
  L.forEach((l,i)=>{const d=document.createElement("div");d.className="l";d.dataset.i=i;const m=document.createElement("div"),o=l.o||"",r=l.r||"",tr=l.e||"",pt=[];
   if(VF.vo&&o)pt.push(["o",wd(o,l.w)]);if(VF.vr&&(r||!VF.vo))pt.push(["r",r?rw(o,r,l.w):wd(o,l.w)]);if(VF.vt&&tr){const a=document.createElement("div");a.textContent=tr;pt.push(["t",a])}
   if(!pt.length)pt.push(["o",wd(o,l.w)]);const two=pt.length==2&&pt[0][0]=="o"&&pt[1][0]=="t";m.className="m"+(two?" two":"");
   pt.forEach(([k,el],j)=>{el.className=(j&&!two?"sm ":"")+"c-"+k;m.append(el)});
   const b=document.createElement("button");b.className="b lp";b.textContent="↻";b.title="Loop this line";b.onclick=e=>{e.stopPropagation();const a=l.t+off,z=L[i+1]?L[i+1].t+off:a+4;let A2=sn(a),B2=sn(z);if(B2<=A2)B2=z;setLoop(A2,B2)};
-  d.append(m,b);d.onclick=e=>{if(!e.target.closest(".w"))seek(l.t+off)};if(l.k){d.classList.add("kar");d._k=[...m.querySelectorAll(".c-o,.c-r")].map(kz)}ly.append(d)});kL=null}
+  d.append(m,b);d.onclick=e=>{if(!e.target.closest(".w"))seek(l.t+off)};{const K=l.k||(est?wsEst(l,L[i+1]):null);if(K&&!l.k)KE.set(l,K);else KE.delete(l)}if(l.k||KE.has(l)){d.classList.add("kar");d._k=[...m.querySelectorAll(".c-o,.c-r")].map(kz)}ly.append(d)});kL=null}
 
 /* ===== Pop-up dictionary (like Yomitan / Zhongwen / 10ten): CC-CEDICT for Chinese, JMdict for Japanese (with de-conjugation),
    kengdic for Korean (with ending stripping); Wiktionary, then Google, as fallbacks. Files: dict/{zh,ja,ko}/{shard}.json, built by tools/build_dict.py */
@@ -948,9 +976,9 @@ function lsUI(){const s=song,p=$("#lsp");if(!p)return;if(!s){p.hidden=true;retur
 function kz(el){const out=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
  ns.forEach(n=>{const f=document.createDocumentFragment();for(const ch of n.data){if(/\s/.test(ch)){f.append(ch);continue}const i=document.createElement("i");i.className="kc";i.textContent=ch;f.append(i);out.push(i)}n.replaceWith(f)});return out}
 let kL=null;
-function kUp(p){const l=L[cur],e=cur>=0&&l&&l.k?document.querySelector('.l[data-i="'+cur+'"]'):null;
+function kUp(p){const l=L[cur],lk=l&&(l.k||KE.get(l)),e=cur>=0&&lk?document.querySelector('.l[data-i="'+cur+'"]'):null;
  if(kL&&kL!==e){(kL._k||[]).forEach(S=>S.forEach(x=>{x.className="kc";x.style.removeProperty("--ko")}));kL._kn=null}kL=e;if(!e||!e._k)return;
- const q=p-off;let sung=0,tot=0;for(const[a,b,i,j]of l.k){const n=j-i;tot+=n;sung+=q>=b?n:q>a&&b>a?n*(q-a)/(b-a):0}
+ const q=p-off;let sung=0,tot=0;for(const[a,b,i,j]of lk){const n=j-i;tot+=n;sung+=q>=b?n:q>a&&b>a?n*(q-a)/(b-a):0}
  const f=tot?sung/tot:0;if(e._kn===f)return;e._kn=f;
  e._k.forEach(S=>{const n=f*S.length,fl=Math.floor(n);S.forEach((x,i)=>{if(i<fl){if(x.className!="kc ks"){x.className="kc ks";x.style.removeProperty("--ko")}}else if(i==fl&&n>fl){x.className="kc";x.style.setProperty("--ko",(.38+.62*(n-fl)).toFixed(2))}else if(x.className!="kc"||x.style.length){x.className="kc";x.style.removeProperty("--ko")}})})}
 const shrink=f=>new Promise(r=>{const fr=new FileReader;fr.onload=()=>{const i=new Image;i.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,400/Math.max(i.width,i.height));c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.85))};i.src=fr.result};fr.readAsDataURL(f)});
@@ -1277,7 +1305,7 @@ addEventListener("pointerdown",e=>{const m=$("#lsm");if(m&&e.target.closest&&!e.
    Songs → users/{uid}/songs/{id} as JSON (audio files stay on each device, small covers go along);
    playlists, recent searches and view settings → users/{uid}/meta/prefs. Newest change wins. ===== */
 const FBC={apiKey:"AIzaSyCP5Su1rSJ6aUpIuSW776W34YGEoLmjDI8",authDomain:"leyu-ff702.firebaseapp.com",projectId:"leyu-ff702",storageBucket:"leyu-ff702.firebasestorage.app",messagingSenderId:"352853395098",appId:"1:352853395098:web:7c06467bf9d077b4390123",measurementId:"G-EK5XWSYPNV"}; /* Firebase web config (public by design; access is limited by the Firestore rules) */
-const FBV="12.0.0",SYK=["leyu_pl","leyu_rs","leyu_rc","leyu_vf","leyu_xl","leyu_bg","leyu_onb","leyu_tst","leyu_sc","leyu_fs"];
+const FBV="12.0.0",SYK=["leyu_pl","leyu_rs","leyu_rc","leyu_vf","leyu_xl","leyu_bg","leyu_onb","leyu_tst","leyu_sc","leyu_fs","leyu_ws","leyu_est"];
 let FB=null,fbQ=new Map,fbT=0,fbPull=0,fbSeen=0,fbLast=0,fbBusy=0,fbErr="",fbOff=[];
 async function fbInit(){if(FB||!FBC||FILE)return FB;const u=m=>import("https://www.gstatic.com/firebasejs/"+FBV+"/firebase-"+m+".js");
  const[A,Au,F]=await Promise.all([u("app"),u("auth"),u("firestore")]);const app=A.initializeApp(FBC);
@@ -1336,6 +1364,126 @@ function lastPos(){if(song)try{localStorage.setItem("leyu_lastp",JSON.stringify(
 setInterval(()=>{if(song)lastPos()},4000);addEventListener("pagehide",lastPos);document.addEventListener("visibilitychange",()=>{if(document.hidden)lastPos()});
 (async()=>{const o=jG("leyu_last");if(!o||song)return;let s=((await idb("all"))||[]).find(x=>x.id==o.id)||o.s;if(!s||song)return;if(o.s&&!((await idb("all"))||[]).some(x=>x.id==o.id))s._tmp=1;
  const P=jG("leyu_lastp");await openSong(s,1);if(P&&P.id==s.id&&P.p>0&&song===s){off0=dur()?Math.min(P.p,dur()-1):P.p;ytT=off0;cur=-1;ui()}})();{const b=document.createElement("button");b.className="lsrep";b.textContent="⚑  Report wrong lyrics";b.onclick=()=>{$("#lsm").style.display="none";fbkShow("lyrics")};$("#lsm").append(b)}
+
+/* ===== Your own word timing.
+   1) Estimate: songs synced only by line get word-by-word filling, spread over the line by syllables (leyu_est="0" turns it off).
+   2) Tap-to-sync editor (#tsx): play the song and tap on each word (or each line). Saved per song in leyu_ws
+      {scKey:{t, m:"w"|"c", L:[[lineText, lineTime, [wordStarts]|null, end]]}} and re-applied whenever the lyrics load. Synced with the account. ===== */
+const KE=new WeakMap,ESTon=()=>localStorage.getItem("leyu_est")!=="0";
+const reCJ=/[぀-ヿ㐀-鿿豈-﫿]/,reP=/^[\p{P}\p{S}]$/u;
+function wsMode(s,o){const g=s&&s.lang||"";if(g=="zh"||g=="ja")return"c";if(g=="ko")return"w";return reCJ.test(o||"")?"c":"w"}
+/* tokens of a line: [{a,c,x}] a/c = character offsets with spaces removed (the same count kz() uses) */
+function wsTok(o,m){const T=[];let n=0,cur=null,gap=1;
+ for(const ch of String(o||"")){if(/\s/.test(ch)){gap=1;continue}
+  const p=reP.test(ch);
+  if(p&&T.length){T[T.length-1].c=n+1;T[T.length-1].x+=ch}
+  else if(cur&&!gap&&!(m=="c"&&reCJ.test(ch))&&!(m=="c"&&reCJ.test(cur.x.slice(-1)))){cur.c=n+1;cur.x+=ch}
+  else{cur={a:n,c:n+1,x:ch};T.push(cur)}
+  if(!p)gap=0;n++}
+ return T}
+const wsW=x=>{const h=(x.x.match(/[가-힯぀-ヿ㐀-鿿]/g)||[]).length,l=(x.x.match(/[a-z0-9]/gi)||[]).length;return Math.max(1,h+Math.round(l/3))};
+function wsEst(l,nx){if(l.t==null)return null;const T=wsTok(l.o,reCJ.test(l.o||"")?"c":"w");if(!T.length)return null;
+ const W=T.map(wsW),tot=W.reduce((a,b)=>a+b,0),gap=nx&&nx.t>l.t?nx.t-l.t:tot*.45+1,sung=Math.max(.4,Math.min(gap*.9,tot*.42+.3)),u=sung/tot;
+ let t=l.t;return T.map((x,i)=>{const a=t;t+=W[i]*u;return[a,t,x.a,x.c]})}
+function wsG(){return jG("leyu_ws")||{}}
+function wsApply(s){if(!s||!s.lines)return;const E=wsG()[scKey(s)];if(!E||!E.L)return;const used=new Set;
+ for(const[o,t,st,end]of E.L){let i=s.lines.findIndex((l,j)=>!used.has(j)&&l.o==o&&Math.abs((l.t||0)-t)<25);if(i<0)i=s.lines.findIndex((l,j)=>!used.has(j)&&l.o==o);if(i<0)continue;used.add(i);
+  const l=s.lines[i],d=t-(l.t||0);l.t=t;
+  if(st){const T=wsTok(o,E.m);if(T.length==st.length){l.k=T.map((x,j)=>[st[j],j+1<st.length?st[j+1]:end,x.a,x.c]);l.kU=1}}
+  else if(l.k&&!l.kU)l.k=l.k.map(([a,b,x,y])=>[a+d,b+d,x,y])}
+ s.lines.sort((a,b)=>a.t-b.t)}
+function wsToast(t){let e=$("#tst2");if(!e){e=document.createElement("div");e.id="tst2";document.body.append(e)}e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+
+/* the editor */
+let TS=null;
+function tsOpen(){const s=song;if(!s)return;if(!(s.lines||[]).length){wsToast("This song has no lyrics yet. Find lyrics first, then sync them.");return}
+ $("#lsm").style.display="none";
+ const E=wsG()[scKey(s)]||{},m=E.m||wsMode(s,s.lines.map(l=>l.o).join(""));
+ TS={s,mode:"w",unit:m,li:0,ti:0,tap:new Map,hist:[],rate0:rate,dirty:0};
+ /* start from your saved taps, if any */
+ for(const[o,t,st,end]of E.L||[]){const i=s.lines.findIndex(l=>l.o==o&&Math.abs((l.t||0)-t)<.05);if(i>=0)TS.tap.set(i,{t,s:st?st.slice():null,end})}
+ const P=pos()-off,i=s.lines.findIndex((l,j)=>(s.lines[j+1]?s.lines[j+1].t:1e9)>P);TS.li=Math.max(0,i);
+ let o=$("#tsx");if(!o){o=document.createElement("div");o.id="tsx";document.body.append(o)}
+ o.innerHTML=`<div class="tsc">
+  <div class="tsh"><div><b>Sync it yourself</b><small></small></div><button class="tsq" data-a="x" aria-label="Close">✕</button></div>
+  <div class="tsb"><div class="tseg" data-g="mode"><button data-v="w">Words</button><button data-v="l">Lines</button></div>
+   <div class="tseg" data-g="unit"><button data-v="w">Per word</button><button data-v="c">Per character</button></div>
+   <div class="tseg" data-g="rate"><button data-v=".5">0.5×</button><button data-v=".75">0.75×</button><button data-v="1">1×</button></div></div>
+  <p class="tsi"></p>
+  <div class="tsv"><div class="tsp"></div><div class="tsn"></div><div class="tsx2"></div></div>
+  <div class="tsk"><button data-a="back" title="Back 3 seconds (←)">↺ 3s</button><button data-a="undo" title="Undo last tap (Backspace)">Undo</button><button data-a="play" class="tspl"></button><button data-a="line" title="Replay this line">Replay line</button><button data-a="skip" title="Skip this line">Skip</button></div>
+  <button class="tstap" data-a="tap"><span>Tap</span><small></small></button>
+  <div class="tsf"><span class="tsg"></span><button data-a="clear" class="tsl">Clear this song's timing</button><button data-a="save" class="b on">Save</button></div>
+  <details class="tsd"><summary>All lines</summary><div class="tsall"></div></details>
+ </div>`;
+ o.querySelector(".tsh small").textContent=(s.title||"")+(s.artist?" · "+s.artist:"");
+ o.querySelectorAll(".tseg button").forEach(b=>b.onclick=()=>{const g=b.parentNode.dataset.g,v=b.dataset.v;
+  if(g=="mode"){TS.mode=v;TS.ti=0}if(g=="unit"&&v!=TS.unit){if([...TS.tap.values()].some(x=>x.s)&&!confirm("Switching clears the word taps you made in this session. Continue?"))return;TS.tap.forEach(x=>x.s=null);TS.unit=v;TS.ti=0}
+  if(g=="rate")tsRate(+v);tsDraw()});
+ o.querySelectorAll("[data-a]").forEach(b=>{const a=b.dataset.a;if(a=="tap")b.onpointerdown=e=>{e.preventDefault();tsTap()};else b.onclick=()=>tsAct(a)});
+ o.classList.add("on");document.body.classList.add("tson");tsRate(rate<=.5?.5:rate<=.75?.75:1);tsDraw();
+ clearInterval(TS.iv);TS.iv=setInterval(tsLive,80)}
+function tsRate(v){const S=$("#sp");if(+S.value!=v){S.value=String(v).replace(/^\./,"0.");S.onchange({target:S});if(typeof spSync=="function")spSync()}}
+function tsToks(i){const l=TS.s.lines[i];return wsTok(l.o,TS.unit)}
+function tsSeekLine(i){const L2=TS.s.lines,t=Math.max(0,(i>0&&TS.mode=="l"?L2[i-1].t:L2[i].t-2.2)+off);seek(t);if(!playing)play(t)}
+function tsTap(){if(!TS)return;const L2=TS.s.lines,p=pos()-off;if(TS.li>=L2.length)return;
+ if(!playing){play(off0);return}
+ TS.hist.push({li:TS.li,ti:TS.ti,e:JSON.stringify(TS.tap.get(TS.li)||null),pe:TS.li>0?JSON.stringify(TS.tap.get(TS.li-1)||null):null});TS.dirty=1;
+ if(TS.mode=="l"){const e=TS.tap.get(TS.li)||{};e.t=p;TS.tap.set(TS.li,e);const pv=TS.tap.get(TS.li-1);if(pv&&pv.s&&pv.end==null)pv.end=p;TS.li++;tsDraw();return}
+ const T=tsToks(TS.li);let e=TS.tap.get(TS.li);
+ if(TS.ti==0){e={t:p,s:[],end:null};TS.tap.set(TS.li,e);const pv=TS.tap.get(TS.li-1);if(pv&&pv.s&&pv.s.length&&(pv.end==null||pv.end>p||pv._auto))pv.end=Math.min(p,pv.s[pv.s.length-1]+2.5)}
+ e.s.push(p);TS.ti++;
+ if(TS.ti>=T.length){const st=e.s,avg=st.length>1?(st[st.length-1]-st[0])/(st.length-1):.6;e.end=st[st.length-1]+Math.min(1.5,Math.max(.25,avg*1.2));e._auto=1;TS.li++;TS.ti=0}
+ tsDraw()}
+function tsAct(a){if(!TS)return;const L2=TS.s.lines;
+ if(a=="x"){if(TS.dirty&&!confirm("Close without saving your taps?"))return;tsClose();return}
+ if(a=="play"){playing?pause():play(off0);tsDraw();return}
+ if(a=="back"){seek(Math.max(0,pos()-3));return}
+ if(a=="line"){if(TS.mode=="w"){TS.tap.delete(TS.li);TS.ti=0}tsSeekLine(TS.li);tsDraw();return}
+ if(a=="skip"){TS.li=Math.min(L2.length,TS.li+1);TS.ti=0;tsDraw();return}
+ if(a=="undo"){const h=TS.hist.pop();if(!h)return;TS.li=h.li;TS.ti=h.ti;const r=v=>{const x=JSON.parse(v);return x};
+  const e=r(h.e);e?TS.tap.set(h.li,e):TS.tap.delete(h.li);if(h.pe!=null){const pe=r(h.pe);pe?TS.tap.set(h.li-1,pe):TS.tap.delete(h.li-1)}tsDraw();return}
+ if(a=="clear"){if(!confirm("Remove your own timing for this song?"))return;const W=wsG();delete W[scKey(TS.s)];ls_("leyu_ws",JSON.stringify(W));TS.s.lines.forEach(l=>{if(l.kU){delete l.k;delete l.kU}});if(!TS.s._tmp)idb("put",TS.s);TS.dirty=0;tsClose();wsToast("Removed. Reopen the song to get the original line timing back.");return}
+ if(a=="save")tsSave()}
+function tsSave(){const s=TS.s,L2=s.lines,W=wsG(),K=scKey(s),old=(W[K]&&W[K].L)||[],out=new Map;let n=0;
+ /* keep earlier saved lines you didn't redo */
+ for(const r of old){const i=L2.findIndex(l=>l.o==r[0]&&Math.abs((l.t||0)-r[1])<.05);if(i>=0&&!TS.tap.has(i))out.set(i,r)}
+ TS.tap.forEach((e,i)=>{const l=L2[i];if(!l||e.t==null)return;const T=wsTok(l.o,TS.unit);
+  if(e.s&&e.s.length==T.length){out.set(i,[l.o,+e.t.toFixed(2),e.s.map(v=>+v.toFixed(2)),+(e.end!=null?e.end:e.s[e.s.length-1]+.6).toFixed(2)]);n++}
+  else if(!e.s||!e.s.length){const pr=out.get(i);out.set(i,[l.o,+e.t.toFixed(2),pr&&pr[2]?pr[2]:null,pr?pr[3]:null]);n++}});
+ if(!n){wsToast("Nothing to save yet: finish tapping at least one line.");return}
+ W[K]={t:Date.now(),m:TS.unit,L:[...out.values()]};
+ let E=Object.entries(W);if(E.length>40){E.sort((a,b)=>(b[1].t||0)-(a[1].t||0));E=E.slice(0,40)}
+ ls_("leyu_ws",JSON.stringify(Object.fromEntries(E)));
+ wsApply(s);if(!s._tmp)idb("put",s);track("own_sync",{lines:n,mode:TS.mode});TS.dirty=0;tsClose();wsToast("Saved your timing for "+n+" line"+(n==1?"":"s")+".")}
+function tsClose(){const t=TS;clearInterval(t&&t.iv);TS=null;$("#tsx").classList.remove("on");document.body.classList.remove("tson");if(t)tsRate(t.rate0);if(song)L=song.lines;render();ui()}
+function tsDraw(){if(!TS)return;const o=$("#tsx"),L2=TS.s.lines,i=TS.li,done=i>=L2.length;
+ o.querySelectorAll(".tseg").forEach(g=>g.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==(g.dataset.g=="mode"?TS.mode:g.dataset.g=="unit"?TS.unit:String(rate).replace(/^0/,"")))));
+ o.querySelector('[data-g="unit"]').hidden=TS.mode=="l";
+ o.querySelector(".tsi").textContent=TS.mode=="w"?"Press play, then tap each "+(TS.unit=="c"?"character":"word")+" the moment it’s sung. Space or Enter also taps, Backspace undoes.":"Press play, then tap as each line starts. Space or Enter also taps, Backspace undoes.";
+ const pv=o.querySelector(".tsp"),cu=o.querySelector(".tsn"),nx=o.querySelector(".tsx2");
+ pv.textContent=i>0?L2[i-1].o:"";nx.textContent=L2[i+1]?L2[i+1].o:"";cu.innerHTML="";
+ if(done){cu.textContent="All lines done. Save to keep them.";cu.classList.add("dn")}else{cu.classList.remove("dn");
+  if(TS.mode=="w"){tsToks(i).forEach((x,j)=>{const sp=document.createElement("span");sp.textContent=x.x;sp.className=j<TS.ti?"d":j==TS.ti?"nx":"";cu.append(sp)})}
+  else{const sp=document.createElement("span");sp.className="nx";sp.textContent=L2[i].o;cu.append(sp)}}
+ const nt=!done&&TS.mode=="w"?(tsToks(i)[TS.ti]||{}).x:!done?"line "+(i+1):"";
+ o.querySelector(".tstap span").textContent=playing?"Tap":"Play";o.querySelector(".tstap small").textContent=playing&&nt?"next: "+nt:"";
+ o.querySelector(".tspl").textContent=playing?"Pause":"Play";
+ const c=[...TS.tap.values()].filter(e=>TS.mode=="l"?e.t!=null:e.s&&e.end!=null).length;o.querySelector(".tsg").textContent=c+" of "+L2.length+" lines done";
+ const al=o.querySelector(".tsall");if(o.querySelector(".tsd").open||!al.childElementCount){al.innerHTML="";L2.forEach((l,j)=>{const b=document.createElement("button");const e=TS.tap.get(j);b.className=(j==i?"on ":"")+(e&&(TS.mode=="l"?e.t!=null:e.s&&e.end!=null)?"ok":"");b.innerHTML="<em></em><span></span>";b.querySelector("em").textContent=fmt(Math.max(0,(l.t||0)+off));b.querySelector("span").textContent=l.o;b.onclick=()=>{TS.li=j;TS.ti=0;if(TS.mode=="w")TS.tap.delete(j);tsSeekLine(j);tsDraw()};al.append(b)})}}
+function tsLive(){if(!TS)return;const b=$("#tsx .tstap span");if(b&&b.textContent!=(playing?"Tap":"Play"))tsDraw()}
+addEventListener("keydown",e=>{if(!TS)return;const k=e.key;
+ if(k==" "||k=="Enter"){if(e.target.closest&&e.target.closest("summary,select"))return;e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)tsTap()}
+ else if(k=="Backspace"){e.preventDefault();e.stopImmediatePropagation();tsAct("undo")}
+ else if(k=="ArrowLeft"){e.preventDefault();e.stopImmediatePropagation();tsAct("back")}
+ else if(k=="Escape"){e.preventDefault();e.stopImmediatePropagation();tsAct("x")}
+ else e.stopImmediatePropagation()},true);
+/* lyrics menu: open the editor + estimate toggle */
+{const m=$("#lsm"),b=document.createElement("button");b.className="lsy lsyn";b.innerHTML='<i></i><span>Sync it yourself<small>Tap along to set word-by-word timing</small></span><em>›</em>';b.onclick=tsOpen;
+ const r=document.createElement("label");r.className="lsy lest";r.innerHTML='<i></i><span>Estimate word timing<small>Fill words smoothly when a song is only synced by line</small></span><input type="checkbox">';
+ const c=r.querySelector("input");c.checked=ESTon();c.onchange=()=>{ls_("leyu_est",c.checked?"1":"0");render()};
+ m.insertBefore(b,m.querySelector(".lst"));m.insertBefore(r,m.querySelector(".lst"))}
+
 
 /* ===== Worlds: themed Anime and K-drama pages (sidebar → Worlds). Songs come from charts.json "worlds", built by charts.py.
    Each section has its own look, a background effect and a hidden easter egg (click the section). Typed eggs work on a keyboard. ===== */
