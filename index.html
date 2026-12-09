@@ -777,6 +777,17 @@ input,textarea,select{font-size:16px!important}
  .wv-kdrama .wpic.p1{right:46%;top:19%;width:31%}
  .wv-kdrama .wpic.p2{display:none}
 }
+
+.frain{inset:0!important;background:none!important;animation:none!important}
+.frain canvas{position:absolute;inset:0;width:100%;height:100%}
+.frain::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(190,205,235,.10),transparent 35%);pointer-events:none}
+.wv-kdrama .wfx{opacity:1}
+.wumb{width:30px!important;height:30px!important;font-size:15px!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:.18;transition:opacity .4s,transform .4s;right:14px!important;top:12px!important}
+.wumb:hover{opacity:.75;transform:rotate(-12deg)}
+
+.wha .wht h1{font-size:clamp(68px,8.6vw,124px)!important;line-height:.95}
+.wv-kdrama .wht h1{font-size:clamp(62px,7.6vw,108px)!important;line-height:1}
+@media(max-width:760px){.wha .wht h1{font-size:64px!important}.wv-kdrama .wht h1{font-size:58px!important}}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -1647,7 +1658,7 @@ const WT={
      bocchi:{logo:"img/logo/bocchi.webp",c:["#ffd9e6","#f58bb8"],ink:"#4a1030",egg:"shy"},
      shinkai:{logo:["img/logo/weathering.webp","img/logo/suzume.webp"],c:["#5b7fb8","#ffd28a"],ink:"#fff",egg:"sunny"},
      tears:{c:["#fb923c","#4c1d95"],ink:"#fff",egg:"tissue"}}},
- kdrama:{name:"K-drama",kick:"드라마 속으로",sub:"Songs from the shows. It’s raining, so tap ☂ to close the umbrella. A few scenes have secrets.",fx:"rain",
+ kdrama:{name:"K-drama",kick:"드라마 속으로",sub:"Songs from the shows you couldn’t stop watching. A few scenes have secrets.",fx:"rain",
   hero:["img/goblin.webp","img/queen.webp","img/wc-kd1.webp","img/okay.webp","img/twenty.webp"],
   s:{goblin:{logo:"img/logo/goblin.webp",c:["#0f172a","#475569"],ink:"#fff",img:"img/goblin.webp?v=2",pos:"70% 30%",egg:"snow"},
      reply:{logo:"img/logo/reply.webp",c:["#f3e3c3","#b7792b"],ink:"#3b2306",img:"img/reply1988.webp",pos:"60% 40%",fx:"grain",egg:"vhs"},
@@ -1671,10 +1682,21 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let wFontOn=0,wCaught=0,wTitleN=0,wKeys="",WID=null;
 function wFont(){if(wFontOn++)return;const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Gowun+Batang:wght@700&display=swap";document.head.append(l)}
 function wFx(el,t,n){if(!el||RM||!t)return;const R=(a,b)=>(a+Math.random()*(b-a)).toFixed(2);
- if(t=="rain"){const d=document.createElement("div");d.className="frain";el.append(d);return}
+ if(t=="rain"){const d=document.createElement("div");d.className="frain";el.append(d);rainRun(d);return}
  if(t=="grain"){el.classList.add("fgrain");return}
  const c={petal:"fp",snow:"fs",ember:"fe",sparkle:"fk",stars:"fk",soot:"fso",cursed:"fe fcu"}[t];if(!c)return;
  for(let i=0;i<n;i++){const p=document.createElement("i");p.className=c;p.style.cssText=`--x:${R(0,100)}%;--y:${R(4,92)}%;--d:${R(0,14)}s;--t:${R(7,15)}s;--s:${R(.6,1.35)};--w:${R(-70,70)}px;--r:${R(0,360)}deg`;el.append(p)}}
+function rainRun(box){const cv=document.createElement("canvas"),x=cv.getContext("2d");box.append(cv);let W=0,H=0,dpr=1,D=[],S=[],last=performance.now(),raf=0;
+ const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=box.clientWidth;H=box.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(W*H/5200);while(D.length<n)D.push(mk(1));D.length=n};
+ const mk=a=>{const z=Math.random()**1.6;return{x:Math.random()*(W+200)-100,y:a?Math.random()*H:-40-Math.random()*H*.3,z,v:(520+z*900)*(.9+Math.random()*.2),l:10+z*30,o:.08+z*.38}};
+ const wind=.16;
+ const tick=t=>{if(!box.isConnected){cancelAnimationFrame(raf);return}raf=requestAnimationFrame(tick);if(document.hidden)return;const dt=Math.min(.05,(t-last)/1e3);last=t;
+  if(box.clientWidth!=W||box.clientHeight!=H)size();x.clearRect(0,0,W,H);x.lineCap="round";
+  for(const d of D){d.y+=d.v*dt;d.x+=d.v*wind*dt;if(d.y-d.l>H){if(d.z>.55&&S.length<40)S.push({x:d.x,y:H-4-Math.random()*16,r:0,o:.35*d.z});Object.assign(d,mk(0))}
+   const g=x.createLinearGradient(d.x,d.y-d.l,d.x,d.y);g.addColorStop(0,"rgba(210,225,255,0)");g.addColorStop(1,`rgba(220,232,255,${d.o})`);
+   x.strokeStyle=g;x.lineWidth=.6+d.z*1.1;x.beginPath();x.moveTo(d.x-d.l*wind,d.y-d.l);x.lineTo(d.x,d.y);x.stroke()}
+  for(let i=S.length-1;i>=0;i--){const p=S[i];p.r+=40*dt;p.o-=.9*dt;if(p.o<=0){S.splice(i,1);continue}x.strokeStyle=`rgba(220,232,255,${p.o})`;x.lineWidth=.8;x.beginPath();x.ellipse(p.x,p.y,p.r,p.r*.28,0,0,6.283);x.stroke()}};
+ requestAnimationFrame(()=>{size();last=performance.now();raf=requestAnimationFrame(tick)})}
 function wToast(m){let t=$("#wtoast");if(!t){t=document.createElement("div");t.id="wtoast";document.body.append(t)}t.textContent=m;t.classList.remove("on");void t.offsetWidth;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),3200)}
 function wBig(host,t,sub){const d=document.createElement("div");d.className="wbig";d.innerHTML="<b></b><span></span>";d.firstChild.textContent=t;d.lastChild.textContent=sub||"";host.append(d);setTimeout(()=>d.remove(),1800)}
 function wDomain(){const d=document.createElement("div");d.className="wdom";d.innerHTML="<b>領域展開</b><span>Domain Expansion</span>";document.body.append(d);setTimeout(()=>{d.querySelector("b").textContent="無量空処";d.querySelector("span").textContent="Unlimited Void"},1300);setTimeout(()=>d.classList.add("out"),2700);setTimeout(()=>d.remove(),3400)}
@@ -1731,7 +1753,7 @@ async function wRender(k){const T=WT[k],v=$("#wv");if(!T)return;track("world_vie
  T.hero.forEach((u,i)=>{const d=document.createElement("div");d.className="wpic p"+i+(k=="anime"?" wstr":"");d.style.backgroundImage=`url("${u}")`;h.querySelector(".whc").append(d)});
  secs.forEach(S=>{const c=document.createElement("button");c.textContent=S.title;c.onclick=()=>$("#wb-"+S.k).scrollIntoView({behavior:"smooth",block:"start"});h.querySelector(".wchips").append(c)});
  const fx=h.querySelector(".wfx");wFx(fx,T.fx,k=="anime"?22:1);if(k=="anime")wFx(fx,"sparkle",18);
- if(k=="kdrama"){const u=document.createElement("button");u.className="wumb";u.textContent="☂";u.title="Rain on / off";u.onclick=()=>{const r=fx.querySelector(".frain");if(r){r.remove();u.textContent="☔";wToast("The rain stopped. 비가 그쳤어요")}else{wFx(fx,"rain",1);u.textContent="☂"}};h.append(u)}
+ if(k=="kdrama"){const u=document.createElement("button");u.className="wumb";u.textContent="☂";u.setAttribute("aria-label","Umbrella");u.onclick=()=>{const r=fx.querySelector(".frain");if(r){r.remove();u.textContent="☔";wToast("The rain stopped. 비가 그쳤어요")}else{wFx(fx,"rain",1);u.textContent="☂"}};h.append(u)}
  h.querySelector("h1").onclick=()=>{if(++wTitleN%5==0){document.body.classList.toggle("kawaii");wToast(document.body.classList.contains("kawaii")?"✧ Kawaii mode on ✧ (move your mouse)":"Kawaii mode off")}};
  fx.addEventListener("click",e=>{const p=e.target.closest(".fp");if(!p||p.classList.contains("caught"))return;p.classList.add("caught");setTimeout(()=>p.remove(),600);if(++wCaught==10)wToast("🌸 Sakura master! You caught 10 petals.");else if(wCaught<10&&wCaught%3==0)wToast("🌸 "+wCaught+" / 10 petals caught")});
  v.append(h);
