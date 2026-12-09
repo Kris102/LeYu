@@ -571,6 +571,27 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .sbn button.on::before{content:"";position:absolute;left:-10px;top:50%;width:3px;height:20px;margin-top:-10px;border-radius:0 3px 3px 0;background:#fff;box-shadow:0 0 10px 2px rgba(255,255,255,.55),0 0 22px 4px color-mix(in srgb,var(--sba,#8b7cf6) 60%,transparent)}
 #sb #sl{border-top:1px solid transparent!important;border-image:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent) 1!important}
 #sb .row2:hover{background:rgba(255,255,255,.06)!important}
+
+/* Collapsed sidebar = slim glass icon rail (not hidden) */
+@media(min-width:761px){
+#sb{transition:width .28s cubic-bezier(.3,.7,.2,1),padding .28s}
+#home.sbc #sb{display:flex!important;width:74px!important;padding:16px 10px!important;align-items:center!important}
+#home.sbc #sbo{display:none!important}
+#home.sbc .sbn{align-items:center}
+#home.sbc .sbn button{font-size:0;gap:0;justify-content:center;width:50px;height:46px;padding:0}
+#home.sbc .sbn svg{width:22px;height:22px}
+#home.sbc .sbh{font-size:0;height:1px;width:34px;margin:10px auto;padding:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}
+#home.sbc #npl{font-size:0;width:44px;height:44px;padding:0;border-radius:14px;display:grid;place-items:center;flex:none}
+#home.sbc #npl::before{content:"+";font-size:22px;font-weight:500;line-height:1}
+#home.sbc #sl{padding-top:12px;display:flex;flex-direction:column;align-items:center}
+#home.sbc #sb .row2{padding:4px!important;justify-content:center}
+#home.sbc #sb .row2>div:last-child{display:none}
+#home.sbc #sbcr{font-size:0;text-align:center;padding:10px 0 0}
+#home.sbc #sbcr::before{content:"♥";font-size:16px;color:#f472b6}
+#home.sbc #sbcr b{display:none}
+#home.sbc #sb #sbt{align-self:center}
+#home.sbc #sbt svg{transform:rotate(180deg)}
+}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -1629,7 +1650,7 @@ const cl=()=>m.classList.remove("o");$("#edx").onclick=$("#edc").onclick=cl;
 $("#cle").onclick=()=>{$("#cfg").style.display="none";if(!song||!song.lines)return;const b=$("#edl");b.innerHTML="";song.lines.forEach((l,i)=>{const r=document.createElement("div");r.className="er";const t=document.createElement("div");t.className="tm";t.textContent=fmt(l.t||0);t.onclick=()=>seek((l.t||0)+off);const c=document.createElement("div");[["o","Original"],["r","Romanization"],["e","Translation"]].forEach(([k,ph])=>{const x=document.createElement("input");x.placeholder=ph;x.value=l[k]||"";x.dataset.k=k;if(k=="o"&&!x.value)x.className="mt";x.oninput=()=>{if(k=="o")x.classList.toggle("mt",!x.value)};c.append(x)});r.append(t,c);b.append(r)});m.classList.add("o")};
 $("#epa").onclick=()=>{const rows=[...document.querySelectorAll("#edl .er")],ls=$("#ept").value.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!/^\[.*\]$/.test(x)),md=$("#epm").value,only=$("#epo").checked;let it=[];if(md=="x"){for(let i=0;i<ls.length;i+=3)it.push({o:ls[i],r:ls[i+1],e:ls[i+2]})}else it=ls.map(v=>({[md]:v}));let n=0;it.forEach((q,i)=>{const r=rows[i];if(!r)return;for(const k in q){const x=r.querySelector('input[data-k="'+k+'"]');if(x&&q[k]!=null&&(!only||!x.value)){x.value=q[k];if(k=="o")x.classList.toggle("mt",!x.value);n++}}});$("#epi").textContent="Pasted "+it.length+" entries for "+rows.length+" lyric lines; filled "+n+" fields."+(it.length!=rows.length?" Counts differ, so check the alignment below.":"")+" Click Save to keep.";};
 $("#edu").onclick=()=>{if(!song||!song.lines)return;const rs=[...document.querySelectorAll("#edl .er")],ln=song.lines.map((l,i)=>{const c={...l};rs[i]&&rs[i].querySelectorAll("input").forEach(x=>c[x.dataset.k]=x.value);return{t:c.t,o:c.o||"",r:c.r||"",e:c.e||"",w:c.w||[],n:c.n||""}}),g=lg(song),pk={leyu:1,title:song.title||"",artist:song.artist||"",language:g=="oth"?"":g,lines:ln,grammar:song.grammar||[],loops:(song.loops||[]).map(x=>({name:x.name,start:x.start,end:x.end}))},a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(pk,null,1)],{type:"application/json"}));a.download=((song.artist?song.artist+" - ":"")+(song.title||"song")).replace(/[\/\\:*?"<>|]/g,"")+".lyu";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
-$("#eds").onclick=async()=>{if(song)song.lsLock=1;document.querySelectorAll("#edl .er").forEach((r,i)=>r.querySelectorAll("input").forEach(x=>{song.lines[i][x.dataset.k]=x.value}));await idb("put",song);L=song.lines;render();cl()}})();(()=>{const h=$("#home");try{if(localStorage.sbc=="1")h.classList.add("sbc")}catch(e){}$("#sbt").onclick=$("#sbo").onclick=()=>{h.classList.toggle("sbc");try{localStorage.sbc=h.classList.contains("sbc")?1:0}catch(e){}}})();$("#cl2").onclick=clearLoop;
+$("#eds").onclick=async()=>{if(song)song.lsLock=1;document.querySelectorAll("#edl .er").forEach((r,i)=>r.querySelectorAll("input").forEach(x=>{song.lines[i][x.dataset.k]=x.value}));await idb("put",song);L=song.lines;render();cl()}})();(()=>{const h=$("#home");try{if(localStorage.sbc=="1")h.classList.add("sbc")}catch(e){}$("#sbt").onclick=$("#sbo").onclick=()=>{h.classList.toggle("sbc");try{localStorage.sbc=h.classList.contains("sbc")?1:0}catch(e){}const c=h.classList.contains("sbc");$("#sbt").title=c?"Expand sidebar":"Collapse sidebar"};document.querySelectorAll("#sb .sbn button,#npl").forEach(b=>{if(!b.title)b.title=b.textContent.replace(/^[＋+]\s*/,"").trim()});document.querySelectorAll("#sb .row2").forEach(r=>{if(!r.title)r.title=r.textContent.trim()})})();$("#cl2").onclick=clearLoop;
 const zm=f=>{const a=vs+vl/2;vl*=f;vs=a-vl/2;cV()};$("#zi").onclick=()=>zm(.5);$("#zo").onclick=()=>zm(2);$("#zf").onclick=()=>{vs=0;vl=dur()||1};
 $("#sg").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#sn").value=b.dataset.s;document.querySelectorAll("#sg button").forEach(x=>x.classList.toggle("on",x==b))};
 const sfs=v=>{lfs=Math.max(.6,Math.min(2.2,v));document.documentElement.style.setProperty("--fs",lfs)};{const f=d=>{sfs(Math.round((lfs+d)*10)/10);ls_("leyu_fs",String(lfs));scSet("fs",lfs)};$("#fm").onclick=()=>f(-.1);$("#fp").onclick=()=>f(.1)}
