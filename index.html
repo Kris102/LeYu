@@ -730,6 +730,13 @@ input,textarea,select{font-size:16px!important}
 #xhero .xbig{width:100%!important;opacity:.32!important}
 .xdots{bottom:7px!important}.xdots button{width:5px;height:5px}.xdots button.on{width:14px}
 }
+
+#hm .top>#dkey{display:none!important}
+.ackey{width:100%;margin-top:10px;justify-content:space-between;text-align:left;font-size:13.5px}
+.wb h2.hl .wlogo{max-height:none!important}
+@media(max-width:760px){#hm .top{grid-template-columns:minmax(0,1fr) 42px!important;grid-template-areas:"logo tabs" "dsw acc"!important}#hm.sv .top{grid-template-columns:minmax(0,1fr) auto 42px!important;grid-template-areas:"logo tabs acc"!important}}
+.t-april{background:linear-gradient(135deg,#0b2350,#2f6fcf)!important}
+.wlogo.inv{filter:invert(1) drop-shadow(0 2px 10px rgba(0,0,0,.45))}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -1323,6 +1330,8 @@ const TPICKS={
  zh:[{title:"不得不爱",artist:"潘玮柏 & 弦子",lrclib:7976128,dur:281,cover:"img/picks/budebuai.webp"}],
  ja:[{title:"Universe",artist:"Official髭男dism",lrclib:10358853,dur:286,cover:"img/picks/universe.webp"}],
  ko:[{title:"Ditto",artist:"NewJeans",lrclib:1207513,dur:186,cover:"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/f6/29/42/f629426e-92fe-535c-cbe4-76e70850819b/196922287107_Cover.jpg/600x600bb.jpg"}]};
+function lgFit(im,n){const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)return;const ph=matchMedia("(max-width:760px)").matches,r=w/h,
+ base=ph?36:54,maxW=(ph?230:400)/(n>1?1.7:1);let H=base*Math.sqrt(3.6/r);H=Math.max(base*.72,Math.min(base*1.55,H));if(H*r>maxW)H=maxW/r;im.style.height=Math.round(H)+"px";im.style.width="auto";im.style.maxWidth="none"}
 async function xRender(){const my=++xRN;document.querySelectorAll("#xl button").forEach(b=>b.classList.toggle("on",b.dataset.l==xl));
  const all=await xLoad(),d=all[xl],sec=$("#xsec"),hero=$("#xhero");sec.innerHTML="";hero.innerHTML="";hero.hidden=true;
  const mine=((await idb("all"))||[]).filter(s=>lg(s)==xl).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,12);
@@ -1586,15 +1595,15 @@ const WT={
   s:{ops:{c:["#0a0a0a","#1a1a1a"],ink:"#fff",egg:"hype"},
      ghibli:{c:["#d4f0ff","#9acd5a"],ink:"#18300a",fx:"soot",egg:"soot"},
      yourname:{logo:"img/logo/yourname.webp",c:["#16245e","#f4a6c6"],ink:"#fff",fx:"stars",egg:"comet"},
-     demon:{logo:"img/logo/demon.webp",c:["#4a0b26","#b3134f"],ink:"#fff",img:"img/demonslayer.webp",pos:"40% 35%",fx:"ember",egg:"breath"},
-     oshinoko:{logo:"img/logo/oshinoko.webp",c:["#22062f","#9d174d"],ink:"#fff",img:"img/oshinoko.webp",pos:"50% 18%",fx:"sparkle",egg:"idol"},
+     demon:{logo:"img/logo/demon.webp",c:["#4a0b26","#b3134f"],img:"img/bg-demon.webp",pos:"68% 40%",ink:"#fff",fx:"ember",egg:"breath"},
+     oshinoko:{logo:"img/logo/oshinoko.webp",c:["#22062f","#9d174d"],img:"img/bg-oshinoko.webp",pos:"50% 50%",ink:"#fff",fx:"sparkle",egg:"idol"},
      frieren:{logo:"img/logo/frieren.webp",lgs:1,c:["#e3f0f8","#8fb4cf"],ink:"#17324a",img:"img/frieren.webp",pos:"60% 18%",fx:"sparkle",egg:"flowers"},
-     jjk:{logo:"img/logo/jjk.webp",c:["#060a22","#3b30a8"],ink:"#fff",img:"img/jjk.webp",pos:"55% 35%",fx:"cursed",egg:"domain"},
-     aot:{logo:"img/logo/aot.webp",c:["#23211a","#6b5a3a"],ink:"#f5efe0",egg:"sasageyo"},
-     naruto:{logo:"img/logo/naruto.webp",c:["#1b2550","#f97316"],ink:"#fff",egg:"ninja"},
-     april:{logo:"img/logo/april.webp",lgd:1,c:["#fde2ef","#9ad7f5"],ink:"#3b1630",fx:"petal",egg:"piano"},
+     jjk:{logo:"img/logo/jjk.webp",c:["#060a22","#3b30a8"],img:"img/bg-jjk.webp",pos:"50% 40%",ink:"#fff",fx:"cursed",egg:"domain"},
+     aot:{logo:"img/logo/aot.webp",c:["#23211a","#6b5a3a"],img:"img/bg-aot.webp",pos:"62% 40%",ink:"#f5efe0",egg:"sasageyo"},
+     naruto:{logo:"img/logo/naruto.webp",c:["#1b2550","#f97316"],img:"img/bg-naruto.webp",pos:"62% 35%",ink:"#fff",egg:"ninja"},
+     april:{logo:"img/logo/april.webp",lgi:1,c:["#0b2a6b","#3f7fd6"],img:"img/bg-april.webp",pos:"50% 55%",ink:"#fff",fx:"petal",egg:"piano"},
      violet:{logo:"img/logo/violet.webp",c:["#0f3d36","#b8922a"],ink:"#fff8e7",fx:"sparkle",egg:"letter"},
-     csm:{logo:"img/logo/csm.webp",c:["#e3153f","#7a0f22"],ink:"#fff",img:"img/csm.webp",pos:"60% 15%",egg:"ink"},
+     csm:{logo:"img/logo/csm.webp",c:["#e3153f","#7a0f22"],img:"img/bg-csm.webp",pos:"45% 30%",ink:"#fff",egg:"ink"},
      bocchi:{logo:"img/logo/bocchi.webp",c:["#ffd9e6","#f58bb8"],ink:"#4a1030",egg:"shy"},
      shinkai:{logo:["img/logo/weathering.webp","img/logo/suzume.webp"],c:["#5b7fb8","#ffd28a"],ink:"#fff",egg:"sunny"},
      tears:{c:["#fb923c","#4c1d95"],ink:"#fff",egg:"tissue"}}},
@@ -1689,7 +1698,7 @@ async function wRender(k){const T=WT[k],v=$("#wv");if(!T)return;track("world_vie
  secs.forEach(S=>{const th=T.s[S.k]||{c:["#222","#444"],ink:"#fff"},b=document.createElement("section");b.className="wb t-"+S.k;b.id="wb-"+S.k;b.style.cssText=`--c1:${th.c[0]};--c2:${th.c[1]};--ink:${th.ink}`;
   b.innerHTML='<div class="wbg"></div><div class="wfx"></div><header><span class="wk"></span><h2></h2><span class="wn"></span></header><div class="xrow"></div>';
   if(th.img){const g=b.querySelector(".wbg");g.style.backgroundImage=`url("${th.img}")`;g.style.backgroundPosition=th.pos||"center"}
-  b.querySelector(".wk").textContent=S.native;{const h=b.querySelector("h2");if(th.logo){[].concat(th.logo).forEach((u,i,A)=>{const im=new Image();im.className="wlogo"+(A.length>1?" two":"");im.alt=i?"":S.title;im.src=u;if(th.lgd)im.classList.add("dk");if(th.lgs)im.classList.add("sh");im.onerror=()=>{if(!h.querySelector(".wlogo"))h.textContent=S.title;im.remove()};h.append(im)});h.classList.add("hl")}else h.textContent=S.title}b.querySelector(".wn").textContent=S.items.length+" songs";
+  b.querySelector(".wk").textContent=th.logo?"":S.native;if(th.logo)b.querySelector(".wk").hidden=true;{const h=b.querySelector("h2");if(th.logo){[].concat(th.logo).forEach((u,i,A)=>{const im=new Image();im.className="wlogo"+(A.length>1?" two":"");im.alt=i?"":S.title;im.src=u;im.onload=()=>lgFit(im,A.length);if(th.lgd)im.classList.add("dk");if(th.lgi)im.classList.add("inv");if(th.lgs)im.classList.add("sh");im.onerror=()=>{if(!h.querySelector(".wlogo"))h.textContent=S.title;im.remove()};h.append(im)});h.classList.add("hl")}else h.textContent=S.title}b.querySelector(".wn").textContent=S.items.length+" songs";
   S.items.forEach(it=>b.querySelector(".xrow").append(xCard(it)));wFx(b.querySelector(".wfx"),th.fx,14);
   b.addEventListener("click",e=>{if(e.target.closest(".xc"))return;wEgg(th.egg,b,e)});v.append(b)});
  const f=document.createElement("p");f.className="whint";f.textContent=k=="anime"?"psst… click the sections. Petals can be caught. On a keyboard, try typing “nani”, “dattebayo”, or a famous cheat code.":"psst… click the scenes. On a keyboard, try typing “saranghae”, “aigoo”, “hwaiting”, or a famous cheat code.";v.append(f)}
@@ -1739,6 +1748,7 @@ async function fbWipe(){if(!fbU||!confirm("Delete everything LeYu has saved to y
 function acMore(m,mk){const S=stG(),box=mk("div","act");box.innerHTML='<div class="acth">Your activity</div><div class="actg"><div><b></b><span>day streak</span></div><div><b></b><span>songs</span></div><div><b></b><span>words</span></div></div>';
  const b=box.querySelectorAll(".actg b");b[0].textContent="🔥 "+(S.last==today()||S.last==new Date(Date.now()-864e5).toLocaleDateString("en-CA")?S.streak||0:0);b[1].textContent=S.plays||0;b[2].textContent=S.words||0;
  const row=mk("label","actog");row.innerHTML='<input type="checkbox"><span>Share usage stats to help improve LeYu</span>';const cb=row.querySelector("input");cb.checked=anOK();cb.onchange=()=>anSet(cb.checked);
+ const yk=mk("button","b ackey",(ytKey()?"YouTube API key · set":"YouTube API key")+"  ›");yk.title="Optional: lets LeYu find each song’s video automatically";yk.onclick=()=>{$("#accm").style.display="none";$("#dkey").onclick()};box.append(yk);
  const fk=mk("button","b on acfb","💌  Feedback & support");fk.onclick=()=>{$("#accm").style.display="none";fbkShow()};const f=mk("div","acf");const pz=document.createElement("button");pz.textContent="Personalize";pz.onclick=()=>{$("#accm").style.display="none";onbShow(1)};f.append(pz);const pv=document.createElement("button");pv.textContent="Privacy";pv.onclick=privacy;f.append(pv);
  if(fbU){const w=document.createElement("button");w.textContent="Delete my cloud data";w.onclick=fbWipe;f.append(w)}const cr=mk("div","accr");cr.innerHTML='<span>Made with ♥ by <a href="https://instagram.com/toshinnnn" target="_blank" rel="noopener">@toshinnnn</a></span>'}
 /* ===== Personalisation. leyu_onb: answers to the sign-in questions {langs:[main,…],level,likes:[…],t}. leyu_tst: what you open {l:{lang:n},a:{artist:[name,n]},w:{world:n},s:{"world:section":n},seen:[lrclib…]}.
