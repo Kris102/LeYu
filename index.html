@@ -537,6 +537,8 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .wb h2.hl{line-height:0}.wlogo{height:clamp(38px,5.5vw,70px);max-width:min(72%,420px);object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 10px rgba(0,0,0,.45))}
 @media(max-width:760px){.fbm,.fbct{font-size:16px}}
 .wlogo.dk{filter:drop-shadow(0 0 1px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.8))}
+.wb h2.hl{display:flex;align-items:center;gap:clamp(14px,3vw,34px);flex-wrap:wrap}.wlogo.two{max-width:min(44%,300px)}
+.wlogo.sh{filter:drop-shadow(0 1px 1px rgba(0,20,30,.6)) drop-shadow(0 0 12px rgba(0,30,45,.45))}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -1255,16 +1257,16 @@ const WT={
      ghibli:{c:["#d4f0ff","#9acd5a"],ink:"#18300a",fx:"soot",egg:"soot"},
      yourname:{logo:"img/logo/yourname.webp",c:["#16245e","#f4a6c6"],ink:"#fff",fx:"stars",egg:"comet"},
      demon:{logo:"img/logo/demon.webp",c:["#4a0b26","#b3134f"],ink:"#fff",img:"img/demonslayer.webp",pos:"40% 35%",fx:"ember",egg:"breath"},
-     oshinoko:{c:["#22062f","#9d174d"],ink:"#fff",img:"img/oshinoko.webp",pos:"50% 18%",fx:"sparkle",egg:"idol"},
-     frieren:{c:["#e3f0f8","#8fb4cf"],ink:"#17324a",img:"img/frieren.webp",pos:"60% 18%",fx:"sparkle",egg:"flowers"},
-     jjk:{c:["#060a22","#3b30a8"],ink:"#fff",img:"img/jjk.webp",pos:"55% 35%",fx:"cursed",egg:"domain"},
-     aot:{c:["#23211a","#6b5a3a"],ink:"#f5efe0",egg:"sasageyo"},
-     naruto:{c:["#1b2550","#f97316"],ink:"#fff",egg:"ninja"},
-     april:{c:["#fde2ef","#9ad7f5"],ink:"#3b1630",fx:"petal",egg:"piano"},
-     violet:{c:["#0f3d36","#b8922a"],ink:"#fff8e7",fx:"sparkle",egg:"letter"},
-     csm:{c:["#e3153f","#7a0f22"],ink:"#fff",img:"img/csm.webp",pos:"60% 15%",egg:"ink"},
-     bocchi:{c:["#ffd9e6","#f58bb8"],ink:"#4a1030",egg:"shy"},
-     shinkai:{c:["#5b7fb8","#ffd28a"],ink:"#fff",egg:"sunny"},
+     oshinoko:{logo:"img/logo/oshinoko.webp",c:["#22062f","#9d174d"],ink:"#fff",img:"img/oshinoko.webp",pos:"50% 18%",fx:"sparkle",egg:"idol"},
+     frieren:{logo:"img/logo/frieren.webp",lgs:1,c:["#e3f0f8","#8fb4cf"],ink:"#17324a",img:"img/frieren.webp",pos:"60% 18%",fx:"sparkle",egg:"flowers"},
+     jjk:{logo:"img/logo/jjk.webp",c:["#060a22","#3b30a8"],ink:"#fff",img:"img/jjk.webp",pos:"55% 35%",fx:"cursed",egg:"domain"},
+     aot:{logo:"img/logo/aot.webp",c:["#23211a","#6b5a3a"],ink:"#f5efe0",egg:"sasageyo"},
+     naruto:{logo:"img/logo/naruto.webp",c:["#1b2550","#f97316"],ink:"#fff",egg:"ninja"},
+     april:{logo:"img/logo/april.webp",lgd:1,c:["#fde2ef","#9ad7f5"],ink:"#3b1630",fx:"petal",egg:"piano"},
+     violet:{logo:"img/logo/violet.webp",c:["#0f3d36","#b8922a"],ink:"#fff8e7",fx:"sparkle",egg:"letter"},
+     csm:{logo:"img/logo/csm.webp",c:["#e3153f","#7a0f22"],ink:"#fff",img:"img/csm.webp",pos:"60% 15%",egg:"ink"},
+     bocchi:{logo:"img/logo/bocchi.webp",c:["#ffd9e6","#f58bb8"],ink:"#4a1030",egg:"shy"},
+     shinkai:{logo:["img/logo/weathering.webp","img/logo/suzume.webp"],c:["#5b7fb8","#ffd28a"],ink:"#fff",egg:"sunny"},
      tears:{c:["#fb923c","#4c1d95"],ink:"#fff",egg:"tissue"}}},
  kdrama:{name:"K-drama",kick:"드라마 속으로",sub:"Songs from the shows. It’s raining, so tap ☂ to close the umbrella. A few scenes have secrets.",fx:"rain",
   hero:["img/goblin.webp","img/queen.webp","img/wc-kd1.webp","img/okay.webp","img/twenty.webp"],
@@ -1357,7 +1359,7 @@ async function wRender(k){const T=WT[k],v=$("#wv");if(!T)return;track("world_vie
  secs.forEach(S=>{const th=T.s[S.k]||{c:["#222","#444"],ink:"#fff"},b=document.createElement("section");b.className="wb t-"+S.k;b.id="wb-"+S.k;b.style.cssText=`--c1:${th.c[0]};--c2:${th.c[1]};--ink:${th.ink}`;
   b.innerHTML='<div class="wbg"></div><div class="wfx"></div><header><span class="wk"></span><h2></h2><span class="wn"></span></header><div class="xrow"></div>';
   if(th.img){const g=b.querySelector(".wbg");g.style.backgroundImage=`url("${th.img}")`;g.style.backgroundPosition=th.pos||"center"}
-  b.querySelector(".wk").textContent=S.native;{const h=b.querySelector("h2");if(th.logo){const im=new Image();im.className="wlogo";im.alt=S.title;im.src=th.logo;if(th.lgd)im.classList.add("dk");im.onerror=()=>{h.textContent=S.title};h.append(im);h.classList.add("hl")}else h.textContent=S.title}b.querySelector(".wn").textContent=S.items.length+" songs";
+  b.querySelector(".wk").textContent=S.native;{const h=b.querySelector("h2");if(th.logo){[].concat(th.logo).forEach((u,i,A)=>{const im=new Image();im.className="wlogo"+(A.length>1?" two":"");im.alt=i?"":S.title;im.src=u;if(th.lgd)im.classList.add("dk");if(th.lgs)im.classList.add("sh");im.onerror=()=>{if(!h.querySelector(".wlogo"))h.textContent=S.title;im.remove()};h.append(im)});h.classList.add("hl")}else h.textContent=S.title}b.querySelector(".wn").textContent=S.items.length+" songs";
   S.items.forEach(it=>b.querySelector(".xrow").append(xCard(it)));wFx(b.querySelector(".wfx"),th.fx,14);
   b.addEventListener("click",e=>{if(e.target.closest(".xc"))return;wEgg(th.egg,b,e)});v.append(b)});
  const f=document.createElement("p");f.className="whint";f.textContent=k=="anime"?"psst… click the sections. Petals can be caught. On a keyboard, try typing “nani”, “dattebayo”, or a famous cheat code.":"psst… click the scenes. On a keyboard, try typing “saranghae”, “aigoo”, “hwaiting”, or a famous cheat code.";v.append(f)}
