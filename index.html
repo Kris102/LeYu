@@ -1095,23 +1095,8 @@ input,textarea,select{font-size:16px!important}
 .onpi .onck{position:absolute;top:8px;right:8px;width:22px;height:22px;padding:4px;border-radius:50%;background:#fff;color:#111;opacity:0;transform:scale(.6);transition:.15s}
 .onpi.on{outline-color:#fff}.onpi.on .onck{opacity:1;transform:none}
 
-/* ===== Liquid glass (home): thin blur, strong saturation, lit rim, soft inner sheen, colour glow ===== */
-:root{--lg-glow:color-mix(in srgb,var(--amb,#7aa2ff) 38%,transparent);
- --lg-bg:linear-gradient(150deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 42%,rgba(255,255,255,.025) 62%,rgba(255,255,255,.09) 100%);
- --lg-bf:blur(5px) saturate(190%) brightness(1.08);
- --lg-rim:inset 0 0 0 1px rgba(255,255,255,.09)}
-#sb,#hm .top .srch,#acc,#xl,.xnext,#accm{background:var(--lg-bg)!important;backdrop-filter:var(--lg-bf)!important;-webkit-backdrop-filter:var(--lg-bf)!important;border-color:transparent!important;
- box-shadow:var(--lg-rim),0 10px 34px rgba(0,0,0,.32)!important}
-#sb{box-shadow:var(--lg-rim),0 14px 44px rgba(0,0,0,.35)!important}
-#hm .top .srch{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 50%,rgba(255,255,255,.07)),rgba(10,10,14,.25)!important}
-#hm .top .srch:focus-within{box-shadow:var(--lg-rim),0 10px 34px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.25)!important}
-#acc{box-shadow:var(--lg-rim),0 6px 18px rgba(0,0,0,.3)!important}
-#xl .on{background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.12) 55%,rgba(255,255,255,.22))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.25)}
-/* menus float over busy content: same glass, a touch more tint so text stays readable */
-#accm{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(16,16,22,.62)!important;backdrop-filter:blur(10px) saturate(190%) brightness(1.05)!important;-webkit-backdrop-filter:blur(10px) saturate(190%) brightness(1.05)!important}
-.xnext{background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08)),rgba(8,8,12,.18)!important}
-.onpi.lt{align-items:flex-start}.onpi.lt::before{background:linear-gradient(rgba(0,0,0,.7),transparent 55%)}.onpi.lt .onck{top:auto;bottom:8px}
-#home:not(.sbc) #sbcr{text-align:center;padding:12px 0 2px!important;margin-left:0;margin-right:0;width:100%}
+/* player top bar: solid instead of glass */
+#top{background:#151518!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid rgba(255,255,255,.07)!important;box-shadow:0 6px 20px rgba(0,0,0,.35)!important}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
