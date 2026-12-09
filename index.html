@@ -1049,6 +1049,40 @@ input,textarea,select{font-size:16px!important}
 #cfg .cfa .b svg{color:rgba(255,255,255,.55);flex:none}
 #cfg .cfa .b:hover{background:rgba(255,255,255,.08)!important}#cfg .cfa .b:hover svg{color:#fff}
 @media(max-width:760px){#cfg{width:auto!important}#cfgx .cfs .b{padding:0 9px;font-size:12px}}
+
+/* account menu v2 */
+#accm{gap:0!important;padding:8px!important;width:min(320px,calc(100vw - 16px))!important;border-radius:20px!important;background:rgba(24,22,32,.96)!important;border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+#accm>h3,#accm>p.sub,#accm>.acg,#accm>.acs{margin-left:8px;margin-right:8px}#accm>h3{margin-top:10px;margin-bottom:4px}#accm>p.sub{margin-bottom:12px!important;color:var(--dim)}#accm>.acg{margin-bottom:10px}
+#accm .ach{display:flex;align-items:center;gap:12px;padding:10px 8px 12px}
+#accm .ach img{width:44px;height:44px;border-radius:50%;flex:none;object-fit:cover}
+#accm .ach>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left}#accm .ach>div>*{max-width:100%}
+#accm .ach b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#accm .ach .sub{font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#accm .a2s{display:inline-flex!important;flex-direction:row!important;align-self:flex-start!important;align-items:center;gap:6px;font-size:12px;color:#86efac;margin-top:3px;cursor:help}
+#accm .a2s i{display:block;flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+#accm .a2s.busy{color:#fcd34d}#accm .a2s.err{color:#fca5a5}
+#accm .a2sy{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:rgba(255,255,255,.75);display:grid;place-items:center;cursor:pointer}
+#accm .a2sy:hover{background:rgba(255,255,255,.14);color:#fff}#accm .a2sy.spin svg{animation:a2spin .9s linear infinite}@keyframes a2spin{to{transform:rotate(360deg)}}
+#accm .a2st{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.05);border-radius:14px;margin:0 4px 6px;padding:10px 0}
+#accm .a2st div{display:flex;flex-direction:column;align-items:center;gap:1px}#accm .a2st div+div{border-left:1px solid rgba(255,255,255,.08)}
+#accm .a2st b{display:inline-flex;align-items:center;gap:4px;font-size:18px;font-weight:800}#accm .a2st em{font-style:normal}
+#accm .a2st span{font-size:11px;color:var(--dim)}
+#accm .a2l{display:flex;flex-direction:column;padding:2px 0;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);margin:4px 0}
+#accm .a2i{display:flex;align-items:center;gap:12px;background:none;border:0;color:rgba(255,255,255,.92);padding:10px 10px;border-radius:12px;font-size:14px;cursor:pointer;text-align:left}
+#accm .a2i:hover{background:rgba(255,255,255,.07)}#accm .a2i>svg:first-child{color:rgba(255,255,255,.55);flex:none}
+#accm .a2i span{flex:1}#accm .a2i small{font-size:11.5px;color:var(--dim);background:rgba(255,255,255,.07);border-radius:999px;padding:2px 8px}
+#accm .a2ch{color:rgba(255,255,255,.3)}
+#accm .a2tg{display:flex;align-items:center;gap:10px;padding:10px;font-size:13px;color:rgba(255,255,255,.75);cursor:pointer}
+#accm .a2tg span{flex:1}#accm .a2tg input{display:none}
+#accm .a2tg i{flex:none;width:34px;height:20px;border-radius:999px;background:rgba(255,255,255,.2);position:relative;transition:background .2s}
+#accm .a2tg i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+#accm .a2tg input:checked+i{background:var(--ac)}#accm .a2tg input:checked+i::after{transform:translateX(14px)}
+#accm .a2f{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px}
+#accm .a2f:empty{display:none}
+#accm .a2o{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:rgba(255,255,255,.85);font-size:13.5px;padding:8px 6px;border-radius:10px;cursor:pointer}
+#accm .a2o:hover{background:rgba(255,255,255,.07)}#accm .a2o svg{width:16px;height:16px;color:rgba(255,255,255,.55)}
+#accm .a2w{background:none;border:0;color:rgba(255,255,255,.4);font-size:12px;padding:8px 6px;cursor:pointer}#accm .a2w:hover{color:#fca5a5}
+#accm .a2cr{text-align:center;font-size:11.5px;color:rgba(255,255,255,.35);padding:8px 0 4px}#accm .a2cr a{color:rgba(255,255,255,.55);text-decoration:none}#accm .a2cr a:hover{color:#fff}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -2092,10 +2126,9 @@ function accUI(){const b=$("#acc"),m=$("#accm");if(!b)return;b.hidden=FILE;
  b.title=fbU?"Signed in as "+(fbU.displayName||fbU.email):"Sign in to sync";b.classList.toggle("on",!!fbU);
  if(m.style.display!="flex")return;m.innerHTML="";const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;m.append(e);return e};
  if(fbU){const h=mk("div","ach");if(fbU.photoURL){const i=document.createElement("img");i.src=fbU.photoURL;i.referrerPolicy="no-referrer";h.append(i)}const t=document.createElement("div");t.innerHTML="<b></b><span class='sub'></span>";t.querySelector("b").textContent=fbU.displayName||"Signed in";t.querySelector(".sub").textContent=fbU.email||"";h.append(t);
-  mk("div","acs"+(fbErr?" err":""),fbErr||(fbBusy||fbQ.size?"Syncing…":!fbSeen?"Connecting…":"✓ Synced "+ago(fbLast)));
-  mk("p","sub","Your library, playlists and settings stay in step on every device you sign in on. Audio files you imported stay on the device they were added on.");
-  mk("button","b","Sync now").onclick=async()=>{((await idbL("all"))||[]).forEach(s=>s._tmp||fbQ.set(String(s.id),"put"));fbFlush();fbPushPrefs()};
-  mk("button","b","Sign out").onclick=async()=>{await fbSignOut();m.style.display="none"}}
+  const st=document.createElement("div");st.className="a2s"+(fbErr?" err":fbBusy||fbQ.size||!fbSeen?" busy":"");st.title="Your library, playlists, words and settings stay in step on every device you sign in on. Audio files you imported stay on the device they were added on.";
+  st.innerHTML="<i></i><span></span>";st.querySelector("span").textContent=fbErr||(fbBusy||fbQ.size?"Syncing…":!fbSeen?"Connecting…":"Synced "+ago(fbLast));t.append(st);
+  const sy=document.createElement("button");sy.className="a2sy";sy.title="Sync now";sy.setAttribute("aria-label","Sync now");sy.innerHTML=A2I.sync;sy.onclick=async()=>{sy.classList.add("spin");((await idbL("all"))||[]).forEach(s=>s._tmp||fbQ.set(String(s.id),"put"));fbFlush();fbPushPrefs();setTimeout(()=>sy.classList.remove("spin"),1200)};h.append(sy)}
  else{mk("h3",null,"Sync across devices");mk("p","sub","Sign in with Google to keep your library, playlists and settings on your phone and Mac. Nothing on this device is removed.");
   const g=mk("button","b on acg");g.innerHTML='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Sign in with Google</span>';
   g.disabled=!FBC;g.onclick=fbSignIn;if(!FBC)mk("div","acs err","Sync isn’t set up yet.");else if(fbErr)mk("div","acs err",fbErr)}acMore(m,mk)}
@@ -2400,12 +2433,28 @@ async function profLogin(u){const F=FB.F;try{const r=fbRef(),d=await F.getDoc(r)
 async function fbWipe(){if(!fbU||!confirm("Delete everything LeYu has saved to your account (synced songs, playlists, history, words)? Songs on this device stay. This can’t be undone."))return;const F=FB.F,uid=fbU.uid;
  try{for(const c of["songs","history","words","meta"]){const q=await F.getDocs(F.collection(FB.db,"users",uid,c));let b=F.writeBatch(FB.db),n=0;for(const d of q.docs){b.delete(d.ref);if(++n%400==0){await b.commit();b=F.writeBatch(FB.db)}}await b.commit()}
   await F.deleteDoc(fbRef());await fbSignOut();wToast("Your cloud data was deleted.")}catch(e){alert("Couldn’t delete: "+(e.message||e))}}
-function acMore(m,mk){const S=stG(),box=mk("div","act");box.innerHTML='<div class="acth">Your activity</div><div class="actg"><div><b></b><span>day streak</span></div><div><b></b><span>songs</span></div><div><b></b><span>words</span></div></div>';
- const b=box.querySelectorAll(".actg b");b[0].textContent="🔥 "+(S.last==today()||S.last==new Date(Date.now()-864e5).toLocaleDateString("en-CA")?S.streak||0:0);b[1].textContent=S.plays||0;b[2].textContent=S.words||0;
- const row=mk("label","actog");row.innerHTML='<input type="checkbox"><span>Share usage stats to help improve LeYu</span>';const cb=row.querySelector("input");cb.checked=anOK();cb.onchange=()=>anSet(cb.checked);
- const yk=mk("button","b ackey",(ytKey()?"YouTube API key · set":"YouTube API key")+"  ›");yk.title="Optional: lets LeYu find each song’s video automatically";yk.onclick=()=>{$("#accm").style.display="none";$("#dkey").onclick()};box.append(yk);
- const fk=mk("button","b on acfb","💌  Feedback & support");fk.onclick=()=>{$("#accm").style.display="none";fbkShow()};const f=mk("div","acf");const pz=document.createElement("button");pz.textContent="Personalize";pz.onclick=()=>{$("#accm").style.display="none";onbShow(1)};f.append(pz);const pv=document.createElement("button");pv.textContent="Privacy";pv.onclick=privacy;f.append(pv);
- if(fbU){const w=document.createElement("button");w.textContent="Delete my cloud data";w.onclick=fbWipe;f.append(w)}const cr=mk("div","accr");cr.innerHTML='<span>Made with ♥ by <a href="https://instagram.com/toshinnnn" target="_blank" rel="noopener">@toshinnnn</a></span>'}
+const A2S=d=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+const A2I={sync:A2S('<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>'),
+ fire:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#fb923c" d="M12 2s5 4.6 5 10a5 5 0 0 1-10 0c0-2 1-3.6 2-4.6 0 1.6.8 2.6 2 2.6 0-3.4 1-5.8 1-8z"/></svg>',
+ pz:A2S('<path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'),
+ key:A2S('<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/>'),
+ fb:A2S('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>'),
+ pv:A2S('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
+ out:A2S('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'),
+ chev:'<svg class="a2ch" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'};
+function acMore(m,mk){const S=stG(),cl=()=>$("#accm").style.display="none";
+ const box=mk("div","a2st"),sk=(S.last==today()||S.last==new Date(Date.now()-864e5).toLocaleDateString("en-CA")?S.streak||0:0);
+ [[sk,"day streak",A2I.fire],[S.plays||0,"songs"],[S.words||0,"words"]].forEach(([v,l,ic])=>{const d=document.createElement("div");d.innerHTML="<b></b><span></span>";d.querySelector("b").innerHTML=(ic||"")+"<em></em>";d.querySelector("em").textContent=v;d.querySelector("span").textContent=l;box.append(d)});
+ const L=mk("div","a2l"),it=(ic,t,f,tag)=>{const b=document.createElement("button");b.className="a2i";b.innerHTML=ic+"<span></span>"+(tag?'<small></small>':"")+A2I.chev;b.querySelector("span").textContent=t;if(tag)b.querySelector("small").textContent=tag;b.onclick=()=>{cl();f()};L.append(b);return b};
+ it(A2I.pz,"Personalize",()=>onbShow(1));
+ it(A2I.key,"YouTube API key",()=>$("#dkey").onclick(),ytKey()?"Set":"Optional").title="Optional: lets LeYu find each song’s video automatically";
+ it(A2I.fb,"Feedback & support",()=>fbkShow());
+ it(A2I.pv,"Privacy",()=>privacy());
+ const row=mk("label","a2tg");row.innerHTML='<span>Share anonymous usage stats</span><input type="checkbox"><i></i>';const cb=row.querySelector("input");cb.checked=anOK();cb.onchange=()=>anSet(cb.checked);
+ const f=mk("div","a2f");
+ if(fbU){const o=document.createElement("button");o.className="a2o";o.innerHTML=A2I.out+"<span>Sign out</span>";o.onclick=async()=>{await fbSignOut();cl()};f.append(o);
+  const w=document.createElement("button");w.className="a2w";w.textContent="Delete cloud data";w.onclick=fbWipe;f.append(w)}
+ const cr=mk("div","a2cr");cr.innerHTML='Made by <a href="https://instagram.com/toshinnnn" target="_blank" rel="noopener">@toshinnnn</a>'}
 /* ===== Personalisation. leyu_onb: answers to the sign-in questions {langs:[main,…],level,likes:[…],t}. leyu_tst: what you open {l:{lang:n},a:{artist:[name,n]},w:{world:n},s:{"world:section":n},seen:[lrclib…]}.
    Both sync with your account (SYK). "For you" on Explore ranks charts.json songs by these. ===== */
 const OL=[["zh","中文","Chinese"],["ja","日本語","Japanese"],["ko","한국어","Korean"]];
