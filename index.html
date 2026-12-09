@@ -1099,14 +1099,14 @@ input,textarea,select{font-size:16px!important}
 :root{--lg-glow:color-mix(in srgb,var(--amb,#7aa2ff) 38%,transparent);
  --lg-bg:linear-gradient(150deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 42%,rgba(255,255,255,.025) 62%,rgba(255,255,255,.09) 100%);
  --lg-bf:blur(5px) saturate(190%) brightness(1.08);
- --lg-rim:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.6),inset -1px -1px 0 -.5px rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 10px 22px -14px rgba(255,255,255,.35),inset 0 -12px 24px -18px rgba(255,255,255,.18)}
+ --lg-rim:inset 0 0 0 1px rgba(255,255,255,.09)}
 #sb,#hm .top .srch,#acc,#xl,.xnext,#accm{background:var(--lg-bg)!important;backdrop-filter:var(--lg-bf)!important;-webkit-backdrop-filter:var(--lg-bf)!important;border-color:transparent!important;
  box-shadow:var(--lg-rim),0 10px 34px rgba(0,0,0,.32)!important}
 #sb{box-shadow:var(--lg-rim),0 14px 44px rgba(0,0,0,.35)!important}
 #hm .top .srch{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 50%,rgba(255,255,255,.07)),rgba(10,10,14,.25)!important}
 #hm .top .srch:focus-within{box-shadow:var(--lg-rim),0 10px 34px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.25)!important}
 #acc{box-shadow:var(--lg-rim),0 6px 18px rgba(0,0,0,.3)!important}
-#xl .on{background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.12) 55%,rgba(255,255,255,.22))!important;box-shadow:inset 1px 1px 0 -.5px rgba(255,255,255,.8),inset -1px -1px 0 -.5px rgba(255,255,255,.3),0 4px 14px rgba(0,0,0,.25)}
+#xl .on{background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.12) 55%,rgba(255,255,255,.22))!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 4px 14px rgba(0,0,0,.25)}
 /* menus float over busy content: same glass, a touch more tint so text stays readable */
 #accm{background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 45%,rgba(255,255,255,.07)),rgba(16,16,22,.62)!important;backdrop-filter:blur(10px) saturate(190%) brightness(1.05)!important;-webkit-backdrop-filter:blur(10px) saturate(190%) brightness(1.05)!important}
 .xnext{background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.08)),rgba(8,8,12,.18)!important}
@@ -2058,6 +2058,7 @@ async function xRender(){const my=++xRN;document.querySelectorAll("#xl button").
  xRow(sec,"Artists",d.artists||[],a=>{const c=document.createElement("button");c.className="xa";c.innerHTML='<div class="xi"></div><b></b>';xCover(c.firstChild,a.pic,a.name.length*7,a.name);c.querySelector("b").textContent=a.name;c.title=a.en;c.onclick=()=>xArtist(a);return c},"xar");
  xRow(sec,"Start here · Creator’s picks",d.classics||[],it=>xCard(it));
  xRow(sec,{zh:"C-pop",ja:"J-pop",ko:"K-pop"}[xl]+" essentials",d.pop||[],it=>xCard(it));
+ if((d.rap||[]).length)xRow(sec,{zh:"C-Rap",ja:"J-Rap",ko:"K-Rap"}[xl],d.rap,it=>xCard(it));
  if(all.worlds){const h=document.createElement("div");h.className="xh";h.innerHTML="<h3>Worlds</h3>";const r=document.createElement("div");r.className="wcards";
   [["anime","Anime","アニメの世界",WCI.anime],["kdrama","K-drama","드라마 속으로",WCI.kdrama]].forEach(([k,t,n,ims])=>{const b=document.createElement("button");b.className="wcard wc-"+k;b.innerHTML=ims.slice(0,1).map((u,i)=>`<i${i?"":' class="on"'} style="background-image:url('${u}');background-position:${WCP[u]||"center 30%"}"></i>`).join("")+"<span></span><b></b>";b.querySelector("span").textContent=n;b.querySelector("b").textContent=t;b.onclick=()=>tab("w:"+k);r.append(b)});
   sec.prepend(h,r)}
@@ -2540,14 +2541,14 @@ async function fyRow(sec,my){const all=await xLoad();if(!all||!all.zh)return;con
  const mine=new Set(((await idb("all"))||[]).map(s=>s.lrclib).filter(Boolean)),seen=new Set(T.seen||[]),C=new Map();
  const add=(it,lang,tags,why,bonus)=>{if(!it.lrclib||mine.has(it.lrclib)||seen.has(it.lrclib))return;let c=C.get(it.lrclib);if(!c){c={it,lang,tags:new Set(),why:[],b:0};C.set(it.lrclib,c)}tags.forEach(t=>c.tags.add(t));c.why.push(why);c.b=Math.max(c.b,bonus||0)};
  const POP={zh:"cpop",ja:"jpop",ko:"kpop"};
- for(const l of["zh","ja","ko"]){const d=all[l]||{};(d.trending||[]).forEach((it,i)=>add(it,l,["viral",POP[l]],"Trending",1.2-i/60));(d.classics||[]).forEach(it=>add(it,l,["classic","ballad",POP[l]].concat(l=="ja"?["citypop"]:[]),"Creator’s pick",lvl=="new"||lvl=="some"?.8:.3));(d.pop||[]).forEach(it=>add(it,l,[POP[l]],{zh:"C-pop",ja:"J-pop",ko:"K-pop"}[l],.6))}
+ for(const l of["zh","ja","ko"]){const d=all[l]||{};(d.trending||[]).forEach((it,i)=>add(it,l,["viral",POP[l]],"Trending",1.2-i/60));(d.classics||[]).forEach(it=>add(it,l,["classic","ballad",POP[l]].concat(l=="ja"?["citypop"]:[]),"Creator’s pick",lvl=="new"||lvl=="some"?.8:.3));(d.pop||[]).forEach(it=>add(it,l,[POP[l]],{zh:"C-pop",ja:"J-pop",ko:"K-pop"}[l],.6));(d.rap||[]).forEach(it=>add(it,l,[{zh:"crap",ja:"jrap",ko:"krap"}[l]],{zh:"C-Rap",ja:"J-Rap",ko:"K-Rap"}[l],.4))}
  for(const[w,ss]of Object.entries(all.worlds||{}))for(const S of ss)S.items.forEach(it=>add(it,w=="anime"?"ja":"ko",[w,"ost"].concat(w=="kdrama"?["ballad"]:[]),S.title,Math.log2(1+(SC[w+":"+S.k]||0))*1.6+Math.log2(1+(W[w]||0))*1.2));
  const day=today(),hs=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return(h>>>0)/4294967296};
  const sc=[...C.values()].map(c=>{let s=c.b+(L[c.lang]||0)*1.6-(Object.keys(L).length&&!L[c.lang]?4:0);let why=c.why[0];
   s+=Math.min(2,[...c.tags].filter(t=>lik.has(t)).length)*1.4;const ar=AR[nrm(c.it.artist)];if(ar){s+=2.5+Math.log2(ar[1]);why="More "+ar[0]}
-  else{const wl=c.why.find(x=>!/^(Trending|Creator|[CJK]-pop)/.test(x));if(wl&&(lik.has("anime")||lik.has("kdrama")||W.anime||W.kdrama))why=wl}
+  else{const wl=c.why.find(x=>!/^(Trending|Creator|[CJK]-(pop|Rap))/.test(x));if(wl&&(lik.has("anime")||lik.has("kdrama")||W.anime||W.kdrama))why=wl}
   return{c,s:s+hs(c.it.lrclib+day)*1.6,why}}).sort((x,y)=>y.s-x.s);
- const per={},grp={},out=[],ok=x=>{const k=nrm(x.c.it.artist),g=x.c.why[0];return(per[k]||0)<2&&(grp[g]||0)<(/^(Trending|Creator|[CJK]-pop)/.test(g)?4:2)};
+ const per={},grp={},out=[],ok=x=>{const k=nrm(x.c.it.artist),g=x.c.why[0];return(per[k]||0)<2&&(grp[g]||0)<(/^(Trending|Creator|[CJK]-(pop|Rap))/.test(g)?4:2)};
  const LS=Object.entries(L).filter(([l])=>XL[l]),tot=LS.reduce((a,[,v])=>a+v,0)||1,Q=Object.fromEntries(LS.map(([l,v])=>[l,v/tot])),got={},N=18;
  while(out.length<N){let best=null,bl=null;for(const l of Object.keys(Q)){const d=Q[l]*(out.length+1)-(got[l]||0);if(bl==null||d>bl){const x=sc.find(y=>!y.u&&y.c.lang==l&&ok(y));if(x){best=x;bl=d}}}
   if(!best)best=sc.find(y=>!y.u&&ok(y));if(!best)break;best.u=1;out.push(best);got[best.c.lang]=(got[best.c.lang]||0)+1;const k=nrm(best.c.it.artist),g=best.c.why[0];per[k]=(per[k]||0)+1;grp[g]=(grp[g]||0)+1}
