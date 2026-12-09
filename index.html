@@ -1088,9 +1088,19 @@ const ctl=t=>String(t||"").replace(/\s*[\(（\[].*?[\)）\]]\s*/g," ").split(" -
 async function xLoad(){if(!CH){try{CH=await(await fetch("charts.json",{cache:"no-cache"})).json()}catch(e){CH={}}}return CH}
 const xCover=(el,url,seed,txt)=>{if(url){el.style.backgroundImage=`url("${url}")`}else{el.textContent=(txt||"♪")[0];el.style.background=`linear-gradient(135deg,hsl(${(seed*37)%360} 60% 45%),#0b1f66)`}};
 /* Cards with no cover in charts.json: look it up on this device (iTunes) and remember it in leyu_cv. */
-const CVM=jG("leyu_cv")||{},CVQ=[];let CVR=0,CVF=0;
+const CVM=jG("leyu_cv")||{},CVQ=[];let CVR=0,CVF=0,MBF=0;
 function cvFill(el,it){const k=it.lrclib;if(!k||!it.title)return;if(CVM[k]){el.textContent="";el.style.background="";el.style.backgroundImage=`url("${CVM[k]}")`;return}if(CVM[k]===""&&0)return;CVQ.push([el,it]);cvRun()}
-async function cvRun(){if(CVR>=2)return;CVR++;try{while(CVQ.length){const[el,it]=CVQ.shift();if(CVM[it.lrclib]){cvFill(el,it);continue}if(CVF>=3){CVQ.length=0;break}let u="";try{u=await itCover({title:ctl(it.title),artist:it.artist||""});CVF=0}catch(e){CVF++}
+let mbT=0;const mbJ=async u=>{const w=mbT+1100-Date.now();mbT=Math.max(Date.now(),mbT+1100);if(w>0)await new Promise(r=>setTimeout(r,w));const r=await fetch(u,{headers:{Accept:"application/json"}});if(!r.ok)throw r.status;return r.json()};
+/* Backup cover source: MusicBrainz + Cover Art Archive (free, no key, one request a second). */
+async function mbCover(it){const T=nrm(ctl(it.title)),A=nrm(it.artist);if(!T||!A)return"";const q='recording:"'+ctl(it.title).replace(/"/g,"")+'" AND artist:"'+String(it.artist).replace(/"/g,"")+'"';
+ const d=await mbJ("https://musicbrainz.org/ws/2/recording/?fmt=json&limit=20&query="+encodeURIComponent(q)),G=[];
+ for(const rc of d.recordings||[]){const an=(rc["artist-credit"]||[]).map(c=>nrm(c.name)+" "+nrm(c.artist&&c.artist.name)).join(" ");if(nrm(rc.title)!=T||!(an.includes(A)||A.includes(nrm((rc["artist-credit"]||[{}])[0].name))))continue;
+  for(const rl of rc.releases||[]){const g=rl["release-group"];if(g&&g.id&&!G.includes(g.id)&&!(g["secondary-types"]||[]).includes("Compilation"))G.push(g.id)}}
+ for(const g of G.slice(0,3)){try{const j=await mbJ("https://coverartarchive.org/release-group/"+g);const im=(j.images||[]).find(x=>x.front);if(im){const t=im.thumbnails||{};return(t["500"]||t.large||im.image||"").replace("http://","https://")}}catch(e){}}return""}
+async function cvRun(){if(CVR>=2)return;CVR++;try{while(CVQ.length){const[el,it]=CVQ.shift();if(CVM[it.lrclib]){cvFill(el,it);continue}let u="";
+ if(CVF<3){try{u=await itCover({title:ctl(it.title),artist:it.artist||""});CVF=0}catch(e){CVF++}}
+ if(!u&&MBF<3){try{u=await mbCover(it);MBF=0}catch(e){MBF++}}
+ if(CVF>=3&&MBF>=3){CVQ.length=0;break}
  if(u){CVM[it.lrclib]=u;ls_("leyu_cv",JSON.stringify(CVM));it.cover=u;el.textContent="";el.style.background="";el.style.backgroundImage=`url("${u}")`}}}finally{CVR--}}
 function xCard(it,num,open){const c=document.createElement("button");c.className="xc";c.innerHTML='<div class="xi"><span class="xpl">▶</span></div><b></b><span class="sub"></span>';
  const im=c.firstChild;xCover(im,it.cover||CVM[it.lrclib],it.lrclib||it.title.length,it.title);if(!it.cover&&!CVM[it.lrclib])cvFill(im,it);if(num){const r=document.createElement("span");r.className="xr";r.textContent=num;im.append(r)}
