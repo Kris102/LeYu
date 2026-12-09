@@ -966,7 +966,7 @@ input,textarea,select{font-size:16px!important}
 #wdv .fcgb:hover{filter:brightness(1.25)}
 @media(hover:hover){#wdv .fcgb kbd{display:inline-block;margin-top:2px}}
 @keyframes fcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(max-width:760px){#wdv .wdt{flex:1 1 100%}#wdv .wdh>.sp{display:none}#wdv .wdrb{flex:1;justify-content:center}#wdv .wdst{grid-template-columns:repeat(3,minmax(0,1fr))}#wdv .wdst .wds1:nth-child(n+4){display:none}
+@media(max-width:760px){#wdv .wdt{flex:1 1 100%}#wdv .wdh>.sp{display:none}#wdv .wdrb{flex:1;justify-content:center}#wdv .wdst{grid-template-columns:repeat(3,minmax(0,1fr))}
  #wdv .wdi{grid-template-columns:1fr auto;gap:8px 12px}#wdv .wdm{grid-column:1/-1;grid-row:2}#wdv .wdr{grid-row:1;grid-column:2}
  #wdv .wdeg{grid-template-columns:1fr}#wdv .fc2{padding:22px 14px}#wdv .fcgb{height:58px}}
 
@@ -994,6 +994,38 @@ input,textarea,select{font-size:16px!important}
 #qp .qpc{background:none;border:0;color:rgba(255,255,255,.55);font-size:12px;padding:6px 10px;cursor:pointer}
 #qp .qpe{color:rgba(255,255,255,.55);font-size:13px;padding:14px 10px;margin:0;line-height:1.45}
 @media(max-width:760px){#qp{right:8px;left:8px;width:auto}}
+
+/* Words page v3: full-width card grid */
+#wdv{max-width:1560px!important}
+#wdv .wdst{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:18px}
+#wdv .wds1{position:relative;overflow:hidden;padding:14px 18px 14px 20px;flex-direction:row;align-items:baseline;gap:10px;background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.015)),#0b0b0d}
+#wdv .wds1::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--k,#fff)}
+#wdv .wds1 b{font-size:26px;font-weight:800;color:var(--k,#fff)}#wdv .wds1 span{font-size:13px}
+#wdv .wds1.k0{--k:#e5e7eb}#wdv .wds1.k1{--k:#93c5fd}#wdv .wds1.k2{--k:#fca5a5}#wdv .wds1.k3{--k:#86efac}#wdv .wds1.k4{--k:#fcd34d}
+#wdv .wdtb{align-items:center;gap:10px;margin-bottom:18px}
+#wdv .wdtb .wdp{margin:0;flex:none}
+#wdv .wdq{min-width:220px}
+#wdv .wdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+#wdv .wdi{display:flex;flex-direction:column;gap:12px;padding:18px 18px 12px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015) 60%),#0b0b0d;transition:transform .15s,border-color .15s,background .15s}
+#wdv .wdi:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.16);background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 60%),#0e0e11}
+#wdv .wdi{text-align:left;align-items:stretch!important}#wdv .wdm{align-items:stretch}
+#wdv .wdhd{display:flex;align-items:flex-start;gap:10px}
+#wdv .wdhd .wdw{flex:1}
+#wdv .wdw{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:4px}
+#wdv .wdw b{font-size:28px;font-weight:800}
+#wdv .wdw small{font-size:14px}
+#wdv .wdlg{align-self:center;margin:0}
+#wdv .wdm{flex:1;gap:8px}
+#wdv .wdg{font-size:15.5px;line-height:1.4}
+#wdv .wdln{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.5;background:rgba(255,255,255,.035);border-radius:10px;padding:8px 10px;color:rgba(255,255,255,.72)}
+#wdv .wdft{display:flex;align-items:center;gap:8px;border-top:1px solid rgba(255,255,255,.07);padding-top:10px;margin-top:auto}
+#wdv .wdft .wdso{flex:1;min-width:0;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wdv .wdcv{flex:none;width:26px;height:26px;border-radius:6px;background:#222 center/cover}
+#wdv .wdab{width:32px;height:32px}
+#wdv .wdei,#wdv .wde2{grid-column:1/-1}
+@media(max-width:760px){#wdv .wdst{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#wdv .wds1{flex-direction:column;align-items:flex-start;gap:0;padding:10px 8px 10px 12px}#wdv .wds1::before{top:10px;bottom:10px}#wdv .wds1 b{font-size:20px}#wdv .wds1 span{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}#wdv .wds1{min-width:0}
+ #wdv .wdtb .wdp{width:100%;overflow-x:auto;flex-wrap:nowrap}#wdv .wdq{min-width:0;width:100%;flex-basis:100%}#wdv .wds{flex:1}
+ #wdv .wdl{grid-template-columns:1fr}#wdv .wdw b{font-size:24px}}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -1530,14 +1562,14 @@ function wdRender(){const V=$("#wdv");if(!V)return;if(WD.mode=="rev"){wdCard();r
  if(!a.length){const e=mkE("div","wde");e.innerHTML='<b>No saved words yet</b><span>Play a song, tap any word in the lyrics, then tap ☆ Save. It lands here with the line you heard it in, ready to study.</span>';V.append(e);wdUndoBar();return}
  /* stats */
  const st=mkE("div","wdst"),cf=a.map(x=>x.c.f),now=Date.now();
- [["Total",a.length],["New",cf.filter(c=>c.st==0).length],["Learning",cf.filter(c=>c.st==1||c.st==3).length],["Young",cf.filter(c=>c.st==2&&c.ivl<21).length],["Mature",cf.filter(c=>c.st==2&&c.ivl>=21).length]].forEach(([k,v])=>{const d=mkE("div","wds1");d.append(mkE("b","",String(v)),mkE("span","",k));st.append(d)});V.append(st);
+ [["Total",a.length],["New",cf.filter(c=>c.st==0).length],["Learning",cf.filter(c=>c.st==1||c.st==3).length],["Young",cf.filter(c=>c.st==2&&c.ivl<21).length],["Mature",cf.filter(c=>c.st==2&&c.ivl>=21).length]].forEach(([k,v],i)=>{const d=mkE("div","wds1 k"+i);d.append(mkE("b","",String(v)),mkE("span","",k));st.append(d)});V.append(st);
  /* language pills */
  const lp=mkE("div","wdp");const cnt=g=>a.filter(x=>wdLg(x)==g).length;
- [["all","All",a.length],...["zh","ja","ko","oth"].map(g=>[g,g=="oth"?"Other":LGN[g],cnt(g)]).filter(z=>z[2])].forEach(([k,n,c])=>{const b=mkE("button","b"+(WD.lg==k?" on":""));b.append(n+" ",mkE("small","",String(c)));b.onclick=()=>{WD.lg=k;wdRender()};lp.append(b)});V.append(lp);
+ [["all","All",a.length],...["zh","ja","ko","oth"].map(g=>[g,g=="oth"?"Other":LGN[g],cnt(g)]).filter(z=>z[2])].forEach(([k,n,c])=>{const b=mkE("button","b"+(WD.lg==k?" on":""));b.append(n+" ",mkE("small","",String(c)));b.onclick=()=>{WD.lg=k;wdRender()};lp.append(b)});
  /* search, status, sort */
  const tb=mkE("div","wdtb"),s=mkE("input","b wdq");s.placeholder="Search words, meanings, lyrics, songs";s.value=WD.q;s.oninput=()=>{WD.q=s.value;wdList(L2)};
  const mk=(opts,cur,f,lab)=>{const x=mkE("select","b wds");x.setAttribute("aria-label",lab);opts.forEach(([v,t])=>{const p=mkE("option","",t);p.value=v;x.append(p)});x.value=cur;x.onchange=()=>f(x.value);return x};
- tb.append(s,mk([["all","All words"],["new","New"],["lrn","Learning"],["due","Due today"],["mat","Mature"],["hard","Struggling"]],WD.st,v=>{WD.st=v;wdList(L2)},"Status"),mk([["new","Newest first"],["old","Oldest first"],["az","A–Z"],["due","Due soonest"],["hard","Hardest first"]],WD.so,v=>{WD.so=v;wdList(L2)},"Sort"));V.append(tb);
+ tb.append(lp,s,mk([["all","All words"],["new","New"],["lrn","Learning"],["due","Due today"],["mat","Mature"],["hard","Struggling"]],WD.st,v=>{WD.st=v;wdList(L2)},"Status"),mk([["new","Newest first"],["old","Oldest first"],["az","A–Z"],["due","Due soonest"],["hard","Hardest first"]],WD.so,v=>{WD.so=v;wdList(L2)},"Sort"));V.append(tb);
  const L2=mkE("div","wdl");V.append(L2);wdList(L2);wdUndoBar()}
 
 function wdList(L2){L2.innerHTML="";const a=wdSort(wdFilt(wdAll()));
@@ -1557,7 +1589,9 @@ function wdRow(x,L2){const r=mkE("div","wdi");
  if(x.lrclib)btn(ICO.play,"Hear it in the song",()=>wbPlay(x));
  btn(ICO.ed,"Edit",()=>{WD.edit=x.id;wdList(L2)});
  btn(ICO.del,"Delete",()=>wdDel(x,L2)).classList.add("dl");
- const rt=mkE("div","wdr");rt.append(sb,ac);r.append(w,m,rt);return r}
+ const hd=mkE("div","wdhd");hd.append(w,sb);
+ const ft=mkE("div","wdft"),so=m.querySelector(".wdso");if(so){if(x.cover){const im=mkE("i","wdcv");im.style.backgroundImage=`url("${x.cover}")`;so.prepend(im)}ft.append(so)}else ft.append(mkE("span","sp"));ft.append(ac);
+ r.append(hd,m,ft);return r}
 function wdEditRow(x,L2){const f=mkE("form","wdi wdei");
  const fld=(lab,k,ph,area)=>{const d=mkE("label","wdf");d.append(mkE("span","",lab));const i=mkE(area?"textarea":"input","b");i.name=k;i.value=x[k]||"";i.placeholder=ph||"";if(area)i.rows=2;d.append(i);return d};
  const g=mkE("div","wdeg");g.append(fld("Word","w"),fld("Reading","rd","pinyin / kana / romanization"),fld("Meaning","gl","What it means",1),fld("Note","nt","Your own note, example or memory hook",1));f.append(g);
