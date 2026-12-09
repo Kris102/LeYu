@@ -2450,7 +2450,7 @@ function acMore(m,mk){const S=stG(),cl=()=>$("#accm").style.display="none";
  it(A2I.key,"YouTube API key",()=>$("#dkey").onclick(),ytKey()?"Set":"Optional").title="Optional: lets LeYu find each song’s video automatically";
  it(A2I.fb,"Feedback & support",()=>fbkShow());
  it(A2I.pv,"Privacy",()=>privacy());
- const row=mk("label","a2tg");row.innerHTML='<span>Share anonymous usage stats</span><input type="checkbox"><i></i>';const cb=row.querySelector("input");cb.checked=anOK();cb.onchange=()=>anSet(cb.checked);
+ const row=mk("label","a2tg");row.innerHTML='<span>Share usage stats to help improve LeYu</span><input type="checkbox"><i></i>';const cb=row.querySelector("input");cb.checked=anOK();cb.onchange=()=>anSet(cb.checked);
  const f=mk("div","a2f");
  if(fbU){const o=document.createElement("button");o.className="a2o";o.innerHTML=A2I.out+"<span>Sign out</span>";o.onclick=async()=>{await fbSignOut();cl()};f.append(o);
   const w=document.createElement("button");w.className="a2w";w.textContent="Delete cloud data";w.onclick=fbWipe;f.append(w)}
