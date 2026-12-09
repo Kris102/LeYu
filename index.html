@@ -668,6 +668,14 @@ body.tson #tst2{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
 #home.sbc #sb #sbt{align-self:center!important;margin:0 0 6px!important}
 body.hb #sb{margin-bottom:calc(var(--barh,70px) + 12px)!important;padding-bottom:16px!important}
 }
+
+/* PC: the top bar floats as a rounded glass bar, spaced like the sidebar */
+@media(min-width:761px){
+#hm .top{top:12px!important;margin:12px -24px 18px!important;padding:10px 16px 10px 24px!important;border-radius:22px;border:1px solid transparent!important}
+#hm.gls .top{border:1px solid rgba(255,255,255,.12)!important;border-top-color:rgba(255,255,255,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 34px -18px rgba(0,0,0,.75)!important;
+ background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 55%,rgba(255,255,255,.04)),rgba(16,16,22,.4)!important;backdrop-filter:blur(14px) saturate(170%)!important;-webkit-backdrop-filter:blur(14px) saturate(170%)!important}
+}
+@media(min-width:761px){#hm{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14px);mask-image:linear-gradient(to bottom,transparent 0,#000 14px)}}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
