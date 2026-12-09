@@ -654,6 +654,13 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .lsy{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:#fff;text-align:left;padding:10px 16px;cursor:pointer;font-size:14px;font-family:inherit}.lsy:hover{background:rgba(255,255,255,.05)}.lsy span{flex:1;min-width:0}.lsy small{display:block;color:var(--dim);font-size:12px;margin-top:2px}.lsy i{width:16px;flex:none}.lsyn em{font-style:normal;opacity:.6}.lest{cursor:pointer}.lest input{width:18px;height:18px;accent-color:#5b9bf6;flex:none}
 @media(max-width:760px){#tsx{padding:0;align-items:stretch}.tsc{border-radius:0;max-height:none;height:100%;padding:16px 14px calc(16px + env(safe-area-inset-bottom));gap:10px}.tsv{flex:1;min-height:0}.tsk button{padding:9px 11px}.tstap{height:120px}}
 body.tson #tst2{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
+
+.xsl{position:absolute;inset:0;z-index:-2}.xsd{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}.xsd.on{opacity:1}
+#xhero .xhc,#xhero .xht{transition:opacity .26s,transform .26s}#xhero.sw .xhc,#xhero.sw .xht{opacity:0;transform:translateY(6px)}
+#xhero.pk .xk{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#xhero.pk .xk::before{content:"";width:6px;height:6px;border-radius:50%;background:#ffd3e6;box-shadow:0 0 8px #ff8fc0}
+.xdots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;z-index:2}.xdots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.35);cursor:pointer;transition:width .3s,background .3s}.xdots button.on{width:22px;background:#fff}
+#bi{cursor:pointer}body:not(:has(#home.show)) #bi{cursor:default}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -1068,7 +1075,8 @@ function ytBox(){const w=$("#ytw"),home=$("#home").classList.contains("show"),on
 function ytDock(){const w=$("#ytw"),dock=w.classList.contains("home")&&w.classList.contains("vid")&&!w.classList.contains("bg");w.classList.toggle("dock",dock);
  if(!dock){w.style.left=w.style.top=w.style.width=w.style.height="";return}const r=$("#bc").getBoundingClientRect();if(!r.width)return;
  w.style.left=r.left+"px";w.style.top=r.top+"px";w.style.width=r.width+"px";w.style.height=r.height+"px"}
-addEventListener("resize",ytDock);new ResizeObserver(ytDock).observe($("#bar"));
+addEventListener("resize",ytDock);
+$("#bi").addEventListener("click",e=>{if(song&&$("#home").classList.contains("show")&&!e.target.closest("button,a")){go("p");scrollTo(0,0)}});new ResizeObserver(ytDock).observe($("#bar"));
 const ytId=s=>{s=(s||"").trim();const m=s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(s)?s:""};
 async function ytAsk(){if(!song)return;const a=song.ytAlt||[],nx=a[a.indexOf(song.yt)+1];const v=prompt("Paste a YouTube link for “"+song.title+"”"+(nx?"\n(leave empty to try the next automatic match)":""),"");if(v==null)return;
  const id=v.trim()?ytId(v):nx;if(!id)return alert("That doesn’t look like a YouTube link.");song.yt=id;song.ytAlt=[...new Set([...a,id])];idb("put",song);if(!song.audio)await ytLoad(id)}
@@ -1241,18 +1249,34 @@ function xCard(it,num,open){const c=document.createElement("button");c.className
 function xRow(host,title,items,mk,cls){if(!items.length)return;const h=document.createElement("div");h.className="xh";h.innerHTML='<h3></h3><span class="sp"></span><button class="xs" aria-label="Scroll left">‹</button><button class="xs" aria-label="Scroll right">›</button>';
  h.querySelector("h3").textContent=title;const r=document.createElement("div");r.className="xrow "+(cls||"");items.forEach((it,i)=>r.append(mk(it,i)));
  const [a,b]=h.querySelectorAll(".xs");a.onclick=()=>r.scrollBy({left:-r.clientWidth*.8,behavior:"smooth"});b.onclick=()=>r.scrollBy({left:r.clientWidth*.8,behavior:"smooth"});host.append(h,r)}
+/* Toshin's Picks: the creator's songs, shown first in the Explore banner slideshow (then #1 trending). */
+const TPICKS={
+ zh:[{title:"不得不爱",artist:"潘玮柏 & 弦子",lrclib:7976128,dur:281,cover:"img/picks/budebuai.webp"}],
+ ja:[{title:"Universe",artist:"Official髭男dism",lrclib:10358853,dur:286,cover:"img/picks/universe.webp"}],
+ ko:[{title:"Ditto",artist:"NewJeans",lrclib:1207513,dur:186,cover:"https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/f6/29/42/f629426e-92fe-535c-cbe4-76e70850819b/196922287107_Cover.jpg/600x600bb.jpg"}]};
 async function xRender(){const my=++xRN;document.querySelectorAll("#xl button").forEach(b=>b.classList.toggle("on",b.dataset.l==xl));
  const all=await xLoad(),d=all[xl],sec=$("#xsec"),hero=$("#xhero");sec.innerHTML="";hero.innerHTML="";hero.hidden=true;
  const mine=((await idb("all"))||[]).filter(s=>lg(s)==xl).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,12);
  xRow(sec,"Keep learning",mine,s=>xCard({title:s.title||"Untitled",artist:s.artist||"",cover:s.cover,lrclib:s.id},0,()=>{rcA("s:"+s.id);openSong(s)}));
  if(!d){const p=document.createElement("p");p.className="sub";p.textContent=FILE?"Trending songs and artists show when LeYu is opened from https://kris102.github.io/LeYu/. Search works here.":"Couldn’t load trending songs right now. Search still works.";sec.prepend(p);return}
  const tr=d.trending||[],top=tr[0];
- if(top){hero.hidden=false;hero.innerHTML='<div class="xglow"></div><div class="xbig"></div><div class="xgrain"></div><div class="xhc" role="button" tabindex="0"></div><div class="xht"><span class="xk"></span><h2></h2><p class="sub"></p><div class="xbtns"><button class="b on xplay">▶  Play &amp; learn</button><span class="xmeta"></span></div></div><div class="xnext"><div class="xnh">Also trending</div></div>';
-  hero.querySelector(".xbig").style.backgroundImage=top.cover?`url("${top.cover}")`:"";hero.querySelector(".xmeta").textContent=[top.dur?fmt(top.dur):"",ctl(top.title)!=top.title?top.title.replace(ctl(top.title),"").replace(/^[\s\-–(（]+|[)）\s]+$/g,""):""].filter(Boolean).join(" · ");
+ const slides=[...(TPICKS[xl]||[]).map(x=>({...x,_k:"Toshin’s Picks"})),...(top?[{...top,_k:"#1 trending · "+XL[xl].where}]:[])];
+ if(slides.length){hero.hidden=false;hero.innerHTML='<div class="xsl"></div><div class="xgrain"></div><div class="xhc" role="button" tabindex="0"></div><div class="xht"><span class="xk"></span><h2></h2><p class="sub"></p><div class="xbtns"><button class="b on xplay">▶  Play &amp; learn</button><span class="xmeta"></span></div></div><div class="xnext"><div class="xnh">Also trending</div></div><div class="xdots"></div>';
   tr.slice(1,4).forEach((it,i)=>{const r=document.createElement("button");r.className="xnr";r.innerHTML='<span class="xnn"></span><span class="xni"></span><span class="xnt"><b></b><small></small></span>';r.querySelector(".xnn").textContent=i+2;xCover(r.querySelector(".xni"),it.cover,it.lrclib||i,it.title);r.querySelector("b").textContent=ctl(it.title);r.querySelector("small").textContent=it.artist;r.onclick=()=>xOpen(it,r);hero.querySelector(".xnext").append(r)});
-  hero.querySelector(".xglow").style.backgroundImage=hero.querySelector(".xhc").style.backgroundImage=top.cover?`url("${top.cover}")`:"";
-  hero.querySelector(".xk").textContent="#1 trending · "+XL[xl].where;hero.querySelector("h2").textContent=ctl(top.title);hero.querySelector(".sub").textContent=top.artist;
-  hero.querySelector(".xhc").onclick=hero.querySelector(".xplay").onclick=()=>xOpen(top,hero);if(top.cover)palette(top.cover,0).then(p=>{const c=p&&(p.acc||p.hi);if(c&&$("#libv").hidden&&!$("#hm").classList.contains("sv")){const H=$("#home"),q=v=>`rgb(${v.map(Math.round).join(",")})`;H.style.setProperty("--amb",q(c));const c2=p.acc2||p.hi;if(c2)H.style.setProperty("--amb2",q(c2));else H.style.removeProperty("--amb2")}})}
+  const SL=hero.querySelector(".xsl"),DT=hero.querySelector(".xdots"),U=c=>c?`url("${c}")`:"";let cur=-1,tm=0,hov=0;
+  slides.forEach((it,i)=>{const L=document.createElement("div");L.className="xsd";L.innerHTML='<div class="xglow"></div><div class="xbig"></div>';L.querySelector(".xglow").style.backgroundImage=L.querySelector(".xbig").style.backgroundImage=U(it.cover);SL.append(L);
+   if(slides.length>1){const d=document.createElement("button");d.setAttribute("aria-label","Slide "+(i+1));d.onclick=e=>{e.stopPropagation();show(i);arm()};DT.append(d)}});
+  const fill=it=>{hero.querySelector(".xhc").style.backgroundImage=U(it.cover);hero.querySelector(".xk").textContent=it._k;hero.querySelector("h2").textContent=ctl(it.title);hero.querySelector(".sub").textContent=it.artist;
+   hero.querySelector(".xmeta").textContent=[it.dur?fmt(it.dur):"",ctl(it.title)!=it.title?it.title.replace(ctl(it.title),"").replace(/^[\s\-–(（]+|[)）\s]+$/g,""):""].filter(Boolean).join(" · ");hero.classList.toggle("pk",!!it._k&&it._k[0]!="#")};
+  function show(i){i=(i+slides.length)%slides.length;if(i==cur)return;const first=cur<0;cur=i;SL.querySelectorAll(".xsd").forEach((x,j)=>x.classList.toggle("on",j==i));DT.querySelectorAll("button").forEach((x,j)=>x.classList.toggle("on",j==i));
+   if(first){fill(slides[i]);return}hero.classList.add("sw");setTimeout(()=>{if(cur==i){fill(slides[i]);hero.classList.remove("sw")}},260)}
+  function arm(){clearInterval(tm);if(slides.length<2)return;tm=setInterval(()=>{if(!hero.isConnected||my!=xRN){clearInterval(tm);return}if(!hov&&!document.hidden)show(cur+1)},7000)}
+  hero.onmouseenter=()=>hov=1;hero.onmouseleave=()=>hov=0;
+  {let x0=null;hero.addEventListener("pointerdown",e=>{if(e.pointerType!="mouse")x0=e.clientX},{passive:true});hero.addEventListener("pointerup",e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45){show(cur+(dx<0?1:-1));arm()}},{passive:true})}
+  show(0);arm();
+  hero.querySelector(".xhc").onclick=hero.querySelector(".xplay").onclick=()=>xOpen(slides[cur],hero);
+  /* the page colour comes from the first slide only and stays put while slides change */
+  const c0=slides[0].cover;if(c0)palette(c0,0).then(p=>{const c=p&&(p.acc||p.hi);if(c&&$("#libv").hidden&&!$("#hm").classList.contains("sv")){const H=$("#home"),q=v=>`rgb(${v.map(Math.round).join(",")})`;H.style.setProperty("--amb",q(c));const c2=p.acc2||p.hi;if(c2)H.style.setProperty("--amb2",q(c2));else H.style.removeProperty("--amb2")}})}
  xRow(sec,"Trending now",tr.slice(1),(it,i)=>xCard(it,i+2),"xtr");
  xRow(sec,"Artists",d.artists||[],a=>{const c=document.createElement("button");c.className="xa";c.innerHTML='<div class="xi"></div><b></b>';xCover(c.firstChild,a.pic,a.name.length*7,a.name);c.querySelector("b").textContent=a.name;c.title=a.en;c.onclick=()=>xArtist(a);return c},"xar");
  xRow(sec,"Start here · Creator’s picks",d.classics||[],it=>xCard(it));
