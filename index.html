@@ -1079,11 +1079,13 @@ async function lib(){const a=((await idb("all"))||[]).sort((x,y)=>y.at-x.at),q=(
  (flt?[flt]:ls).forEach(l=>{const m=f.filter(s=>inP(s,l,PL));if(!m.length&&!flt)return;const d=document.createElement("div");d.className="sec";d.innerHTML='<h2></h2><div class="grid"></div>';{const h=d.querySelector("h2");h.textContent=nm(l)+" ";const sm=document.createElement("small");sm.textContent=m.length+(m.length==1?" song":" songs");h.append(sm);if(l.startsWith("p:"))[["Rename",()=>plRen(l)],["Delete playlist",()=>plDel(l)]].forEach(([t,fn])=>{const b=document.createElement("button");b.className="b sm2";b.textContent=t;b.onclick=fn;h.append(b)});if(!m.length){const x=document.createElement("div");x.className="sub";x.textContent=l.startsWith("p:")?(q?"No matches in this playlist.":"No songs yet. Tap Edit, select songs, then “Add to playlist”. Inside a song: ⚙ → Add to playlist."):"No songs in this language yet.";d.append(x)}}m.forEach(s=>mk(d.lastChild,"cd",'<div class="cv"></div><b></b><div class="sub"></div>',s,c=>{c.children[1].textContent=s.title;c.children[2].textContent=s.artist||""}));g.append(d)});
  if(!a.length)g.innerHTML='<div class="sub">Nothing yet — press ＋ to import a song.</div>';
  $("#ed").textContent=editM?"Done":"Edit";$("#del").style.display=editM?"inline-block":"none";$("#ren").style.display=editM?"inline-block":"none";$("#del").textContent=`Delete (${sel.size})`;$("#apl").style.display=editM?"inline-block":"none";$("#apl").textContent=`Add to playlist (${sel.size})`;$("#rpl").style.display=editM&&String(flt).startsWith("p:")?"inline-block":"none";sbnSync()}
-async function openSong(s,quiet){ens();song=s;if(!quiet){trackSong(s);rcA("s:"+s.id);go("p")}
+let apSong=null;
+function apGo(s){if(apSong!==s||song!==s)return;apSong=null;play(0);if(isYT())setTimeout(()=>{if(song!==s||!yp)return;let st=-1;try{st=yp.getPlayerState()}catch(e){}if(playing&&st!=1&&st!=3){playing=0;off0=0;ui()}},2500)}
+async function openSong(s,quiet){ens();song=s;apSong=quiet?null:s;if(!quiet){trackSong(s);rcA("s:"+s.id);go("p")}
  {const bad=(s.lines||[]).some((x,i,a)=>!x||Array.isArray(x)||x.o==null||typeof x.t!="number"||(i&&a[i-1]&&x.t<a[i-1].t))||(s.loops||[]).some(x=>typeof x.start!="number"||typeof x.end!="number");s.lines=normLines(s.lines);s.loops=normLoops(s.loops);if(bad)idb("put",s)}
  {const PY=/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;if(lg(s)=="ja"&&s.lines.some(l=>l.r&&PY.test(l.r)&&/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.r))){s.lines.forEach(l=>{if(l.r&&(PY.test(l.r)&&/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.r)||/[\u4e00-\u9fff]/.test(l.o)&&PY.test(l.r)&&/[ǎěǐǒǔàèìòùáéíú]/.test(l.r))){delete l.r;delete l.x}});if(!s._tmp)idb("put",s)}}
  L=s.lines;off=s.off||0;scApply(s);showOff();kill();playing=0;off0=0;A=B=null;loopOn=0;buf=null;peaks=[];ytStop();svbSync();
- if(s.audio){try{await ctx.resume();buf=await ctx.decodeAudioData(await s.audio.arrayBuffer());analyze();if(s.T){T=s.T;b0=s.b0;$("#bpm").value=(60/T).toFixed(1)}else essBeat(buf)}catch(e){alert("Couldn’t decode that audio file.")}}else if(s.yt)await ytLoad(s.yt);ytBox();if(!s.audio&&!s.yt)autoVideo(s);
+ if(s.audio){try{await ctx.resume();buf=await ctx.decodeAudioData(await s.audio.arrayBuffer());analyze();if(s.T){T=s.T;b0=s.b0;$("#bpm").value=(60/T).toFixed(1)}else essBeat(buf);if(buf)apGo(s)}catch(e){alert("Couldn’t decode that audio file.")}}else if(s.yt)await ytLoad(s.yt);ytBox();if(!s.audio&&!s.yt)autoVideo(s);
  skpX=0;vs=0;vl=Math.min(dur()||1,30);$("#tt").textContent=s.title;$("#ar").textContent=s.artist||"";$("#bt").textContent=s.title;$("#ba").textContent=s.artist||"";$("#bc").style.backgroundImage=s.cover?`url(${s.cover})`:"";$("#bar").classList.add("on");document.body.classList.add("hb");
  const pl=$("#pl");pl.innerHTML='<option value="">Pack loops</option>';(s.loops||[]).forEach((l,i)=>pl.add(new Option(l.name||"Loop "+(i+1),i)));
  notes();
@@ -1140,13 +1142,14 @@ async function meta(f){const u=new Uint8Array(await f.arrayBuffer()),dv=new Data
  tx=k=>{const b=at(k);return b?new TextDecoder().decode(b):""};
  return{title:tx([169,110,97,109]),artist:tx([169,65,82,84]),cover:at([99,111,118,114])}}
 /* Google first (also gives romanization); MyMemory as a backup when Google rate-limits */
-async function gt(q){try{return await gtG(q)}catch(e){const sl=/[\uac00-\ud7af]/.test(q)?"ko":/[\u3040-\u30ff]/.test(q)?"ja":/[\u4e00-\u9fff]/.test(q)?"zh-CN":"";if(!sl)throw e;
+async function gt(q,hl){try{return await gtG(q,hl)}catch(e){const sl=hl&&hl!="auto"?hl:/[\uac00-\ud7af]/.test(q)?"ko":/[\u3040-\u30ff]/.test(q)?"ja":/[\u4e00-\u9fff]/.test(q)?"zh-CN":"";if(!sl)throw e;
  const j=await(await fetch("https://api.mymemory.translated.net/get?langpair="+sl+"%7Cen&q="+encodeURIComponent(q))).json(),tr=j&&j.responseData&&j.responseData.translatedText;if(!tr||j.quotaFinished)throw e;return{tr,rm:"",bd:""}}}
-async function gtG(q){const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&dt=rm&dt=bd&q="+encodeURIComponent(q));if(!r.ok)throw new Error(r.status);const j=await r.json(),sg=j[0]||[];
+async function gtG(q,hl="auto"){const r=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl="+hl+"&tl=en&dt=t&dt=rm&dt=bd&q="+encodeURIComponent(q));if(!r.ok)throw new Error(r.status);const j=await r.json(),sg=j[0]||[];
  return{tr:sg.filter(x=>x&&x[0]).map(x=>x[0]).join(""),rm:(sg.find(x=>x&&x[3]!=null)||[])[3]||"",bd:(j[1]||[]).map(e=>e[0]+": "+(e[1]||[]).slice(0,4).join(", ")).join(" · ")}}
 let en=0;
-async function enrich(s){const id=++en,need=(s.lines||[]).filter(l=>l.o&&!l.x&&(!l.e||!l.r));if(!need.length)return;const st=$("#st"),keep=()=>{if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};let n=0;
- for(const l of need){if(id!=en){if(n)idb("put",s);return}try{const r=await gt(l.o);if(!l.e)l.e=r.tr;if(!l.r&&r.rm&&r.rm.toLowerCase()!=l.o.toLowerCase())l.r=r.rm;l.x=1}catch(e){st.textContent="Auto-translate is unavailable right now (offline or translator limit reached)";if(n){keep();await idb("put",s)}return}
+const nonLat=t=>/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(t||"");
+async function enrich(s){const id=++en,hl={ja:"ja",ko:"ko",zh:"zh-CN"}[lg(s)]||"auto",need=(s.lines||[]).filter(l=>l.o&&(!l.x&&(!l.e||!l.r)||l.x&&!l.r&&nonLat(l.o)&&!l.xr));if(!need.length)return;const st=$("#st"),keep=()=>{if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};let n=0;
+ for(const l of need){if(id!=en){if(n)idb("put",s);return}try{if(l.x)l.xr=1;const r=await gt(l.o,hl);if(!l.e)l.e=r.tr;if(!l.r&&r.rm&&r.rm.toLowerCase()!=l.o.toLowerCase())l.r=r.rm;if(l.r||!nonLat(l.o)||(l.xn=(l.xn||0)+1)>=2)l.x=1}catch(e){st.textContent="Auto-translate is unavailable right now (offline or translator limit reached)";if(n){keep();await idb("put",s)}return}
   st.textContent=`Translating ${++n}/${need.length}…`;if(n%10==0)keep();await new Promise(r=>setTimeout(r,150))}
  st.textContent="";keep();await idb("put",s)}
 function rw(o,r,w){const f=document.createElement("div"),tk=r.split(/\s+/).filter(Boolean);let pr=null;
@@ -1207,9 +1210,9 @@ function loadYTApi(){return ytApi||(ytApi=new Promise((ok,no)=>{if(window.YT&&YT
  const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=()=>{ytApi=null;no(new Error("offline"))};document.head.append(s)}))}
 async function ytLoad(id){const want=song;ypReady=0;ytBox();if(FILE)return;try{await loadYTApi()}catch(e){$("#st").textContent="Couldn’t reach YouTube (are you online?)";return}
  if(song!==want)return;
- if(!yp){ypP=new Promise(r=>{yp=new YT.Player("ytp",{width:"100%",height:"100%",videoId:id,playerVars:{origin:location.origin,playsinline:1,rel:0,modestbranding:1,disablekb:1,fs:0,iv_load_policy:3},events:{onReady:()=>r(),onStateChange:e=>ytState(e.data),onError:e=>ytErr(e.data)}})});await ypP}
- else{await ypP;if(song!==want)return;yp.cueVideoById(id)}
- if(song!==want)return;ypReady=1;ytVol();ytRate();const fit=()=>{if(song===want&&!buf){vs=0;vl=Math.min(dur()||30,30);cV()}};fit();setTimeout(fit,1500);ytBox()}
+ if(!yp){ypP=new Promise(r=>{yp=new YT.Player("ytp",{width:"100%",height:"100%",videoId:id,playerVars:{origin:location.origin,playsinline:1,autoplay:apSong===want?1:0,rel:0,modestbranding:1,disablekb:1,fs:0,iv_load_policy:3},events:{onReady:()=>r(),onStateChange:e=>ytState(e.data),onError:e=>ytErr(e.data)}})});await ypP}
+ else{await ypP;if(song!==want)return;if(apSong===want)yp.loadVideoById(id,0);else yp.cueVideoById(id)}
+ if(song!==want)return;ypReady=1;ytVol();ytRate();apGo(want);const fit=()=>{if(song===want&&!buf){vs=0;vl=Math.min(dur()||30,30);cV()}};fit();setTimeout(fit,1500);ytBox()}
 function ytStop(){if(yp&&ypReady)try{yp.stopVideo()}catch(e){}}
 function ytState(d){if(!isYT())return;if(d==1){if(!playing){playing=1;ui()}}else if((d==2||d==0)&&playing){off0=d==0?0:ytPos();playing=0;ui()}}
 function ytErr(c){if(!song||!song.yt)return;const a=song.ytAlt||[],i=a.indexOf(song.yt);playing=0;ui();
@@ -1232,19 +1235,37 @@ setInterval(()=>{if(isYT()&&playing){let s=-1;try{s=yp.getPlayerState()}catch(e)
 const isoD=s=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(s||"")||[];return(+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)};
 const ls_=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){return""}};
 const ytKey=()=>ls_("leyu_ytk");
-async function ytFind(s,k){const q=((s.artist||"")+" "+(s.title||"")).trim(),K="&key="+encodeURIComponent(k);
- const r=await(await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=8&q="+encodeURIComponent(q+" audio")+K)).json();if(r.error)throw new Error(r.error.message);
- const ids=(r.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean);if(!ids.length)return[];
+async function ytFind(s,k,x=""){const q=((s.artist||"")+" "+(s.title||"")).trim()+x,K="&key="+encodeURIComponent(k);
+ const r=await(await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&q="+encodeURIComponent(q)+K)).json();if(r.error)throw new Error(r.error.message);
+ const it=(r.items||[]).filter(x=>x.id&&x.id.videoId),ids=it.map(x=>x.id.videoId);if(!ids.length)return[];const sn={};it.forEach(x=>sn[x.id.videoId]=x.snippet||{});
  const d=await(await fetch("https://www.googleapis.com/youtube/v3/videos?part=contentDetails&id="+ids.join(",")+K)).json(),du={};(d.items||[]).forEach(x=>du[x.id]=isoD(x.contentDetails&&x.contentDetails.duration));
- return rankV(ids.map(id=>({id,d:du[id]})),s)}
+ return ids.map(id=>({id,d:du[id],t:dec(sn[id].title),c:dec(sn[id].channelTitle)}))}
 /* prefer uploads whose length matches the lyrics' timing (within 3 s), keeping the search ranking */
-const rankV=(v,s)=>v.map((x,i)=>({id:x.id,i,dd:s.dur&&x.d?Math.abs(x.d-s.dur):99})).sort((a,b)=>((a.dd>3)-(b.dd>3))||(a.dd>3?a.dd-b.dd:a.i-b.i)).map(x=>x.id);
+const dec=t=>{const e=document.createElement("textarea");e.innerHTML=t||"";return e.value};
+const vNorm=t=>String(t||"").toLowerCase().normalize("NFKC").replace(/[\s・·'’"“”\-_.,!?()（）\[\]【】「」『』]/g,"");
+const VBAD=/cover|カバー|歌ってみた|弾いてみた|翻唱|翻唱|커버|remix|sped ?up|slowed|nightcore|8d|karaoke|カラオケ|instrumental|伴奏|off ?vocal|inst\b|reaction|tutorial|piano ver|live|ライブ|演唱会|直拍|fancam|lyrics? video by|中字|1 ?hour|1時間|loop|performance video|dance practice|안무|choreograph|behind|making|teaser|trailer|relay dance|shorts|reaction|fmv|amv|edit\b/i;
+const VLYR=/歌词|歌詞|lyrics?|pinyin|拼音|動態|动态|가사|romaji|vietsub|engsub|eng sub|中字|字幕/i;
+const VLAB=/hybe|smtown|jyp|yg entertainment|1thek|stone music|genie|kakao|starship|cube|pledis|big hit|avex|sony music|ソニー|universal|ユニバーサル|warner|ワーナー|victor|ビクター|king records|toho|ポニー|lantis|aniplex|vevo|rock records|滾石|華納|华纳|相信音樂|杰威爾|jvr|him international|華研|ost|드라마/i;
+const VOFF=/official|公式|官方|mv\b|m\/v|music video|オフィシャル|뮤직비디오|audio/i;
+/* Score each result: the artist's own "- Topic" channel (the studio audio, perfect timing) or official channel first, then official titles; covers, live, sped-up and so on sink; length must match the lyrics */
+const VOFT=/official\s*(mv|m\/v|video|music video|audio|visualizer|lyric video)|公式|官方|\bm\/?v\b|music ?clip|オフィシャル|뮤직비디오|\[mv\]|【mv】/i;
+/* Score each result (lower is better). Best: the artist's "- Topic" channel (studio audio, timing matches the lyrics). Then official videos from the artist, a label or a verified channel. Lyric/fan uploads drop; covers, live, dance practice etc. sink. A video much longer than the song (long MV intro) can't line up with the lyrics, so it drops too. */
+const rankS=(v,s)=>{const A=vNorm(s.artist).slice(0,24),T=vNorm(s.title);
+ return v.map((x,i)=>{const c=String(x.c||""),cn=vNorm(c.replace(/\s*-\s*topic$/i,"").replace(/vevo$/i,"")),tn=vNorm(x.t),all=(x.t||"")+" "+c,dd=s.dur&&x.d?Math.abs(x.d-s.dur):99,art=A&&cn&&(cn.includes(A)||A.includes(cn));let sc=Math.min(i,10)*.8;
+  if(/\s-\s*topic$/i.test(c)&&(art||!A))sc-=16;else if(art)sc-=10;else if(VLAB.test(c))sc-=6;if(x.vf)sc-=3;
+  if(VOFT.test(x.t||""))sc-=6;if(T&&tn&&!tn.includes(T.slice(0,12)))sc+=5;
+  if(VBAD.test(all)&&!VBAD.test(s.title||""))sc+=18;if(VLYR.test(all)&&!art)sc+=8;
+  sc+=dd<=3?0:dd<=10?2:dd<=45?5:25;return{id:x.id,sc}}).sort((a,b)=>a.sc-b.sc)};
+const rankV=(v,s)=>rankS(v,s).map(x=>x.id);
 /* No key: search through a community "Piped" server (free, no key, may go down) */
 const PIPED=["https://api.piped.private.coffee","https://pipedapi.kavin.rocks"];
-async function pipedFind(s){const q=((s.artist||"")+" "+(s.title||"")).trim()+" audio";
+async function pipedFind(s,x=""){const q=((s.artist||"")+" "+(s.title||"")).trim()+x;
  for(const b of PIPED){try{const r=await fetch(b+"/search?filter=videos&q="+encodeURIComponent(q));if(!r.ok)continue;const j=await r.json();
-  const v=(j.items||[]).map(x=>({id:(String(x.url||"").match(/v=([\w-]{11})/)||[])[1],d:x.duration})).filter(x=>x.id&&x.d>0).slice(0,8);if(v.length)return rankV(v,s)}catch(e){}}return[]}
-const findVideo=s=>{const k=ytKey();return k?ytFind(s,k).catch(()=>pipedFind(s)):pipedFind(s)};
+  const v=(j.items||[]).map(x=>({id:(String(x.url||"").match(/v=([\w-]{11})/)||[])[1],d:x.duration,t:x.title||"",c:x.uploaderName||"",vf:x.uploaderVerified})).filter(x=>x.id&&x.d>0).slice(0,12);if(v.length)return v}catch(e){}}return[]}
+async function findVideo(s){const k=ytKey(),get=x=>k?ytFind(s,k,x).catch(()=>pipedFind(s,x)):pipedFind(s,x);
+ let v=await get("").catch(()=>[]),R=rankS(v,s);
+ if(!R.length||R[0].sc>-6){const w=await get(" official audio").catch(()=>[]),seen=new Set(v.map(y=>y.id));v=v.concat(w.filter(y=>!seen.has(y.id)));R=rankS(v,s)}
+ return R.map(y=>y.id)}
 async function autoVideo(s){if(FILE||s.audio||s.yt)return;$("#ytn b").textContent="Finding a video…";const ids=await findVideo(s).catch(()=>[]);if(song!==s)return;
  $("#ytn b").textContent="No video for this song yet";if(!ids.length||s.yt)return;s.yt=ids[0];s.ytAlt=ids;idb("put",s);ytBox();await ytLoad(s.yt)}
 
@@ -1678,7 +1699,7 @@ const WT={
      shinkai:{logo:["img/logo/weathering.webp","img/logo/suzume.webp"],c:["#5b7fb8","#ffd28a"],ink:"#fff",egg:"sunny"},
      tears:{c:["#fb923c","#4c1d95"],ink:"#fff",egg:"tissue"}}},
  kdrama:{name:"K-drama",kick:"드라마 속으로",sub:"Songs from the shows you couldn’t stop watching. A few scenes have secrets.",fx:"rain",
-  hero:["img/goblin.webp","img/queen.webp","img/wc-kd1.webp","img/okay.webp","img/twenty.webp"],
+  hero:["img/okay.webp","img/queen.webp","img/wc-kd1.webp","img/goblin.webp","img/twenty.webp"],
   s:{goblin:{logo:"img/logo/goblin.webp",c:["#0f172a","#475569"],ink:"#fff",img:"img/goblin.webp?v=2",pos:"70% 30%",egg:"snow"},
      reply:{logo:"img/logo/reply.webp",c:["#f3e3c3","#b7792b"],ink:"#3b2306",img:"img/reply1988.webp",pos:"60% 40%",fx:"grain",egg:"vhs"},
      itaewon:{logo:"img/logo/itaewon.webp",c:["#0b0f1a","#7c2d12"],ink:"#fff",img:"img/itaewon.webp",pos:"50% 45%",egg:"soju"},
