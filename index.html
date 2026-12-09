@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>LeYu · 乐语</title>
 <meta name="description" content="Learn Chinese, Japanese and Korean through the songs you love: synced lyrics, romanization, word-by-word meanings and loop practice.">
 <meta name="theme-color" content="#0d0d0d">
@@ -684,6 +684,20 @@ body.hb #sb{margin-bottom:calc(var(--barh,70px) + 12px)!important;padding-bottom
 #home #hm{padding-left:calc(var(--sbo) + 36px)!important;transition:padding-left .28s cubic-bezier(.3,.7,.2,1)}
 #dscv .xrow{margin-left:calc(-1 * (var(--sbo) + 40px))!important;padding-left:calc(var(--sbo) + 40px)!important;scroll-padding-left:calc(var(--sbo) + 36px);transition:margin-left .28s cubic-bezier(.3,.7,.2,1),padding-left .28s cubic-bezier(.3,.7,.2,1)}
 }
+
+/* Phones: no zoom-in when tapping a text box (iOS zooms into text under 16px), no text inflation, slightly denser layout */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:760px){
+input,textarea,select{font-size:16px!important}
+#hm .top{padding-top:6px!important;padding-bottom:6px!important;margin-bottom:8px!important}
+#hm .top input{height:38px}
+.xl{min-height:0}.xl button{padding-top:7px!important;padding-bottom:7px!important;font-size:14px}
+#xhero{grid-template-columns:96px 1fr!important;gap:14px!important;padding:16px!important;min-height:0!important}
+#xhero .xhc{width:96px!important}#xhero h2{font-size:22px!important}#xhero .sub{font-size:14px!important;margin-bottom:10px!important}#xhero .xplay{padding:7px 14px!important;font-size:13px!important}
+.xrow>.xc{width:124px!important;flex-basis:124px!important}.xrow>.xc b{font-size:13px}
+.xh h3{font-size:17px}
+}
+@media(max-width:760px){#xhero{padding-bottom:26px!important}.xdots{bottom:9px}}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
