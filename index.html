@@ -788,6 +788,25 @@ input,textarea,select{font-size:16px!important}
 .wha .wht h1{font-size:clamp(68px,8.6vw,124px)!important;line-height:.95}
 .wv-kdrama .wht h1{font-size:clamp(62px,7.6vw,108px)!important;line-height:1}
 @media(max-width:760px){.wha .wht h1{font-size:64px!important}.wv-kdrama .wht h1{font-size:58px!important}}
+
+/* ===== Player toolbar: floating glass ===== */
+#top{margin:12px 0 6px;padding:8px 10px!important;gap:6px!important;border-radius:22px;background:rgba(16,14,28,.34);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border:1px solid rgba(255,255,255,.10);box-shadow:0 10px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08)}
+#top h2{font-size:16px;line-height:1.2;padding-left:4px;color:#fff}
+#top small{font-size:12px;color:rgba(255,255,255,.6)}
+#top .b,body.adp.dk #top .b{background:rgba(255,255,255,.07);border:1px solid transparent;color:rgba(255,255,255,.88);border-radius:999px;height:36px;padding:0 13px;font-size:13px;font-weight:600;transition:background .2s,color .2s,box-shadow .2s}
+#top .b:hover,body.adp.dk #top .b:hover{background:rgba(255,255,255,.16);color:#fff}
+#top .b.ic{width:36px;min-width:36px;padding:0;display:inline-grid;place-items:center}
+#top .b.on,body.adp.dk #top .b.on{background:var(--ac);color:#fff;box-shadow:0 0 18px color-mix(in srgb,var(--ac) 55%,transparent)}
+#top #back{padding:0 14px 0 11px;background:rgba(255,255,255,.1)}
+#top #ofw{gap:2px;height:36px;padding:0 4px 0 12px;border-radius:999px;background:rgba(255,255,255,.05);font-size:12px;color:rgba(255,255,255,.6)}
+#top #ofw .b{width:28px;min-width:28px;height:28px;padding:0;background:transparent}
+#top #ofw .b:hover{background:rgba(255,255,255,.14)}
+#top #ov{color:#fff;font-weight:600;font-variant-numeric:tabular-nums;min-width:40px!important}
+#top #bgm{appearance:none;-webkit-appearance:none;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='white' stroke-opacity='.7' fill='none' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+#top #bgm option{background:#1b1b26;color:#fff}
+#top #st{font-size:12px;color:rgba(255,255,255,.5)}
+#top .tsep{width:1px;height:20px;background:rgba(255,255,255,.12);margin:0 2px;flex:none}
+@media(max-width:760px){#top{margin:8px 0 4px;padding:6px 7px!important;border-radius:18px}#top .b.ic{width:34px;min-width:34px;height:34px}#top #back{height:34px;padding:0 11px 0 9px}#top #st{top:calc(100% + 2px)!important;left:10px!important}}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -800,7 +819,7 @@ input,textarea,select{font-size:16px!important}
  <div id="top">
   <button class="b" id="back">‹ Home</button>
   <h2><span id="tt">Untitled</span><small id="ar"></small></h2><button class="b ic" id="svb" style="display:none" aria-label="Save to library"></button>
-  <button class="b ic" id="vo" title="Original script"></button><button class="b ic on" id="vr" title="Romanization"></button><button class="b ic" id="vt" title="Translation"></button>
+  <span class="tsep"></span><button class="b ic" id="vo" title="Original script"></button><button class="b ic on" id="vr" title="Romanization"></button><button class="b ic" id="vt" title="Translation"></button>
   <span class="row" id="ofw">Lyrics offset <button class="b" id="om">−</button><span id="ov" style="min-width:48px;text-align:center">0.0s</span><button class="b" id="op">+</button></span>
   <span class="sub" id="st"></span><div id="skp"><span id="skg" title="Jump to first lyric">Skip intro</span><span id="skx" title="Dismiss for this song" aria-label="Dismiss">✕</span></div><button class="b" id="fm">A−</button><button class="b" id="fp">A+</button><select class="b" id="bgm" title="Lyrics background"><option value="sh">Background: Flow</option><option value="vid">Background: Video</option><option value="art">Background: Album art</option></select><button class="b" id="ntb">Notes</button><button class="b ic" id="cfb" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
  </div>
