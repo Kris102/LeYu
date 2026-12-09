@@ -749,6 +749,34 @@ input,textarea,select{font-size:16px!important}
 .wha .wchips button{background:rgba(255,255,255,.12);border-color:rgba(255,140,198,.4);color:#ffe3f1;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .wha .wchips button:hover{background:rgba(255,255,255,.24)}
 @media(max-width:760px){.wha .whbg::after{background:linear-gradient(0deg,rgba(26,4,22,.92) 0%,rgba(26,4,22,.7) 38%,rgba(26,4,22,0) 62%)!important}}
+
+/* K-drama banner: Seoul night, cherry blossoms */
+.wv-kdrama .wh{background:#0a1020 url("img/kd-night.webp") 50% 40%/cover!important}
+.wv-kdrama .wh::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,12,28,.86) 0%,rgba(8,12,28,.55) 36%,rgba(8,12,28,0) 62%),linear-gradient(0deg,rgba(8,12,28,.55),transparent 45%)}
+.wv-kdrama .whc{opacity:1!important;z-index:2}
+.wv-kdrama .wfx{z-index:2;opacity:.55}
+.wv-kdrama .wht{z-index:4;max-width:50%}
+.wv-kdrama .wht .wk{color:#ffc9dc;letter-spacing:.3em}
+.wv-kdrama .wht h1{font-size:clamp(46px,5.4vw,72px);letter-spacing:-.01em}
+.wv-kdrama .wht p{color:rgba(240,236,255,.82);max-width:440px}
+.wv-kdrama .wpic{border:6px solid #f6f2e8;border-bottom-width:22px;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.5);aspect-ratio:4/5!important;bottom:auto!important}
+.wv-kdrama .wpic.p3,.wv-kdrama .wpic.p4{display:none}
+.wv-kdrama .wpic.p0{right:5%;top:11%;width:15%;transform:rotate(5deg);z-index:2}
+.wv-kdrama .wpic.p1{right:17%;top:24%;width:13%;transform:rotate(-7deg);z-index:1}
+.wv-kdrama .wpic.p2{right:2.5%;top:50%;width:11%;transform:rotate(-3deg);z-index:3}
+.wv-kdrama .wh:hover .wpic.p0{transform:rotate(3deg) scale(1.04)}
+.wv-kdrama .wchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}
+.wv-kdrama .wchips::-webkit-scrollbar{display:none}
+.wv-kdrama .wchips button{flex:none;background:rgba(255,255,255,.1);border-color:rgba(255,201,220,.35);color:#fdeef5;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.wv-kdrama .wchips button:hover{background:rgba(255,255,255,.22)}
+@media(max-width:760px){
+ .wv-kdrama .wh{background-position:30% 40%!important}
+ .wv-kdrama .wh::before{background:linear-gradient(0deg,rgba(8,12,28,.92) 0%,rgba(8,12,28,.6) 40%,rgba(8,12,28,0) 65%)}
+ .wv-kdrama .wht{max-width:100%}
+ .wv-kdrama .wpic.p0{right:10%;top:15%;width:38%}
+ .wv-kdrama .wpic.p1{right:46%;top:19%;width:31%}
+ .wv-kdrama .wpic.p2{display:none}
+}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
