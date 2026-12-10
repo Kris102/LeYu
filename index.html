@@ -861,6 +861,8 @@ input,textarea,select{font-size:16px!important}
 #cfg{width:min(380px,calc(100vw - 24px));background:rgba(22,20,34,.92)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 50px rgba(0,0,0,.5);z-index:300!important}
 #cfg>.b{text-align:left;justify-content:flex-start;background:transparent;border:0;border-radius:12px;padding:9px 12px;font-size:13.5px}
 #cfg>.b:hover{background:rgba(255,255,255,.08)}
+#cfg #ckd{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;color:rgba(255,255,255,.85)}#cfg #ckd[hidden]{display:none}#cfg #ckd.on{color:#fff;background:transparent}#cfg #ckd:hover{background:rgba(255,255,255,.08)}
+.tg{flex:none;position:relative;width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.16);transition:background .2s}.tg::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}#ckd.on .tg{background:#f3b6cf}#ckd.on .tg::after{transform:translateX(16px);background:#2a1420}
 #cfgx{gap:8px;align-items:center}
 #cfgx #ofw{display:flex;align-items:center;gap:4px;width:100%;font-size:12.5px;color:rgba(255,255,255,.65)}
 #cfgx #ofw #ov{margin-left:auto}
@@ -1650,7 +1652,7 @@ function krRom(text,dash){return String(text).replace(/[가-힣]+/g,w=>{const S=
   out.push(ini+KR_V[x.v]+fin)}return out.join(dash?"-":"")})}
 /* Korean: optional dashes between syllables (han-beon-ui), as they are sung. ⚙ menu, Korean songs only. */
 const KRD=()=>ls_("leyu_krd")=="1";
-function krdUI(){const b=$("#ckd");if(!b)return;const g=song&&lg(song);b.hidden=g!="ko"&&g!="zh";const on=g=="zh"?ZPY():KRD();b.textContent=(g=="zh"?"Pinyin above each character: ":"Split romanization by syllable: ")+(on?"On":"Off");b.classList.toggle("on",on)}
+function krdUI(){const b=$("#ckd");if(!b)return;const g=song&&lg(song);b.hidden=g!="ko"&&g!="zh";const on=g=="zh"?ZPY():KRD();b.innerHTML=`<span>${g=="zh"?"Pinyin":"Split romanization by syllable"}</span><i class="tg"></i>`;b.setAttribute("role","switch");b.setAttribute("aria-checked",on);b.classList.toggle("on",on)}
 /* Chinese: pinyin as ruby above each character. Needs one pinyin syllable per character; lines where they don't line up stay as they were. */
 const ZPY=()=>ls_("leyu_zpy")=="1";
 function zpyRuby(el,r){const H=/[\u4e00-\u9fff]/,tk=r.split(/\s+/).filter(Boolean).flatMap(t=>t.split(/(?<=[a-zA-Züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])'(?=[a-z])/));let n=0;el.querySelectorAll(".w").forEach(w=>n+=[...w.textContent].filter(c=>H.test(c)).length);if(!n||n!=tk.length)return false;
