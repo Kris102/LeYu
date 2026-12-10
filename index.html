@@ -1194,6 +1194,7 @@ body.sync #ly .l{cursor:pointer}body.sync #ly .l:hover{outline:2px solid var(--a
 #xl .xadd{flex:none;width:34px;padding:0;font-size:16px;opacity:.7}#xl .xadd:hover{opacity:1}
 .qmh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:6px 10px 4px}
 .qmc{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:14px}.qmc:hover{background:rgba(255,255,255,.08)}.qmc input{accent-color:#f3b6cf}
+.zpy ruby{ruby-position:over}.zpy rt{font-size:.42em;font-weight:500;color:#f3b6cf;letter-spacing:0;opacity:.9}.zpy{line-height:1.9}
 .hint{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;margin:14px 0 4px;padding:10px 10px 10px 18px;border-radius:16px;font-size:13.5px;color:rgba(255,255,255,.85)}.hk{font-weight:700;color:#fff}.hs{display:inline-flex;align-items:center;gap:8px}.hs i{font-style:normal;width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;background:#f3b6cf;color:#2a1420;font-size:11px;font-weight:700;flex:none}.hintx{margin-left:auto;border:0;background:none;color:rgba(255,255,255,.5);font-size:14px;cursor:pointer;padding:4px 8px}.hintx:hover{color:#fff}.hint[hidden]{display:none!important}@media(max-width:760px){.hint{position:relative;flex-direction:column;align-items:flex-start;padding:12px 40px 12px 16px}.hintx{position:absolute;top:8px;right:6px}}
 .a2bk{display:flex;align-items:center;gap:8px;padding:6px 4px 8px}.a2bk b{font-size:16px}.a2bb{border:0;background:rgba(255,255,255,.08);color:#fff;width:30px;height:30px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}.a2bb:hover{background:rgba(255,255,255,.16)}
 .a2tl select{max-width:150px;padding:5px 8px;font-size:13px}.a2tl i{display:none}
@@ -1367,9 +1368,9 @@ function parse(t){const m=new Map,JA=/[\u3040-\u30ff]/.test(t);for(const ln of t
  return[...m].map(([k,p])=>({t:+k,o:p[0],r:p[1],e:p[2]})).sort((a,b)=>a.t-b.t).map(l=>{if(!l.r&&!JA&&/[\u4e00-\u9fff]/.test(l.o)&&window.pinyinPro)try{l.r=pinyinPro.pinyin(l.o)}catch(e){}return l})}
 function render(){const ly=$("#ly");ly.innerHTML="";cur=-1;if(song&&L===song.lines)wsApply(song);const est=ESTon();if(!L.length){ly.innerHTML='<div class="l on" style="filter:none">'+(song&&song._lf?"Looking for lyrics…":"No synced lyrics found yet. Tap “Lyrics” at the bottom left to search by title, or use ⚙ → Replace lyrics.")+'</div>';return}
  L.forEach((l,i)=>{const d=document.createElement("div");d.className="l";d.dataset.i=i;const m=document.createElement("div"),o=l.o||"",r=KRD()&&/[가-힣]/.test(o)&&song&&lg(song)=="ko"?krRom(o,1):(l.r||""),tr=trOf(l),pt=[];
-  if(VF.vo&&o)pt.push(["o",wd(o,l.w)]);if(VF.vr&&(r||!VF.vo))pt.push(["r",r?rw(o,r,l.w):wd(o,l.w)]);if(VF.vt&&tr){const a=document.createElement("div");a.textContent=tr;pt.push(["t",a])}
+  let zr=false;if(VF.vo&&o){const oe=wd(o,l.w);if(ZPY()&&r&&song&&lg(song)=="zh"&&/[\u4e00-\u9fff]/.test(o))zr=zpyRuby(oe,r);pt.push(["o",oe])}if(VF.vr&&!zr&&(r||!VF.vo))pt.push(["r",r?rw(o,r,l.w):wd(o,l.w)]);if(VF.vt&&tr){const a=document.createElement("div");a.textContent=tr;pt.push(["t",a])}
   if(!pt.length)pt.push(["o",wd(o,l.w)]);const two=pt.length==2&&pt[0][0]=="o"&&pt[1][0]=="t";m.className="m"+(two?" two":"");
-  pt.forEach(([k,el],j)=>{el.className=(j&&!two?"sm ":"")+"c-"+k;m.append(el)});
+  pt.forEach(([k,el],j)=>{el.className=(j&&!two?"sm ":"")+"c-"+k+(k=="o"&&zr?" zpy":"");m.append(el)});
   const b=document.createElement("button");b.className="b lp";b.textContent="↻";b.title="Loop this line";b.onclick=e=>{e.stopPropagation();const a=l.t+off,z=L[i+1]?L[i+1].t+off:a+4;let A2=sn(a),B2=sn(z);if(B2<=A2)B2=z;setLoop(A2,B2)};
   d.append(m,b);d.onclick=e=>{if(syncM){e.stopPropagation();syncSet(l);return}if(!e.target.closest(".w"))seek(l.t+off)};{const K=l.k||(est?wsEst(l,L[i+1]):null);if(K&&!l.k)KE.set(l,K);else KE.delete(l)}if(l.k||KE.has(l)){d.classList.add("kar");d._k=[...m.querySelectorAll(".c-o,.c-r")].map(kz)}ly.append(d)});kL=null}
 
@@ -1605,7 +1606,7 @@ function lsUI(){const s=song,p=$("#lsp");if(!p)return;if(!s){p.hidden=true;retur
   const st=c?c.st:"";e.textContent=lab[st]||"";e.className=st=="word"?"wb":st=="synced"?"sy":"";b.classList.toggle("dim",st=="none")});
  $("#lsov").textContent=(off>0?"+":"")+off.toFixed(1)+" s"}
 /* karaoke: split a lyric row into per-character spans; tick() fills them as each syllable is sung */
-function kz(el){const out=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+function kz(el){const out=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest("rt")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
  ns.forEach(n=>{const f=document.createDocumentFragment();for(const ch of n.data){if(/\s/.test(ch)){f.append(ch);continue}const i=document.createElement("i");i.className="kc";i.textContent=ch;f.append(i);out.push(i)}n.replaceWith(f)});return out}
 let kL=null;
 function kUp(p){const l=L[cur],lk=l&&(l.k||KE.get(l)),e=cur>=0&&lk?document.querySelector('.l[data-i="'+cur+'"]'):null;
@@ -1649,7 +1650,11 @@ function krRom(text,dash){return String(text).replace(/[가-힣]+/g,w=>{const S=
   out.push(ini+KR_V[x.v]+fin)}return out.join(dash?"-":"")})}
 /* Korean: optional dashes between syllables (han-beon-ui), as they are sung. ⚙ menu, Korean songs only. */
 const KRD=()=>ls_("leyu_krd")=="1";
-function krdUI(){const b=$("#ckd");if(!b)return;b.hidden=!song||lg(song)!="ko";b.textContent="Split romanization by syllable: "+(KRD()?"On":"Off");b.classList.toggle("on",KRD())}
+function krdUI(){const b=$("#ckd");if(!b)return;const g=song&&lg(song);b.hidden=g!="ko"&&g!="zh";const on=g=="zh"?ZPY():KRD();b.textContent=(g=="zh"?"Pinyin above each character: ":"Split romanization by syllable: ")+(on?"On":"Off");b.classList.toggle("on",on)}
+/* Chinese: pinyin as ruby above each character. Needs one pinyin syllable per character; lines where they don't line up stay as they were. */
+const ZPY=()=>ls_("leyu_zpy")=="1";
+function zpyRuby(el,r){const H=/[\u4e00-\u9fff]/,tk=r.split(/\s+/).filter(Boolean).flatMap(t=>t.split(/(?<=[a-zA-Züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])'(?=[a-z])/));let n=0;el.querySelectorAll(".w").forEach(w=>n+=[...w.textContent].filter(c=>H.test(c)).length);if(!n||n!=tk.length)return false;
+ let i=0;el.querySelectorAll(".w").forEach(w=>{const t=w.textContent;if(!H.test(t))return;w.dataset.o=w.dataset.o||t;w.textContent="";[...t].forEach(c=>{if(H.test(c)){const rb=document.createElement("ruby");rb.append(c);const rt=document.createElement("rt");rt.textContent=tk[i++];rb.append(rt);w.append(rb)}else w.append(c)})});el.classList.add("zpy");return true}
 function krFill(s){const g=s&&lg(s),F={ko:[/[가-힣]/,krRom],ne:[/[\u0900-\u097f]/,neRom],hi:[/[\u0900-\u097f]/,neRom],bo:[/[\u0f40-\u0fbc]/,boRom]}[g];if(!F)return 0;let n=0;(s.lines||[]).forEach(l=>{if(l&&l.o&&!l.r&&F[0].test(l.o)){l.r=F[1](l.o);l.kr=1;n++}});return n}
 const nonLat=t=>/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(t||"");
 
@@ -2152,7 +2157,7 @@ let pgDrag=0;{const pg=$("#pg"),fr=e=>{const r=pg.getBoundingClientRect();return
  pg.onpointermove=e=>{if(pgDrag)$("#pgf").style.width=fr(e)*100+"%"};
  pg.onpointerup=e=>{if(!pgDrag)return;pgDrag=0;seek(fr(e)*dur())}}
 $("#bk").onclick=()=>has()&&seek(pos()-5);$("#fw").onclick=()=>has()&&seek(pos()+5);
-$("#spr").oninput=e=>spSet(e.target.value);$("#kyr").oninput=e=>keySet(e.target.value);$("#kym").onclick=()=>keySet(KEY-1);$("#kyp").onclick=()=>keySet(KEY+1);$("#kyz").onclick=()=>keySet(0);$("#ckd").onclick=()=>{ls_("leyu_krd",KRD()?"":"1");krdUI();if(song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};$("#spz").onclick=()=>spSet(1);$("#tpx").onclick=()=>$("#tpp").classList.remove("o");$("#tpb").onclick=e=>{e.stopPropagation();$("#tpp").classList.toggle("o");keyUI();spUI()};addEventListener("pointerdown",e=>{if(!e.target.closest("#tpp,#tpb"))$("#tpp").classList.remove("o")});$("#spm").onclick=()=>spSet(rate-.05);$("#spp").onclick=()=>spSet(rate+.05);
+$("#spr").oninput=e=>spSet(e.target.value);$("#kyr").oninput=e=>keySet(e.target.value);$("#kym").onclick=()=>keySet(KEY-1);$("#kyp").onclick=()=>keySet(KEY+1);$("#kyz").onclick=()=>keySet(0);$("#ckd").onclick=()=>{if(song&&lg(song)=="zh")ls_("leyu_zpy",ZPY()?"":"1");else ls_("leyu_krd",KRD()?"":"1");krdUI();if(song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};$("#spz").onclick=()=>spSet(1);$("#tpx").onclick=()=>$("#tpp").classList.remove("o");$("#tpb").onclick=e=>{e.stopPropagation();$("#tpp").classList.toggle("o");keyUI();spUI()};addEventListener("pointerdown",e=>{if(!e.target.closest("#tpp,#tpb"))$("#tpp").classList.remove("o")});$("#spm").onclick=()=>spSet(rate-.05);$("#spp").onclick=()=>spSet(rate+.05);
 
 /* phones: tuck the less-used top-bar controls into the ⋯ menu */
 {const box=$("#cfgx"),row=(t,...k)=>{const d=document.createElement("div");d.className="cfr";const l=document.createElement("span");l.className="cfl";l.textContent=t;const c=document.createElement("div");c.className="cfc";k.forEach(x=>c.append(x));d.append(l,c);box.append(d);return c};
@@ -2620,7 +2625,7 @@ addEventListener("pointerdown",e=>{const m=$("#lsm");if(m&&e.target.closest&&!e.
    Songs → users/{uid}/songs/{id} as JSON (audio files stay on each device, small covers go along);
    playlists, recent searches and view settings → users/{uid}/meta/prefs. Newest change wins. ===== */
 const FBC={apiKey:"AIzaSyCP5Su1rSJ6aUpIuSW776W34YGEoLmjDI8",authDomain:"leyu-ff702.firebaseapp.com",projectId:"leyu-ff702",storageBucket:"leyu-ff702.firebasestorage.app",messagingSenderId:"352853395098",appId:"1:352853395098:web:7c06467bf9d077b4390123",measurementId:"G-EK5XWSYPNV"}; /* Firebase web config (public by design; access is limited by the Firestore rules) */
-const FBV="12.0.0",SYK=["leyu_pl","leyu_rs","leyu_rc","leyu_vf","leyu_xl","leyu_bg","leyu_onb","leyu_tst","leyu_sc","leyu_fs","leyu_ws","leyu_est","leyu_vp","leyu_wb","leyu_wbo","leyu_pm","leyu_lvf","leyu_xh","leyu_xhoff","leyu_xhon","leyu_name","leyu_tl","leyu_h1","leyu_h2","leyu_krd"];
+const FBV="12.0.0",SYK=["leyu_pl","leyu_rs","leyu_rc","leyu_vf","leyu_xl","leyu_bg","leyu_onb","leyu_tst","leyu_sc","leyu_fs","leyu_ws","leyu_est","leyu_vp","leyu_wb","leyu_wbo","leyu_pm","leyu_lvf","leyu_xh","leyu_xhoff","leyu_xhon","leyu_name","leyu_tl","leyu_h1","leyu_h2","leyu_krd","leyu_zpy"];
 let FB=null,fbQ=new Map,fbT=0,fbPull=0,fbSeen=0,fbLast=0,fbBusy=0,fbErr="",fbOff=[];
 async function fbInit(){if(FB||!FBC||FILE)return FB;const u=m=>import("https://www.gstatic.com/firebasejs/"+FBV+"/firebase-"+m+".js");
  const[A,Au,F]=await Promise.all([u("app"),u("auth"),u("firestore")]);const app=A.initializeApp(FBC);
