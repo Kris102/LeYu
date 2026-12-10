@@ -936,6 +936,8 @@ input,textarea,select{font-size:16px!important}
 #wdv .wdn{font-size:13px;color:rgba(255,255,255,.75);border-left:2px solid rgba(251,191,36,.5);padding-left:8px}
 #wdv .wdln{font-size:13px;color:rgba(255,255,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #wdv .wdso{font-size:12px;color:rgba(255,255,255,.4)}
+.wdcxw{display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(255,255,255,.06);padding-top:10px}.wdmore{align-self:flex-start;border:0;background:none;color:#f3b6cf;font:inherit;font-size:12.5px;font-weight:600;padding:2px 0;cursor:pointer}.wdcx{display:flex;flex-direction:column;gap:10px}.wdcxi{display:flex;flex-direction:column;gap:5px}.wdcxe{font-size:12.5px;color:rgba(255,255,255,.5);padding:0 10px}.wdcxs{display:flex;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.4);padding:0 4px}.wdcxs .wdab{margin-left:auto}.psv.add{border-style:dashed}
+.fcal{margin-top:14px;display:flex;flex-direction:column;gap:12px;max-width:560px}.fcalh{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4)}.fcali{display:flex;flex-direction:column;gap:3px}.fcali .fcl{font-size:15px}.fcals{font-size:12px;color:rgba(255,255,255,.4)}
 #wdv mark{background:rgba(251,191,36,.25);color:#fde68a;border-radius:4px;padding:0 2px}
 #wdv .wdr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 #wdv .wdsb{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
@@ -1860,14 +1862,24 @@ function wbS(a){ls_("leyu_wb",JSON.stringify(a.slice(-800)));wbCount()}
 function wbCount(){const a=wbG(),d=wbDue(a).length;document.querySelectorAll(".wbn").forEach(e=>{e.textContent=d||"";e.hidden=!d});const c=$("#wbl");if(c)c.textContent=a.length?"Words · "+a.length:"Words"}
 function cpBtn(get){const b=document.createElement("button");b.className="psv pcp";b.title="Copy word";b.setAttribute("aria-label","Copy word");const I='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';b.innerHTML=I;
  b.onclick=async e=>{e.stopPropagation();const t=String(get()||"").trim();if(!t)return;try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';setTimeout(()=>{b.innerHTML=I},1400)};return b}
+/* A saved word can hold the line it was heard in from several songs: the first is on the word itself (line, lr, le, lt, song, artist, lrclib, cover), the rest in ex[] */
+const CXF=["line","lr","le","lt","song","artist","lrclib","cover"];
+const wbCtx=y=>[Object.fromEntries(CXF.map(k=>[k,y[k]])),...(y.ex||[])].filter(c=>c.line||c.song);
+const cxKey=c=>c.lrclib?"l"+c.lrclib:"s"+(c.song||"");
+function cxNow(l){const s=song||{};l=l||{};return{line:l.o||"",lr:l.r||"",le:l.e||"",lt:l.t||0,song:s.title||"",artist:s.artist||"",lrclib:s.lrclib||null,cover:s.cover||""}}
+function wbCtxDel(y,key){const C=wbCtx(y),k=C.findIndex(c=>cxKey(c)==key);if(k<0)return;C.splice(k,1);const[f,...r]=C;CXF.forEach(q=>y[q]=f?f[q]:(q=="lt"?0:q=="lrclib"?null:""));y.ex=r;if(!y.ex.length)delete y.ex}
 function wbBtn(get){const b=document.createElement("button");b.className="psv";b.setAttribute("aria-label","Save word");
  const hit=(y,x)=>y.id==x.lang+"_"+x.w||(y.lang==x.lang&&y.rd&&y.rd==x.w);
- const sync=()=>{const x=get(),on=wbG().some(y=>hit(y,x));b.classList.toggle("on",on);b.innerHTML=on?'<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Saved</span>':'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Save</span>'};
+ const here=y=>!song||!wbCtx(y).length||wbCtx(y).some(c=>cxKey(c)==cxKey(cxNow()));
+ const sync=()=>{const x=get(),y=wbG().find(z=>hit(z,x)),on=!!y&&here(y);b.classList.toggle("on",on);b.classList.toggle("add",!!y&&!on);if(y&&!on){b.innerHTML='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Add this song</span>';b.title="“"+y.w+"” is saved from "+wbCtx(y).map(c=>c.song).filter(Boolean).join(", ")+". Add this song’s line to it too.";return}b.title="";b.innerHTML=on?'<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Saved</span>':'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Save</span>'};
  b.onclick=e=>{e.stopPropagation();const x=get(),a=wbG(),i=a.findIndex(y=>hit(y,x));
   if(i<0){const rm=/^R[oō]maji transcription of\s*(\S+)/i.exec(x.gl||"");if(rm){x.rd=x.w;x.w=rm[1].replace(/[.,;]$/,"");x.gl="";const nid=x.lang+"_"+x.w;if(a.some(y=>y.id==nid)){wToast("Already in Words");return}
    (async()=>{let g="";try{const res=await dLook(x.lang,x.w);const it=res&&res.items&&res.items[0];g=it&&it.defs&&it.defs[0]?String(it.defs[0][1]||""):""}catch(e){}if(!g)try{g=(await gt(x.w,HLM[x.lang]||"auto")).tr||""}catch(e){}const A=wbG(),y=A.find(z=>z.id==nid);if(y&&g&&!y.gl){y.gl=g.slice(0,160);wbS(A)}})()}}
   const id2=x.lang+"_"+x.w;
-  if(i>=0){wbX(a[i].id,1);a.splice(i,1)}else{wbX(id2,0);const s=song||{},l=x.l||{};a.push({id:id2,w:x.w,rd:x.rd||"",gl:x.gl||"",lang:x.lang||"",line:l.o||"",lr:l.r||"",le:l.e||"",lt:l.t||0,song:s.title||"",artist:s.artist||"",lrclib:s.lrclib||null,cover:s.cover||"",t:Date.now(),b:0,due:0});track("word_save",{lang:x.lang||""})}
+  if(i>=0){const y=a[i],C=wbCtx(y),cx=cxNow(x.l);
+   if(song&&C.length&&!C.some(c=>cxKey(c)==cxKey(cx))){(y.ex=y.ex||[]).push(cx);wbS(a);sync();track("word_save_more",{lang:y.lang||""});wToast("“"+y.w+"” is now saved from "+(C.length+1)+" songs");return}
+   if(song&&C.length>1){wbCtxDel(y,cxKey(cx));wbS(a);sync();wToast("Removed this song. “"+y.w+"” is still saved from "+(C.length-1)+(C.length-1>1?" songs":" song"));return}
+   wbX(y.id,1);a.splice(i,1)}else{wbX(id2,0);const l=x.l||{};a.push({id:id2,w:x.w,rd:x.rd||"",gl:x.gl||"",lang:x.lang||"",...cxNow(l),t:Date.now(),b:0,due:0});track("word_save",{lang:x.lang||""})}
   wbS(a);sync();if(i<0)wToast("Saved to Words")};sync();return b}
 function wbGloss(){const p=$("#pop"),li=p.querySelector("ol li");if(li){const c=li.cloneNode(true);c.querySelectorAll(".pp").forEach(e=>e.remove());return c.textContent.trim().slice(0,160)}const m=[...p.querySelectorAll(".pm")].map(e=>e.textContent).find(t=>t&&!/^Looking up/.test(t));return(m||"").slice(0,160)}
 function wbMark(el,line,w){el.textContent="";const i=w?line.indexOf(w):-1;if(i<0){el.textContent=line;return}el.append(line.slice(0,i));const m=document.createElement("mark");m.textContent=w;el.append(m,line.slice(i+w.length))}
@@ -1925,7 +1937,7 @@ const WD={lg:"all",st:"all",q:"",so:"new",mode:"list",undo:null,cur:null,shown:0
 function wdFilt(a){const q=WD.q.trim().toLowerCase(),now=Date.now(),end=wdEnd();
  return a.filter(x=>{if(WD.lg!="all"&&wdLg(x)!=WD.lg)return false;const c=x.c.f;
   if(WD.st=="new"&&c.st!=0)return false;if(WD.st=="lrn"&&!(c.st==1||c.st==3))return false;if(WD.st=="due"&&!(c.st!=0&&c.due<=end))return false;if(WD.st=="mat"&&!(c.st==2&&c.ivl>=21))return false;if(WD.st=="hard"&&!((c.lap||0)>=2||(c.st!=0&&(c.ef||EF0)<2.1)))return false;
-  if(q&&![x.w,x.rd,x.gl,x.nt,x.line,x.song,x.artist].some(v=>String(v||"").toLowerCase().includes(q)))return false;return true})}
+  if(q&&![x.w,x.rd,x.gl,x.nt,...wbCtx(x).flatMap(c=>[c.line,c.song,c.artist])].some(v=>String(v||"").toLowerCase().includes(q)))return false;return true})}
 function wdSort(a){const s=WD.so,k={new:(p,q)=>(q.t||0)-(p.t||0),old:(p,q)=>(p.t||0)-(q.t||0),az:(p,q)=>String(p.rd||p.w).localeCompare(String(q.rd||q.w)),due:(p,q)=>(p.c.f.st==0?9e15:p.c.f.due)-(q.c.f.st==0?9e15:q.c.f.due),hard:(p,q)=>((q.c.f.lap||0)-(p.c.f.lap||0))||((p.c.f.ef||EF0)-(q.c.f.ef||EF0))}[s];return a.sort(k)}
 const wdStatus=c=>{const now=Date.now();if(c.st==0)return["New","n"];if(c.st==1||c.st==3)return[c.st==3?"Relearning":"Learning","l"];if(c.due<=wdEnd())return["Due","d"];return["In "+fmtI(c.due-now),c.ivl>=21?"m":"y"]};
 const mkE=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -1966,6 +1978,10 @@ function wdRow(x,L2){const r=mkE("div","wdi");
  if(x.nt)m.append(mkE("div","wdn",x.nt));
  if(x.line){const l=mkE("div","wdln");wbMark(l,x.line,x.w);m.append(l)}
  if(x.song)m.append(mkE("div","wdso",[x.song,x.artist].filter(Boolean).join(" · ")));
+ const XC=wbCtx(x).slice(1);if(XC.length){const mb=mkE("button","wdmore","+ "+XC.length+" more song"+(XC.length>1?"s":"")),lst=mkE("div","wdcx");lst.hidden=true;
+  XC.forEach(c=>{const d=mkE("div","wdcxi"),l=mkE("div","wdln");wbMark(l,c.line||"",x.w);d.append(l);if(c.le)d.append(mkE("div","wdcxe",c.le));const so=mkE("div","wdcxs");if(c.cover){const im=mkE("i","wdcv");im.style.backgroundImage=`url("${c.cover}")`;so.append(im)}so.append([c.song,c.artist].filter(Boolean).join(" · "));
+   if(c.lrclib){const pb=mkE("button","wdab");pb.innerHTML=ICO.play;pb.title="Hear it in this song";pb.setAttribute("aria-label",pb.title);pb.onclick=e=>{e.stopPropagation();wbPlay({...x,...c})};so.append(pb)}d.append(so);lst.append(d)});
+  mb.onclick=e=>{e.stopPropagation();lst.hidden=!lst.hidden;mb.textContent=lst.hidden?"+ "+XC.length+" more song"+(XC.length>1?"s":""):"Hide other songs"};r._cx=[mb,lst]}
  const [sl,sc]=wdStatus(x.c.f),sb=mkE("span","wdsb s"+sc,sl);
  const ac=mkE("div","wda");
  const btn=(ic,t,f)=>{const b=mkE("button","wdab");b.innerHTML=ic;b.title=t;b.setAttribute("aria-label",t);b.onclick=e=>{e.stopPropagation();f()};ac.append(b);return b};
@@ -1975,7 +1991,7 @@ function wdRow(x,L2){const r=mkE("div","wdi");
  btn(ICO.del,"Delete",()=>wdDel(x,L2)).classList.add("dl");
  const hd=mkE("div","wdhd");hd.append(w,sb);
  const ft=mkE("div","wdft"),so=m.querySelector(".wdso");if(so){if(x.cover){const im=mkE("i","wdcv");im.style.backgroundImage=`url("${x.cover}")`;so.prepend(im)}ft.append(so)}else ft.append(mkE("span","sp"));ft.append(ac);
- r.append(hd,m,ft);return r}
+ r.append(hd,m,ft);if(r._cx){const w2=mkE("div","wdcxw");w2.append(...r._cx);r.append(w2)}return r}
 function wdEditRow(x,L2){const f=mkE("form","wdi wdei");
  const fld=(lab,k,ph,area)=>{const d=mkE("label","wdf");d.append(mkE("span","",lab));const i=mkE(area?"textarea":"input","b");i.name=k;i.value=x[k]||"";i.placeholder=ph||"";if(area)i.rows=2;d.append(i);return d};
  const g=mkE("div","wdeg");g.append(fld("Word","w"),fld("Reading","rd","pinyin / kana / romanization"),fld("Meaning","gl","What it means",1),fld("Note","nt","Your own note, example or memory hook",1));f.append(g);
@@ -2031,7 +2047,7 @@ function wdCard(){const V=$("#wdv");V.innerHTML="";V.className="rv";const o=wdO(
   e.innerHTML="<b>Congratulations! You’ve finished for now.</b>";e.append(mkE("span","",nx?"Next card is due in "+fmtI(nx-Date.now())+".":"Save more words from the lyrics to keep going."));
   const ct=wdCt();if(cn.nAll&&ct.n>=o.nd)e.append(mkE("span","",cn.nAll+" new cards are waiting. You can raise today’s limit in options."));
   const b=mkE("button","b on","Back to words");b.onclick=wdQuit;e.append(b);V.append(e);return}
- const {x,k}=p,c=x.c[k],rev=k=="r";
+ const {x:x0,k}=p,c=x0.c[k],rev=k=="r",CX=wbCtx(x0),ci=CX.length>1?(x0.seen||0)%CX.length:0,x=CX.length>1?{...x0,...CX[ci]}:x0;
  const card=mkE("div","fc2"+(rev?" rv2":""));const ty=mkE("div","fcty",(rev?"Meaning → word":"Word → meaning")+" · "+wdStatus(c)[0]);card.append(ty);
  const front=mkE("div","fcf");
  if(!rev){front.append(mkE("div","fcw",x.w));if(x.line){const l=mkE("div","fcl");wbMark(l,x.line,x.w);front.append(l)}}
@@ -2044,6 +2060,7 @@ function wdCard(){const V=$("#wdv");V.innerHTML="";V.className="rv";const o=wdO(
  if(!rev)back.append(mkE("div","fcg2",x.gl||"(no meaning saved)"));
  if(x.nt)back.append(mkE("div","fcn",x.nt));
  if(x.le)back.append(mkE("div","fct","“"+x.le+"”"));
+ if(CX.length>1){const al=mkE("div","fcal");al.append(mkE("div","fcalh","Also in"));CX.forEach((q,j)=>{if(j==ci)return;const d=mkE("div","fcali"),l=mkE("div","fcl");wbMark(l,q.line||"",x.w);d.append(l);if(q.le)d.append(mkE("div","fct","“"+q.le+"”"));d.append(mkE("div","fcals",[q.song,q.artist].filter(Boolean).join(" · ")));al.append(d)});back.append(al)}
  const tools=mkE("div","fctl");const tb=(ic,t,f)=>{const b=mkE("button","b");b.innerHTML=ic+"<span>"+t+"</span>";b.onclick=f;tools.append(b)};
  tb(ICO.spk,"Pronounce",()=>wdSay(x));if(x.lrclib)tb(ICO.play,"Hear it in the song",()=>wbPlay(x));tb(ICO.ed,"Edit",()=>wdQEdit(x));back.append(tools);
  if(x.song)back.append(mkE("div","fcs",[x.song,x.artist].filter(Boolean).join(" · ")));
