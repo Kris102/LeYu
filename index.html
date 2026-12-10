@@ -1583,7 +1583,7 @@ async function openSong(s,quiet){ens();song=s;apSong=quiet?null:s;if(!quiet){tra
  render();ui();if(!quiet)go("p");enrich(s);lsUI();lsAuto(s);wTheme();if(!quiet)lastKeep(s)}
 
 /* ===== Lyrics sources: LyricsPlus (Apple Music / QQ Music / Musixmatch / Spotify, often word-by-word) and LRCLIB. Automatic upgrades to word-by-word. ===== */
-const LPB=["https://lyricsplus.binimum.org","https://lyricsplus.atomix.one","https://lyricsplus-seven.vercel.app","https://lyrics-plus-backend.vercel.app"],LSC=new Map;
+const LPB=["https://lyricsplus.binimum.org"],LSC=new Map;
 const CRED=/^(作词|作曲|编曲|制作人|作詞|編曲|词|曲|监制|監製|混音|录音|錄音|和声|和聲|吉他|贝斯|貝斯|鼓|钢琴|鋼琴|弦乐|弦樂|出品|发行|發行|OP|SP)\s*[:：︰]|(producer|arrange|engineer|studio|mix|master|recording|vocal|composer|lyricist|strings|piano|drums|guitar|bass|publisher)[^:：︰]{0,30}[:：︰]/i;
 const tmo=(u,ms=15000,o)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),ms);return fetch(u,{...(o||{}),signal:c.signal}).finally(()=>clearTimeout(t))};
 function lpLines(j){const out=[],JA=(j.lyrics||[]).some(x=>/[぀-ヿ]/.test(x.text||""));
