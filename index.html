@@ -1435,8 +1435,8 @@ $("#ly").onclick=e=>{const w=e.target.closest(".w");if(!w){pop.style.display="no
  if(m&&m[2]){mk("psx","In this song");mk("pm",m[2])}
  const box=mk("pdx");mk("pm pld","Looking up the meaning",box);if(trOf(l))mk("pl","“"+trOf(l)+"”");if(l.n)mk("pn",l.n);const foot=mk("pf");
  const r=w.getBoundingClientRect(),place=()=>{pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pop.offsetWidth-8))+"px";pop.style.top=Math.max(8,Math.min(r.bottom+8,innerHeight-pop.offsetHeight-8))+"px"};pop.style.display="block";place();
- if(GMK()&&Date.now()>=gmStop){const ab=document.createElement("div");ab.className="pai";pop.insertBefore(ab,box);mk("psx","In this line · Gemini",ab);mk("pm pld","Thinking…",ab);const s0=song;
-  aiWord(q,l,g,s0).then(x=>{if(!ab.isConnected)return;ab.innerHTML="";mk("psx","In this line · Gemini",ab);mk("pm",x.meaning,ab);if(x.base&&x.base!=q)mk("pn","Dictionary form: "+x.base,ab);if(x.note)mk("pn",x.note,ab);if(x.reading&&!rd.textContent)rd.textContent=x.reading;place()}).catch(()=>{ab.remove();place()})}
+ if(GMK()&&Date.now()>=gmStop){const ab=document.createElement("div");ab.className="pai";pop.insertBefore(ab,box);mk("psx","In this line · "+AIN(),ab);mk("pm pld","Thinking…",ab);const s0=song;
+  aiWord(q,l,g,s0).then(x=>{if(!ab.isConnected)return;ab.innerHTML="";mk("psx","In this line · "+AIN(),ab);mk("pm",x.meaning,ab);if(x.base&&x.base!=q)mk("pn","Dictionary form: "+x.base,ab);if(x.note)mk("pn",x.note,ab);if(x.reading&&!rd.textContent)rd.textContent=x.reading;place()}).catch(()=>{ab.remove();place()})}
  const goo=()=>gt(q,HLM[g||lg(song)]||"auto").then(x=>{box.innerHTML="";mk("pm",x.tr||"No result",box);if(x.bd)mk("pn",x.bd,box);place()}).catch(()=>{box.innerHTML="";mk("pm","Lookup needs internet.",box);place()});
  if(!g){goo();return}
  dLook(g,tail).then(res=>{if(!res){goo();return}trackWord(g,res);box.innerHTML="";if(!m){hd.textContent=res.m;rd.textContent=res.items[0]&&res.items[0].hw==res.m?res.items[0].rd:""}
@@ -1639,11 +1639,13 @@ function krFill(s){const g=s&&lg(s),F={ko:[/[가-힣]/,krRom],ne:[/[\u0900-\u097
 const nonLat=t=>/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(t||"");
 
 /* ===== Optional AI (Gemini, bring your own key). The key stays in this browser: it is not synced and not in the site. Without a key, or once the free limit is hit, LeYu uses Google Translate as before. ===== */
-const GMK=()=>ls_("leyu_gem"),GMM=["gemini-flash-latest","gemini-2.5-flash"],GML=["gemini-flash-lite-latest","gemini-2.5-flash-lite","gemini-flash-latest"];let gmStop=0,gmSaid=0;
+const AIP=()=>{const c=ls_("leyu_cl"),g=ls_("leyu_gem"),p=ls_("leyu_aip");return p=="gemini"&&g?"gemini":p=="claude"&&c?"claude":c?"claude":g?"gemini":""};
+const AIN=()=>({claude:"Claude",gemini:"Gemini"})[AIP()]||"AI";
+const GMK=()=>AIP(),GMM=["gemini-flash-latest","gemini-2.5-flash"],GML=["gemini-flash-lite-latest","gemini-2.5-flash-lite","gemini-flash-latest"];let gmStop=0,gmSaid=0;
 const LGE={zh:"Chinese",ja:"Japanese",ko:"Korean",bo:"Tibetan",hi:"Hindi",ne:"Nepali",tl:"Tagalog",vi:"Vietnamese",th:"Thai"};
 const tlName=t=>{try{return new Intl.DisplayNames(["en"],{type:"language"}).of(t)}catch(e){return t}};
 const ROM={zh:"Hanyu Pinyin with tone marks, one space between words",ja:"Hepburn romaji with spaces between words (particles は=wa, へ=e, を=o; long vowels as ou/uu, no macrons)",ko:"Revised Romanization, spaced like the Hangul",bo:"a simple phonetic reading of how it is sung in Lhasa/Amdo Tibetan, easy for English speakers (not Wylie transliteration)",th:"a simple phonetic reading easy for English speakers, spaces between words, no tone marks",hi:"a simple phonetic reading easy for English speakers (e.g. 'tum hi ho'), no diacritics",ne:"a simple phonetic reading easy for English speakers (e.g. 'timro maya'), no diacritics"};
-async function gem(prompt,MS=GMM){const k=GMK();if(!k)throw new Error("off");if(Date.now()<gmStop)throw new Error("limit");let last=new Error("No Gemini model available");
+async function gem(prompt,MS=GMM){if(!AIP())throw new Error("off");if(Date.now()<gmStop)throw new Error("limit");if(AIP()=="claude")return cla(prompt,MS===GML);const k=ls_("leyu_gem");let last=new Error("No Gemini model available");
  for(const m of MS){let r;try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:.2,responseMimeType:"application/json"}})})}catch(e){throw new Error("offline")}
   const j=await r.json().catch(()=>({})),msg=(j.error&&j.error.message)||"HTTP "+r.status;
   if(r.status==404){last=new Error(msg);continue}
@@ -1652,6 +1654,16 @@ async function gem(prompt,MS=GMM){const k=GMK();if(!k)throw new Error("off");if(
   if(!r.ok)throw new Error(msg);
   const t=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||"").join("");
   try{return JSON.parse(t.replace(/^```(json)?|```$/g,""))}catch(e){throw new Error("Gemini sent an unreadable answer")}}throw last}
+/* Claude Haiku: called straight from the browser with the user's own key */
+async function cla(prompt,word){const k=ls_("leyu_cl");let r;
+ try{r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2026-10-21","anthropic-dangerous-direct-browser-access":"true"},
+  body:JSON.stringify({model:"claude-haiku-5-5",max_tokens:word?800:12000,thinking:{type:"disabled"},messages:[{role:"user",content:prompt}]})})}catch(e){throw new Error("offline")}
+ const j=await r.json().catch(()=>({})),msg=(j.error&&j.error.message)||"HTTP "+r.status;
+ if(r.status==401||r.status==403)throw new Error("badkey");
+ if(r.status==429||r.status==529||/credit balance/i.test(msg)){gmStop=Date.now()+(/credit/i.test(msg)?60:5)*60e3;if(!gmSaid++)wToast(/credit/i.test(msg)?"Your Claude credit has run out, so LeYu is using Google Translate.":"Claude is busy right now, so LeYu is using Google Translate for a few minutes.");throw new Error("limit")}
+ if(!r.ok)throw new Error(msg);if(j.stop_reason=="refusal")throw new Error("Claude declined this one");
+ const t=(j.content||[]).filter(b=>b.type=="text").map(b=>b.text).join(""),a=t.indexOf("{"),b=t.lastIndexOf("}");
+ try{return JSON.parse(t.slice(a,b+1))}catch(e){throw new Error("Claude sent an unreadable answer")}}
 /* Translate (and romanize) a whole song at once, so lines are read in context */
 async function aiSong(s,TL){const g=lg(s),lang=LGE[g]||"the song's language",rom=ROM[g],ls=(s.lines||[]).filter(l=>l.o&&l.o.trim()),U=[...new Set(ls.map(l=>l.o.trim()))];if(!U.length)return 0;
  const out={};for(let i=0;i<U.length;i+=60){const part=U.slice(i,i+60);
@@ -1664,7 +1676,7 @@ ${i?"(This continues an earlier part of the same song.)\n":""}Lines:
 ${part.map((x,k)=>(k+1)+". "+x).join("\n")}`;
   const j=await gem(pr);(j.lines||[]).forEach(x=>{const o=part[(+x.i||0)-1];if(o&&x.t)out[o]={t:String(x.t).trim(),r:String(x.r||"").trim()}})}
  let n=0;ls.forEach(l=>{const x=out[l.o.trim()];if(!x)return;n++;if(TL=="en")l.e=x.t;else(l.tx=l.tx||{})[TL]=x.t;if(x.r&&rom&&!(Array.isArray(l.w)&&l.w.length)&&x.r.toLowerCase()!=l.o.toLowerCase())l.r=x.r});
- if(n<ls.length*.6)throw new Error("Gemini skipped too many lines");ls.forEach(l=>(l.ai=l.ai||{})[TL]=1);return n}
+ if(n<ls.length*.6)throw new Error(AIN()+" skipped too many lines");ls.forEach(l=>(l.ai=l.ai||{})[TL]=1);return n}
 const aiWC=new Map;
 async function aiWord(q,l,g,s){const TL=TLG(),k=[q,l.o,TL].join("|");if(aiWC.has(k))return aiWC.get(k);const lang=LGE[g]||LGE[lg(s)]||"the song's language";
  const p=gem(`Explain one word from a ${lang} song lyric to a learner, in ${tlName(TL)}.
@@ -1673,12 +1685,13 @@ Word: ${q}
 Song: "${(s&&s.title)||""}"
 Return only JSON: {"reading":"${ROM[g]?"romanization of the word ("+ROM[g].split(",")[0]+")":"\"\""}","base":"dictionary form if different, else \\"\\"","meaning":"what the word means in THIS line, a few words","note":"one short sentence on the grammar or usage here (conjugation, particle, honorific, slang, etc.)"}`,GML).then(x=>x&&x.meaning?x:Promise.reject(new Error("empty")));
  aiWC.set(k,p);p.catch(()=>aiWC.delete(k));return p}
-function gemSet(){const v=prompt("Gemini API key (free): gives better translations, romanization and word notes.\n\nGet one at aistudio.google.com → Get API key → Create API key. Leave billing off and it stays free; when the free limit runs out LeYu goes back to Google Translate.\n\nThe key is saved only in this browser. Leave empty to remove.",GMK());if(v==null)return;
- ls_("leyu_gem",v.trim());gmStop=0;gmSaid=0;accUI&&accUI();if(!v.trim()){wToast("Gemini key removed");return}
- gem('Reply with {"ok":true}').then(()=>{wToast("Gemini is on");if(song)enrich(song)}).catch(e=>wToast(e.message=="badkey"?"That Gemini key isn’t valid. Check it and try again.":e.message=="limit"?"Gemini key saved. The free limit is used up for now.":"Gemini key saved, but Gemini didn’t answer: "+e.message))}
+function aiKeySet(kind){const C=kind=="claude",K=C?"leyu_cl":"leyu_gem",N=C?"Claude":"Gemini";
+ const v=prompt(C?"Claude API key: fast, high-quality translations, romanization and word notes, using Claude Haiku (a song costs about a tenth of a cent).\n\nGet one at console.anthropic.com → API keys. Buy a small amount of credit and leave auto-reload off: when it runs out, LeYu goes back to Google Translate.\n\nThe key is saved only in this browser. Leave empty to remove.":"Gemini API key (free): better translations, romanization and word notes.\n\nGet one at aistudio.google.com → Get API key → Create API key. Leave billing off and it stays free; when the free limit runs out LeYu goes back to Google Translate.\n\nThe key is saved only in this browser. Leave empty to remove.",ls_(K));if(v==null)return;
+ ls_(K,v.trim());if(v.trim())ls_("leyu_aip",kind);gmStop=0;gmSaid=0;accUI&&accUI();if(!v.trim()){wToast(N+" key removed");return}
+ gem('Reply with only this JSON: {"ok":true}',GML).then(()=>{wToast(N+" is on");if(song)enrich(song)}).catch(e=>wToast(e.message=="badkey"?"That "+N+" key isn’t valid. Check it and try again.":e.message=="limit"?N+" key saved, but it can’t be used right now (limit or credit).":N+" key saved, but "+N+" didn’t answer: "+e.message))}
 async function enrich(s){if(krFill(s)&&s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y;if(!s._tmp)idb("put",s)}const id=++en,hl=HLM[lg(s)]||"auto",TL=TLG(),tx=TL!="en"&&!tlSame(s);
  const aiTodo=GMK()&&(s.lines||[]).some(l=>l.o&&l.o.trim()&&!(l.ai&&l.ai[TL]));
- if(aiTodo&&Date.now()>=gmStop){await new Promise(r=>setTimeout(r,1200));if(id!=en)return;const st=$("#st");st.textContent="Translating with Gemini…";let ok=0;try{ok=await aiSong(s,TL)}catch(e){if(e.message=="badkey")wToast("Your Gemini key isn’t working, so LeYu is using Google Translate. Update it in the profile menu.");else if(e.message!="limit"&&e.message!="off")console.warn("Gemini:",e.message)}
+ if(aiTodo&&Date.now()>=gmStop){await new Promise(r=>setTimeout(r,1200));if(id!=en)return;const st=$("#st");st.textContent="Translating with "+AIN()+"…";let ok=0;try{ok=await aiSong(s,TL)}catch(e){if(e.message=="badkey")wToast("Your "+AIN()+" key isn’t working, so LeYu is using Google Translate. Update it in the profile menu.");else if(e.message!="limit"&&e.message!="off")console.warn(AIN()+":",e.message)}
   if(id!=en)return;st.textContent="";if(ok){if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}if(!s._tmp)idb("put",s);return}}
  else if(GMK()&&!aiTodo)return;
  const need=(s.lines||[]).filter(l=>l.o&&(!l.x&&(!l.e||!l.r)||l.x&&!l.r&&nonLat(l.o)&&!l.xr||tx&&!(l.tx&&l.tx[TL])));if(!need.length)return;const st=$("#st"),keep=()=>{if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};let n=0;
@@ -2968,7 +2981,9 @@ function acMore(m,mk){const S=stG(),cl=()=>$("#accm").style.display="none";
   const inp=w.querySelector("input");inp.value=myName();const save=()=>{const v=inp.value.trim().slice(0,40);ls_("leyu_name",v);if(fbU&&FB&&v)try{FB.Au.updateProfile(fbU,{displayName:v}).catch(()=>{});FB.F.setDoc(fbRef(),{name:v},{merge:true}).catch(()=>{})}catch(e){}accUI()};
   w.querySelector("button").onclick=e=>{e.stopPropagation();save()};inp.onkeydown=e=>{if(e.key=="Enter")save();if(e.key=="Escape")accUI()};w.onclick=e=>e.stopPropagation();nb.replaceWith(w);inp.focus();inp.select()}}
  it(A2I.key,"YouTube API key",()=>$("#dkey").onclick(),ytKey()?"Set":"Optional").title="Optional: lets LeYu find each song’s video automatically";
- it(A2I.pz,"Gemini AI key",()=>gemSet(),GMK()?"On":"Free").title="Optional: better translations, romanization and word notes, using your own free Gemini key";
+ it(A2I.pz,"Claude AI key",()=>aiKeySet("claude"),AIP()=="claude"?"On":ls_("leyu_cl")?"Set":"Optional").title="Optional: fast, high-quality translations, romanization and word notes with Claude Haiku, using your own key";
+ it(A2I.pz,"Gemini AI key",()=>aiKeySet("gemini"),AIP()=="gemini"?"On":ls_("leyu_gem")?"Set":"Free").title="Optional: better translations, romanization and word notes, using your own free Gemini key";
+ if(ls_("leyu_cl")&&ls_("leyu_gem")){const r=mk("label","a2tg a2tl");r.innerHTML='<span>Use AI from</span><select class="b"><option value="claude">Claude</option><option value="gemini">Gemini</option></select>';const se=r.querySelector("select");se.value=AIP();se.onchange=()=>{ls_("leyu_aip",se.value);gmStop=0;gmSaid=0;wToast("Using "+AIN())};se.onclick=e=>e.stopPropagation()}
  it(A2I.fb,"Feedback & Support",()=>fbkShow());
  it(A2I.pv,"Privacy",()=>privacy());
  if(ls_("leyu_dev")=="1")it(A2I.sync,"Export timing fixes",()=>fxExport(),"Creator");
