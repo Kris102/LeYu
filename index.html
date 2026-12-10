@@ -877,7 +877,7 @@ input,textarea,select{font-size:16px!important}
 #pop .psv{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:#fff;font:600 12.5px/1 inherit;cursor:pointer}
 #pop .psv:hover{background:rgba(255,255,255,.16)}
 #pop .psv.on{background:#fbbf24;border-color:#fbbf24;color:#1a1300}
-#pop .pw{padding-right:124px}.pbx{position:absolute;top:12px;right:12px;display:flex;gap:6px}#pop .pcp{width:30px;padding:0;justify-content:center}#pop .pbx .psv{position:static}
+#pop .pw{padding-right:124px}.pai{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(243,182,207,.08);border:1px solid rgba(243,182,207,.18)}.pai .psx{margin-top:0}.pbx{position:absolute;top:12px;right:12px;display:flex;gap:6px}#pop .pcp{width:30px;padding:0;justify-content:center}#pop .pbx .psv{position:static}
 #sbw .wbn,.wbn{font-style:normal;margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--ac);color:#2a1420;font-size:11px;font-weight:700;display:inline-grid;place-items:center}
 .wbn[hidden]{display:none!important}
 #home.sbc #sbw .wbn{position:absolute;left:28px;top:5px;margin:0;min-width:16px;height:16px;padding:0 4px;font-size:9.5px;line-height:1;box-shadow:0 0 0 2px rgba(20,16,32,.9);pointer-events:none}
@@ -1433,8 +1433,10 @@ $("#ly").onclick=e=>{const w=e.target.closest(".w");if(!w){pop.style.display="no
  pop.innerHTML="";const mk=(c,x,h)=>{const d=document.createElement("div");d.className=c;if(x!=null)d.textContent=x;(h||pop).append(d);return d};
  const tail=dTail(w,l),g=dLang(tail,l),q=w.dataset.o||t,hd=mk("pw",m?m[0]:q),rd=mk("pr",m&&m[1]?m[1]:"");{const bx=document.createElement("div");bx.className="pbx";bx.append(cpBtn(()=>hd.textContent),wbBtn(()=>({w:hd.textContent,rd:rd.textContent,lang:g||lg(song)||"",l,gl:(m&&m[2])||wbGloss()})));pop.append(bx)}
  if(m&&m[2]){mk("psx","In this song");mk("pm",m[2])}
- const box=mk("pdx");mk("pm pld","Looking up the meaning",box);if(l.e)mk("pl","“"+l.e+"”");if(l.n)mk("pn",l.n);const foot=mk("pf");
+ const box=mk("pdx");mk("pm pld","Looking up the meaning",box);if(trOf(l))mk("pl","“"+trOf(l)+"”");if(l.n)mk("pn",l.n);const foot=mk("pf");
  const r=w.getBoundingClientRect(),place=()=>{pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pop.offsetWidth-8))+"px";pop.style.top=Math.max(8,Math.min(r.bottom+8,innerHeight-pop.offsetHeight-8))+"px"};pop.style.display="block";place();
+ if(GMK()&&Date.now()>=gmStop){const ab=document.createElement("div");ab.className="pai";pop.insertBefore(ab,box);mk("psx","In this line · Gemini",ab);mk("pm pld","Thinking…",ab);const s0=song;
+  aiWord(q,l,g,s0).then(x=>{if(!ab.isConnected)return;ab.innerHTML="";mk("psx","In this line · Gemini",ab);mk("pm",x.meaning,ab);if(x.base&&x.base!=q)mk("pn","Dictionary form: "+x.base,ab);if(x.note)mk("pn",x.note,ab);if(x.reading&&!rd.textContent)rd.textContent=x.reading;place()}).catch(()=>{ab.remove();place()})}
  const goo=()=>gt(q,HLM[g||lg(song)]||"auto").then(x=>{box.innerHTML="";mk("pm",x.tr||"No result",box);if(x.bd)mk("pn",x.bd,box);place()}).catch(()=>{box.innerHTML="";mk("pm","Lookup needs internet.",box);place()});
  if(!g){goo();return}
  dLook(g,tail).then(res=>{if(!res){goo();return}trackWord(g,res);box.innerHTML="";if(!m){hd.textContent=res.m;rd.textContent=res.items[0]&&res.items[0].hw==res.m?res.items[0].rd:""}
@@ -1635,7 +1637,51 @@ function krRom(text){return String(text).replace(/[가-힣]+/g,w=>{const S=[...w
   out.push(ini+KR_V[x.v]+fin)}return out.join("")})}
 function krFill(s){const g=s&&lg(s),F={ko:[/[가-힣]/,krRom],ne:[/[\u0900-\u097f]/,neRom],hi:[/[\u0900-\u097f]/,neRom],bo:[/[\u0f40-\u0fbc]/,boRom]}[g];if(!F)return 0;let n=0;(s.lines||[]).forEach(l=>{if(l&&l.o&&!l.r&&F[0].test(l.o)){l.r=F[1](l.o);l.kr=1;n++}});return n}
 const nonLat=t=>/[\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/.test(t||"");
-async function enrich(s){if(krFill(s)&&s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y;if(!s._tmp)idb("put",s)}const id=++en,hl=HLM[lg(s)]||"auto",TL=TLG(),tx=TL!="en"&&!tlSame(s),need=(s.lines||[]).filter(l=>l.o&&(!l.x&&(!l.e||!l.r)||l.x&&!l.r&&nonLat(l.o)&&!l.xr||tx&&!(l.tx&&l.tx[TL])));if(!need.length)return;const st=$("#st"),keep=()=>{if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};let n=0;
+
+/* ===== Optional AI (Gemini, bring your own key). The key stays in this browser: it is not synced and not in the site. Without a key, or once the free limit is hit, LeYu uses Google Translate as before. ===== */
+const GMK=()=>ls_("leyu_gem"),GMM=["gemini-flash-latest","gemini-2.5-flash"];let gmStop=0,gmSaid=0;
+const LGE={zh:"Chinese",ja:"Japanese",ko:"Korean",bo:"Tibetan",hi:"Hindi",ne:"Nepali",tl:"Tagalog",vi:"Vietnamese",th:"Thai"};
+const tlName=t=>{try{return new Intl.DisplayNames(["en"],{type:"language"}).of(t)}catch(e){return t}};
+const ROM={zh:"Hanyu Pinyin with tone marks, one space between words",ja:"Hepburn romaji with spaces between words (particles は=wa, へ=e, を=o; long vowels as ou/uu, no macrons)",ko:"Revised Romanization, spaced like the Hangul",bo:"a simple phonetic reading of how it is sung in Lhasa/Amdo Tibetan, easy for English speakers (not Wylie transliteration)",th:"a simple phonetic reading easy for English speakers, spaces between words, no tone marks",hi:"a simple phonetic reading easy for English speakers (e.g. 'tum hi ho'), no diacritics",ne:"a simple phonetic reading easy for English speakers (e.g. 'timro maya'), no diacritics"};
+async function gem(prompt){const k=GMK();if(!k)throw new Error("off");if(Date.now()<gmStop)throw new Error("limit");let last=new Error("No Gemini model available");
+ for(const m of GMM){let r;try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:.2,responseMimeType:"application/json"}})})}catch(e){throw new Error("offline")}
+  const j=await r.json().catch(()=>({})),msg=(j.error&&j.error.message)||"HTTP "+r.status;
+  if(r.status==404){last=new Error(msg);continue}
+  if(r.status==429){gmStop=Date.now()+5*60e3;if(!gmSaid++)wToast("Gemini’s free limit is used up for now, so LeYu is using Google Translate.");throw new Error("limit")}
+  if(r.status==400&&/key/i.test(msg)||r.status==403){throw new Error("badkey")}
+  if(!r.ok)throw new Error(msg);
+  const t=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||"").join("");
+  try{return JSON.parse(t.replace(/^```(json)?|```$/g,""))}catch(e){throw new Error("Gemini sent an unreadable answer")}}throw last}
+/* Translate (and romanize) a whole song at once, so lines are read in context */
+async function aiSong(s,TL){const g=lg(s),lang=LGE[g]||"the song's language",rom=ROM[g],ls=(s.lines||[]).filter(l=>l.o&&l.o.trim()),U=[...new Set(ls.map(l=>l.o.trim()))];if(!U.length)return 0;
+ const out={};for(let i=0;i<U.length;i+=60){const part=U.slice(i,i+60);
+  const pr=`You help someone learn ${lang} through song lyrics. Song: "${s.title||""}"${s.artist?" by "+s.artist:""}.
+For each numbered lyric line give:
+- "t": a natural ${tlName(TL)} translation. Read the whole song first so the meaning flows between lines; translate idioms by meaning; keep names as they are; plain and accurate, not flowery. If a line is already in ${tlName(TL)}, repeat it.
+${rom?`- "r": ${rom}. If a line has no ${lang} script (e.g. English), use "".`:`- "r": always "".`}
+Return only JSON: {"lines":[{"i":1,"t":"...","r":"..."}]} with exactly one entry per numbered line.
+${i?"(This continues an earlier part of the same song.)\n":""}Lines:
+${part.map((x,k)=>(k+1)+". "+x).join("\n")}`;
+  const j=await gem(pr);(j.lines||[]).forEach(x=>{const o=part[(+x.i||0)-1];if(o&&x.t)out[o]={t:String(x.t).trim(),r:String(x.r||"").trim()}})}
+ let n=0;ls.forEach(l=>{const x=out[l.o.trim()];if(!x)return;n++;if(TL=="en")l.e=x.t;else(l.tx=l.tx||{})[TL]=x.t;if(x.r&&rom&&!(Array.isArray(l.w)&&l.w.length)&&x.r.toLowerCase()!=l.o.toLowerCase())l.r=x.r});
+ if(n<ls.length*.6)throw new Error("Gemini skipped too many lines");ls.forEach(l=>(l.ai=l.ai||{})[TL]=1);return n}
+const aiWC=new Map;
+async function aiWord(q,l,g,s){const TL=TLG(),k=[q,l.o,TL].join("|");if(aiWC.has(k))return aiWC.get(k);const lang=LGE[g]||LGE[lg(s)]||"the song's language";
+ const p=gem(`Explain one word from a ${lang} song lyric to a learner, in ${tlName(TL)}.
+Line: ${l.o}
+Word: ${q}
+Song: "${(s&&s.title)||""}"
+Return only JSON: {"reading":"${ROM[g]?"romanization of the word ("+ROM[g].split(",")[0]+")":"\"\""}","base":"dictionary form if different, else \\"\\"","meaning":"what the word means in THIS line, a few words","note":"one short sentence on the grammar or usage here (conjugation, particle, honorific, slang, etc.)"}`).then(x=>x&&x.meaning?x:Promise.reject(new Error("empty")));
+ aiWC.set(k,p);p.catch(()=>aiWC.delete(k));return p}
+function gemSet(){const v=prompt("Gemini API key (free): gives better translations, romanization and word notes.\n\nGet one at aistudio.google.com → Get API key → Create API key. Leave billing off and it stays free; when the free limit runs out LeYu goes back to Google Translate.\n\nThe key is saved only in this browser. Leave empty to remove.",GMK());if(v==null)return;
+ ls_("leyu_gem",v.trim());gmStop=0;gmSaid=0;accUI&&accUI();if(!v.trim()){wToast("Gemini key removed");return}
+ gem('Reply with {"ok":true}').then(()=>{wToast("Gemini is on");if(song)enrich(song)}).catch(e=>wToast(e.message=="badkey"?"That Gemini key isn’t valid. Check it and try again.":e.message=="limit"?"Gemini key saved. The free limit is used up for now.":"Gemini key saved, but Gemini didn’t answer: "+e.message))}
+async function enrich(s){if(krFill(s)&&s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y;if(!s._tmp)idb("put",s)}const id=++en,hl=HLM[lg(s)]||"auto",TL=TLG(),tx=TL!="en"&&!tlSame(s);
+ const aiTodo=GMK()&&(s.lines||[]).some(l=>l.o&&l.o.trim()&&!(l.ai&&l.ai[TL]));
+ if(aiTodo&&Date.now()>=gmStop){await new Promise(r=>setTimeout(r,1200));if(id!=en)return;const st=$("#st");st.textContent="Translating with Gemini…";let ok=0;try{ok=await aiSong(s,TL)}catch(e){if(e.message=="badkey")wToast("Your Gemini key isn’t working, so LeYu is using Google Translate. Update it in the profile menu.");else if(e.message!="limit"&&e.message!="off")console.warn("Gemini:",e.message)}
+  if(id!=en)return;st.textContent="";if(ok){if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}if(!s._tmp)idb("put",s);return}}
+ else if(GMK()&&!aiTodo)return;
+ const need=(s.lines||[]).filter(l=>l.o&&(!l.x&&(!l.e||!l.r)||l.x&&!l.r&&nonLat(l.o)&&!l.xr||tx&&!(l.tx&&l.tx[TL])));if(!need.length)return;const st=$("#st"),keep=()=>{if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};let n=0;
  for(const l of need){if(id!=en){if(n)idb("put",s);return}try{if(tx&&!(l.tx&&l.tx[TL])){const z=await gt(l.o,hl,TL);if(z.tr)(l.tx=l.tx||{})[TL]=z.tr}if(l.x&&l.e&&(l.r||!nonLat(l.o)||l.xr)){st.textContent=`Translating ${++n}/${need.length}…`;if(n%10==0)keep();await new Promise(r=>setTimeout(r,120));continue}if(l.x)l.xr=1;const r=await gt(l.o,hl);if(!l.e)l.e=r.tr;if(!l.r&&r.rm&&r.rm.toLowerCase()!=l.o.toLowerCase()&&hl!="tl"&&hl!="vi")l.r=r.rm;if(l.r||!nonLat(l.o)||(l.xn=(l.xn||0)+1)>=2)l.x=1}catch(e){st.textContent="Auto-translate is unavailable right now (offline or translator limit reached)";if(n){keep();await idb("put",s)}return}
   st.textContent=`Translating ${++n}/${need.length}…`;if(n%10==0)keep();await new Promise(r=>setTimeout(r,150))}
  st.textContent="";keep();await idb("put",s)}
@@ -2922,6 +2968,7 @@ function acMore(m,mk){const S=stG(),cl=()=>$("#accm").style.display="none";
   const inp=w.querySelector("input");inp.value=myName();const save=()=>{const v=inp.value.trim().slice(0,40);ls_("leyu_name",v);if(fbU&&FB&&v)try{FB.Au.updateProfile(fbU,{displayName:v}).catch(()=>{});FB.F.setDoc(fbRef(),{name:v},{merge:true}).catch(()=>{})}catch(e){}accUI()};
   w.querySelector("button").onclick=e=>{e.stopPropagation();save()};inp.onkeydown=e=>{if(e.key=="Enter")save();if(e.key=="Escape")accUI()};w.onclick=e=>e.stopPropagation();nb.replaceWith(w);inp.focus();inp.select()}}
  it(A2I.key,"YouTube API key",()=>$("#dkey").onclick(),ytKey()?"Set":"Optional").title="Optional: lets LeYu find each song’s video automatically";
+ it(A2I.pz,"Gemini AI key",()=>gemSet(),GMK()?"On":"Free").title="Optional: better translations, romanization and word notes, using your own free Gemini key";
  it(A2I.fb,"Feedback & Support",()=>fbkShow());
  it(A2I.pv,"Privacy",()=>privacy());
  if(ls_("leyu_dev")=="1")it(A2I.sync,"Export timing fixes",()=>fxExport(),"Creator");
