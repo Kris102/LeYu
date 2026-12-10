@@ -15,7 +15,7 @@ for Chinese, Japanese, Korean and six more languages.
 
 <br>
 
-<p align="center"><img src="docs/player.webp" alt="The lyrics player: tap any word for its meaning in that line" width="100%"></p>
+<p align="center"><img src="docs/worlds.webp" alt="LeYu: Anime and K-drama worlds, and songs to keep learning" width="100%"></p>
 
 <table>
 <tr>
@@ -28,11 +28,11 @@ for Chinese, Japanese, Korean and six more languages.
 </tr>
 <tr>
 <td width="50%"><img src="docs/tibetan.webp" alt="The Tibetan section"></td>
-<td width="50%"><img src="docs/worlds.webp" alt="Anime and K-drama worlds"></td>
+<td width="50%"><img src="docs/player.webp" alt="The lyrics player: tap any word for its meaning in that line"></td>
 </tr>
 <tr>
 <td align="center"><sub><b>More languages</b> · Tibetan, Hindi, Nepali, Tagalog, Vietnamese, Thai</sub></td>
-<td align="center"><sub><b>Worlds</b> · songs from anime and K-dramas</sub></td>
+<td align="center"><sub><b>Lyrics player</b> · tap any word for its meaning in that line</sub></td>
 </tr>
 </table>
 
