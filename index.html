@@ -1229,6 +1229,22 @@ body.sync #ly .l{cursor:pointer}body.sync #ly .l:hover{outline:2px solid var(--a
 #ly[data-lg=th] .c-o{font-family:"Thonburi","Noto Sans Thai","Sukhumvit Set",system-ui,sans-serif;line-height:1.6}
 #ly[data-lg=ne] .c-o,#ly[data-lg=hi] .c-o{font-family:"Kohinoor Devanagari","Noto Sans Devanagari","Mukta",system-ui,sans-serif;line-height:1.5}
 body.tapm #ly .l{transition:none}
+
+/* Short windows (browser tabs and bookmarks bar): tighten the vertical spacing so Explore keeps its full-screen look */
+@media (min-width:761px) and (max-height:860px){
+ .top{margin-bottom:10px!important;padding-top:6px!important;padding-bottom:6px!important}
+ #xl{margin-bottom:8px!important}#xl button{padding-top:5px;padding-bottom:5px}
+ #xhero{padding:clamp(16px,2.6vh,34px) 32px;margin-top:2px}
+ #xhero .xhc{width:clamp(128px,25vh,210px)}
+ #xhero h2{font-size:clamp(32px,5.4vh,44px);margin-top:4px}
+ #xhero .sub{margin-bottom:12px}
+ .xnext{padding:10px}.xnr{padding:4px 6px}.xnr i,.xnr .xnc{width:clamp(40px,6.5vh,56px);height:clamp(40px,6.5vh,56px)}
+ #xsec .xh{margin-top:14px}
+ .sbn button{padding-top:6px;padding-bottom:6px}
+ #sb{gap:8px}
+}
+
+#accm .a2i span{white-space:nowrap}#accm .a2i small{max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;margin-left:auto}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -2724,7 +2740,7 @@ function accUI(){const b=$("#acc"),m=$("#accm");if(!b)return;b.hidden=FILE;
  else if(!fbU&&b.querySelector("img"))b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>';
  b.title=fbU?"Signed in as "+(myName()||fbU.email):"Sign in to sync";b.classList.toggle("on",!!fbU);
  if(m.style.display!="flex")return;m.innerHTML="";const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;m.append(e);return e};
- if(accView=="set"){acSet(m,mk);return}
+ if(accView.startsWith("set")){acSet(m,mk);return}
  if(fbU){const h=mk("div","ach");if(fbU.photoURL){const i=document.createElement("img");i.src=fbU.photoURL;i.referrerPolicy="no-referrer";h.append(i)}const t=document.createElement("div");t.innerHTML="<b></b><span class='sub'></span>";t.querySelector("b").textContent=myName()||"Signed in";t.querySelector(".sub").textContent=fbU.email||"";h.append(t);
   const st=document.createElement("div");st.className="a2s"+(fbErr?" err":fbBusy||fbQ.size||!fbSeen?" busy":"");st.title="Your library, playlists, words and settings stay in step on every device you sign in on. Audio files you imported stay on the device they were added on.";
   st.innerHTML="<i></i><span></span>";st.querySelector("span").textContent=fbErr||(fbBusy||fbQ.size?"Syncing…":!fbSeen?"Connecting…":"Synced "+ago(fbLast));t.append(st);
@@ -3058,10 +3074,17 @@ const A2I={sync:A2S('<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 
  chev:'<svg class="a2ch" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'};
 const myName=()=>ls_("leyu_name")||(fbU&&fbU.displayName)||"";
 let accView="";
-function acSet(m,mk){const cl=()=>$("#accm").style.display="none";
- const hd=mk("div","a2bk");hd.innerHTML='<button class="a2bb" aria-label="Back">‹</button><b>Settings</b>';hd.querySelector("button").onclick=e=>{e.stopPropagation();accView="";accUI()};
+const SETP={lang:"Languages",fav:"Favourite artists",ai:"AI & integrations",pref:"Preferences"};
+function acSet(m,mk){const cl=()=>$("#accm").style.display="none",sub=accView.split(":")[1]||"",nav=v=>{accView=v;accUI();$("#accm").scrollTop=0};
+ const hd=mk("div","a2bk");hd.innerHTML='<button class="a2bb" aria-label="Back">‹</button><b></b>';hd.querySelector("b").textContent=SETP[sub]||"Settings";hd.querySelector("button").onclick=e=>{e.stopPropagation();nav(sub?"set":"")};
+ if(!sub){const L0=mk("div","a2l"),O=jG("leyu_onb")||{},nf=Object.values(lkG().f).reduce((n,o)=>n+Object.keys(o).length,0),T={"":"Dark",light:"Light",auto:"Auto"};
+  [["lang",A2I.pz,(O.langs||[]).map(l=>LGE[l]||l).concat(Object.keys(XHL).filter(xhOn).map(k=>XHL[k][1])).slice(0,3).join(", ")||"Levels, languages"],
+   ["fav",A2I.pz,nf?nf+" artist"+(nf>1?"s":""):"None yet"],
+   ["ai",A2I.key,AIP()=="gemini"||AIP()=="claude"?AIN()+" on":"Gemini, YouTube"],
+   ["pref",A2I.sync,T[ls_("leyu_thm")||""]+" · "+((TLS.find(([v])=>v==TLG())||[,""])[1])]].forEach(([k,ic,tag])=>{const b=document.createElement("button");b.className="a2i";b.innerHTML=ic+"<span></span><small></small>"+A2I.chev;b.querySelector("span").textContent=SETP[k];b.querySelector("small").textContent=tag;b.onclick=e=>{e.stopPropagation();nav("set:"+k)};L0.append(b)});
+  return}
  const L=mk("div","a2l"),it=(ic,t,f,tag)=>{const b=document.createElement("button");b.className="a2i";b.innerHTML=ic+"<span></span>"+(tag?'<small></small>':"")+A2I.chev;b.querySelector("span").textContent=t;if(tag)b.querySelector("small").textContent=tag;b.onclick=()=>{cl();f()};L.append(b);return b};
- mk("div","a2sh","Appearance");
+ if(sub=="pref"){mk("div","a2sh","Appearance");
  {const r=mk("label","a2tg a2tl");r.innerHTML='<span>Theme</span><select class="b"><option value="">Dark</option><option value="light">Light</option><option value="auto">Match my device</option></select>';const se=r.querySelector("select");se.value=ls_("leyu_thm")||"";se.onclick=e=>e.stopPropagation();se.onchange=()=>{ls_("leyu_thm",se.value);thmApply()}}
  mk("div","a2sh","Lyrics");
  {const r=mk("label","a2tg a2tl");r.innerHTML='<span>Translate lyrics into</span><select class="b"></select>';const se=r.querySelector("select");TLS.forEach(([v,n])=>se.add(new Option(n,v)));se.value=TLG();se.onchange=()=>tlSet(se.value);se.onclick=e=>e.stopPropagation()}
@@ -3070,27 +3093,26 @@ function acSet(m,mk){const cl=()=>$("#accm").style.display="none";
   tg("Show For you on Explore",fyShow(),v=>{ls_("leyu_fyo",v?"":"0");if(!$("#dscv").hidden)xRender()});
   tg("Learn from what I open",fyLearn(),v=>{ls_("leyu_fyl",v?"":"0");wToast(v?"For you learns from what you open":"For you stops learning from what you open")});
   const rb=mk("button","a2i a2rs");rb.innerHTML="<span>Reset what For you has learned</span>";rb.onclick=e=>{e.stopPropagation();fyReset()}}
- mk("div","a2sh","Your level in each language");
+ }if(sub=="lang"){mk("div","a2sh","Your level in each language");
  {const O=jG("leyu_onb")||{},lv={...(O.lv||{})};if(O.level&&O.langs&&O.langs[0]&&!lv[O.langs[0]])lv[O.langs[0]]=O.level;
   OL.forEach(([l,,en])=>{const r=mk("label","a2tg a2tl");r.innerHTML='<span></span><select class="b"></select>';r.querySelector("span").textContent=en;const se=r.querySelector("select");se.add(new Option("Not learning",""));OLV.forEach(([k,t])=>se.add(new Option(t,k)));se.value=(O.langs||[]).includes(l)?lv[l]||"":"";se.onclick=e=>e.stopPropagation();
    se.onchange=()=>{const o=jG("leyu_onb")||{};if(o.skip)delete o.skip;o.langs=(o.langs||[]).filter(x=>x!=l);o.lv={...(o.lv||{})};o.likes=o.likes||[];if(se.value){o.langs.push(l);o.lv[l]=se.value}else delete o.lv[l];o.level=o.lv[o.langs[0]]||"";o.t=Date.now();ls_("leyu_onb",JSON.stringify(o));if(fbU&&FB)FB.F.setDoc(fbRef(),{onb:o},{merge:true}).catch(()=>{});if(!$("#dscv").hidden)xRender()}})}
- mk("div","a2sh","Favourite artists");
+ }if(sub=="fav"){
  {const LK=lkG(),box=mk("div","a2fav"),draw=()=>{box.innerHTML="";const F=lkG().f,ls=Object.keys(F).filter(l=>Object.keys(F[l]).length);
    if(!ls.length){box.innerHTML='<p class="a2hint">None yet. Add one from an artist’s page, or from ⚙ in a song.</p>';return}
    ls.forEach(l=>{const g=document.createElement("div");g.className="a2fg";const h=document.createElement("b");h.textContent=LGE[l]||l;g.append(h);
     Object.values(F[l]).forEach(n=>{const c=document.createElement("button");c.className="a2chip";c.textContent=n+" ✕";c.title="Remove "+n;c.onclick=e=>{e.stopPropagation();favTog(l,n,false);draw()};g.append(c)});box.append(g)})};draw();
   const nL=Object.keys(LK.l).length,nH=Object.keys(LK.h).length;if(nL||nH){const p=mk("p","a2hint");p.textContent=(nL?nL+" liked song"+(nL>1?"s":""):"")+(nL&&nH?" · ":"")+(nH?nH+" hidden from For you":"");
    if(nH){const u=document.createElement("button");u.className="a2lnk";u.textContent="Show hidden songs again";u.onclick=e=>{e.stopPropagation();const o=lkG();o.h={};lkS(o);p.textContent=nL?nL+" liked song"+(nL>1?"s":""):"";wToast("Hidden songs can show in For you again");if(!$("#dscv").hidden)xRender()};p.append(" ",u)}}}
- mk("div","a2sh","More languages");Object.entries(XHL).forEach(([k,[n,en]])=>{const r=mk("label","a2tg");r.innerHTML='<span></span><input type="checkbox"><i></i>';r.querySelector("span").textContent=en+" ("+n+")";const c=r.querySelector("input");c.checked=xhOn(k);c.onchange=()=>xhShow(k,c.checked)});
- mk("div","a2sh","AI and keys (optional)");const L2=mk("div","a2l"),it2=(ic,t,f,tag)=>{const b=it(ic,t,f,tag);L2.append(b);return b};
+ }if(sub=="lang"){mk("div","a2sh","More languages");Object.entries(XHL).forEach(([k,[n,en]])=>{const r=mk("label","a2tg");r.innerHTML='<span></span><input type="checkbox"><i></i>';r.querySelector("span").textContent=en+" ("+n+")";const c=r.querySelector("input");c.checked=xhOn(k);c.onchange=()=>xhShow(k,c.checked)})}
+ if(sub=="ai"){mk("div","a2sh","Optional, using your own free keys");const L2=mk("div","a2l"),it2=(ic,t,f,tag)=>{const b=it(ic,t,f,tag);L2.append(b);return b};
  it2(A2I.pz,"Gemini AI key",()=>aiKeySet("gemini"),AIP()=="gemini"?"On":ls_("leyu_gem")?"Set":"Free").title="Optional: better translations, romanization and word notes, using your own free Gemini key";
  if(ls_("leyu_dev")=="1"||ls_("leyu_cl"))it2(A2I.pz,"Claude AI key",()=>aiKeySet("claude"),AIP()=="claude"?"On":ls_("leyu_cl")?"Set":"Optional").title="Optional: Claude Haiku, using your own key";
  if(ls_("leyu_cl")&&ls_("leyu_gem")){const r=mk("label","a2tg a2tl");r.innerHTML='<span>Use AI from</span><select class="b"><option value="claude">Claude</option><option value="gemini">Gemini</option></select>';const se=r.querySelector("select");se.value=AIP();se.onchange=()=>{ls_("leyu_aip",se.value);gmStop=0;gmSaid=0;wToast("Using "+AIN())};se.onclick=e=>e.stopPropagation();L2.append(r)}
- mk("div","a2sh","Words");const L3=mk("div","a2l"),b3=it(A2I.sync,"Recover saved words",wbRecover);L3.append(b3);
- it2(A2I.key,"YouTube API key",()=>$("#dkey").onclick(),ytKey()?"Set":"Optional").title="Optional: lets LeYu find each song’s video automatically";
- L.remove();
- mk("div","a2sh","Privacy");const row=mk("label","a2tg");row.innerHTML='<span>Share usage stats to help improve LeYu</span><input type="checkbox"><i></i>';const cb=row.querySelector("input");cb.checked=anOK();cb.onchange=()=>anSet(cb.checked)}
-function acMore(m,mk){if(accView=="set")return acSet(m,mk);const S=stG(),cl=()=>$("#accm").style.display="none";
+ it2(A2I.key,"YouTube API key",()=>$("#dkey").onclick(),ytKey()?"Set":"Optional").title="Optional: lets LeYu find each song’s video automatically"}
+ if(sub=="pref"){mk("div","a2sh","Words");const L3=mk("div","a2l"),b3=it(A2I.sync,"Recover saved words",wbRecover);L3.append(b3);
+ mk("div","a2sh","Privacy");const row=mk("label","a2tg");row.innerHTML='<span>Share usage stats to help improve LeYu</span><input type="checkbox"><i></i>';const cb=row.querySelector("input");cb.checked=anOK();cb.onchange=()=>anSet(cb.checked)}L.remove()}
+function acMore(m,mk){if(accView.startsWith("set"))return acSet(m,mk);const S=stG(),cl=()=>$("#accm").style.display="none";
  const box=mk("div","a2st"),sk=(S.last==today()||S.last==new Date(Date.now()-864e5).toLocaleDateString("en-CA")?S.streak||0:0);
  [[sk,"day streak",A2I.fire],[S.plays||0,"songs"],[S.words||0,"words"]].forEach(([v,l,ic])=>{const d=document.createElement("div");d.innerHTML="<b></b><span></span>";d.querySelector("b").innerHTML=(ic||"")+"<em></em>";d.querySelector("em").textContent=v;d.querySelector("span").textContent=l;box.append(d)});
  const L=mk("div","a2l"),it=(ic,t,f,tag)=>{const b=document.createElement("button");b.className="a2i";b.innerHTML=ic+"<span></span>"+(tag?'<small></small>':"")+A2I.chev;b.querySelector("span").textContent=t;if(tag)b.querySelector("small").textContent=tag;b.onclick=()=>{cl();f()};L.append(b);return b};
@@ -3098,7 +3120,7 @@ function acMore(m,mk){if(accView=="set")return acSet(m,mk);const S=stG(),cl=()=>
  {const nb=it(A2I.pz,"Username",()=>{},myName()||"Not set");nb.onclick=e=>{e.stopPropagation();const w=document.createElement("div");w.className="a2nm";w.innerHTML='<input class="b" maxlength="40" placeholder="Your name"><button class="b on">Save</button>';
   const inp=w.querySelector("input");inp.value=myName();const save=()=>{const v=inp.value.trim().slice(0,40);ls_("leyu_name",v);if(fbU&&FB&&v)try{FB.Au.updateProfile(fbU,{displayName:v}).catch(()=>{});FB.F.setDoc(fbRef(),{name:v},{merge:true}).catch(()=>{})}catch(e){}accUI()};
   w.querySelector("button").onclick=e=>{e.stopPropagation();save()};inp.onkeydown=e=>{if(e.key=="Enter")save();if(e.key=="Escape")accUI()};w.onclick=e=>e.stopPropagation();nb.replaceWith(w);inp.focus();inp.select()}}
- {const b=it(A2I.pz,"Settings",()=>{},"Languages, AI, keys");b.onclick=e=>{e.stopPropagation();accView="set";accUI();$("#accm").scrollTop=0}}
+ {const b=it(A2I.pz,"Settings",()=>{},"Languages, AI, theme");b.onclick=e=>{e.stopPropagation();accView="set";accUI();$("#accm").scrollTop=0}}
  it(A2I.fb,"Feedback & Support",()=>fbkShow());
  it(A2I.pv,"Privacy",()=>privacy());
  if(ls_("leyu_dev")=="1")it(A2I.sync,"Export timing fixes",()=>fxExport(),"Creator");
