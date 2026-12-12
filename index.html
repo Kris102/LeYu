@@ -1416,7 +1416,7 @@ function parse(t){const m=new Map,JA=/[\u3040-\u30ff]/.test(t);for(const ln of t
  return[...m].map(([k,p])=>({t:+k,o:p[0],r:p[1],e:p[2]})).sort((a,b)=>a.t-b.t).map(l=>{if(!l.r&&!JA&&/[\u4e00-\u9fff]/.test(l.o)&&window.pinyinPro)try{l.r=pinyinPro.pinyin(l.o)}catch(e){}return l})}
 function render(){const ly=$("#ly");ly.innerHTML="";cur=-1;if(song&&L===song.lines){wsApply(song);ledApply(song)}const est=ESTon();if(!L.length){ly.innerHTML='<div class="l on" style="filter:none">'+(song&&song._lf?"Looking for lyrics…":"No synced lyrics found yet. Tap “Lyrics” at the bottom left to search by title, or use ⚙ → Replace lyrics.")+'</div>';return}
  L.forEach((l,i)=>{const d=document.createElement("div");d.className="l";d.dataset.i=i;const m=document.createElement("div"),o=l.o||"",r=KRD()&&/[가-힣]/.test(o)&&song&&lg(song)=="ko"?krRom(o,1):(l.r||""),tr=trOf(l),pt=[];
-  let zr=false;if(VF.vo&&o){const oe=wd(o,l.w);if(ZPY()&&r&&song&&lg(song)=="zh"&&/[\u4e00-\u9fff]/.test(o))zr=zpyRuby(oe,r);pt.push(["o",oe])}if(VF.vr&&!zr&&(r||!VF.vo))pt.push(["r",r?rw(o,r,l.w):wd(o,l.w)]);if(VF.vt&&tr){const a=document.createElement("div");a.textContent=tr;pt.push(["t",a])}
+  let zr=false;if(VF.vo&&o){const oe=wd(o,l.w);if(ZPY()&&r&&song&&lg(song)=="zh"&&/[\u4e00-\u9fff]/.test(o))zr=zpyRuby(oe,r);else if(JFG()&&l.r&&song&&lg(song)=="ja"&&/[\u4e00-\u9fff]/.test(o))fgRuby(oe,o,l.r);pt.push(["o",oe])}if(VF.vr&&!zr&&(r||!VF.vo))pt.push(["r",r?rw(o,r,l.w):wd(o,l.w)]);if(VF.vt&&tr){const a=document.createElement("div");a.textContent=tr;pt.push(["t",a])}
   if(!pt.length)pt.push(["o",wd(o,l.w)]);const two=pt.length==2&&pt[0][0]=="o"&&pt[1][0]=="t";m.className="m"+(two?" two":"");
   pt.forEach(([k,el],j)=>{el.className=(j&&!two?"sm ":"")+"c-"+k+(k=="o"&&zr?" zpy":"");m.append(el)});
   const b=document.createElement("button");b.className="b lp";b.textContent="↻";b.title="Loop this line";b.onclick=e=>{e.stopPropagation();const a=l.t+off,z=L[i+1]?L[i+1].t+off:a+4;let A2=sn(a),B2=sn(z);if(B2<=A2)B2=z;setLoop(A2,B2)};
@@ -1699,7 +1699,71 @@ function krRom(text,dash){return String(text).replace(/[가-힣]+/g,w=>{const S=
   out.push(ini+KR_V[x.v]+fin)}return out.join(dash?"-":"")})}
 /* Korean: optional dashes between syllables (han-beon-ui), as they are sung. ⚙ menu, Korean songs only. */
 const KRD=()=>ls_("leyu_krd")=="1";
-function krdUI(){const b=$("#ckd");if(!b)return;const g=song&&lg(song);b.hidden=g!="ko"&&g!="zh";const on=g=="zh"?ZPY():KRD();b.innerHTML=`<span>${g=="zh"?"Pinyin":"Split romanization by syllable"}</span><i class="tg"></i>`;b.setAttribute("role","switch");b.setAttribute("aria-checked",on);b.classList.toggle("on",on)}
+function krdUI(){const b=$("#ckd");if(!b)return;const g=song&&lg(song);b.hidden=g!="ko"&&g!="zh"&&g!="ja";const on=g=="zh"?ZPY():g=="ja"?JFG():KRD();b.innerHTML=`<span>${g=="zh"?"Pinyin":g=="ja"?"Furigana":"Split romanization by syllable"}</span><i class="tg"></i>`;b.setAttribute("role","switch");b.setAttribute("aria-checked",on);b.classList.toggle("on",on)}
+/* Japanese furigana: line the line's romaji up against the original (kana and Latin are anchors, each kanji run is a gap), then show each gap's reading in hiragana above the kanji. Lines that don't line up stay as they were. */
+const JFG=()=>ls_("leyu_jfg")=="1";
+const FGK=(()=>{const R={};const add=(row,cons)=>[...row].forEach((k,i)=>R[k]=cons+"aiueo"[i]);
+ add("あいうえお","");add("かきくけこ","k");add("さしすせそ","s");add("たちつてと","t");add("なにぬねの","n");add("はひふへほ","h");add("まみむめも","m");add("らりるれろ","r");add("がぎぐげご","g");add("ざじずぜぞ","z");add("だぢづでど","d");add("ばびぶべぼ","b");add("ぱぴぷぺぽ","p");
+ Object.assign(R,{し:"shi",ち:"chi",つ:"tsu",ふ:"fu",じ:"ji",ぢ:"ji",づ:"zu",や:"ya",ゆ:"yu",よ:"yo",わ:"wa",を:"wo",ん:"n",ぁ:"a",ぃ:"i",ぅ:"u",ぇ:"e",ぉ:"o",ゔ:"vu"});
+ const Y={き:"ky",ぎ:"gy",し:"sh",じ:"j",ち:"ch",ぢ:"j",に:"ny",ひ:"hy",び:"by",ぴ:"py",み:"my",り:"ry"};return{R,Y}})();
+/* kana → romaji, one entry per source character: [romaji, alternatives regex] */
+function fgKana(t){const h=[...t].map(c=>{const n=c.charCodeAt(0);return n>=0x30a1&&n<=0x30f6?String.fromCharCode(n-0x60):c});const out=[];
+ for(let i=0;i<h.length;i++){const c=h[i],nx=h[i+1];
+  if(FGK.Y[c]&&/[ゃゅょ]/.test(nx||"")){out.push([FGK.Y[c]+{ゃ:"a",ゅ:"u",ょ:"o"}[nx],2]);i++;continue}
+  if(c=="っ"||c=="ッ"){out.push(["",1,1]);continue}
+  if(c=="ー"){out.push(["",1]);continue}
+  if(/[ゃゅょ]/.test(c)){out.push([{ゃ:"ya",ゅ:"yu",ょ:"yo"}[c],1]);continue}
+  out.push([FGK.R[c]!=null?FGK.R[c]:/[a-z0-9]/i.test(c)?c.toLowerCase():"",1])}return out}
+/* romaji → normalised skeleton (long vowels folded) with a map back to the romaji */
+const FGV=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+function fgNorm(r){let s="",m=[],gap=0;const src=r.toLowerCase();for(let i=0;i<src.length;i++){const c=FGV(src[i]);if(!/[a-z0-9]/.test(c)){gap=1;continue}
+  const last=s[s.length-1];if(!gap&&/[aeiou]/.test(c)&&(c==last||(c=="u"&&last=="o")||(c=="i"&&last=="e")))continue;gap=0;s+=c;m.push(i)}return{s,m}}
+const fgFold=s=>{let o="";for(const c of s){const l=o[o.length-1];if(/[aeiou]/.test(c)&&(c==l||(c=="u"&&l=="o")||(c=="i"&&l=="e")))continue;o+=c}return o};
+const FGH={a:"あ",i:"い",u:"う",e:"え",o:"お"},FGC={k:"かきくけこ",s:"さしすせそ",t:"たちつてと",n:"なにぬねの",h:"はひふへほ",m:"まみむめも",y:"や？ゆ？よ",r:"らりるれろ",w:"わ？？？を",g:"がぎぐげご",z:"ざじずぜぞ",d:"だぢづでど",b:"ばびぶべぼ",p:"ぱぴぷぺぽ",f:"？？ふ？？",j:"？じ？？？",v:"？？ゔ？？"};
+/* romaji → hiragana (Hepburn, macrons as long vowels) */
+function fgHira(r){let s=r.toLowerCase().replace(/ā/g,"aa").replace(/ī/g,"ii").replace(/ū/g,"uu").replace(/ē/g,"ei").replace(/ō/g,"ou").replace(/[^a-z']/g,""),o="";
+ const V="aiueo",SM={a:"ゃ",u:"ゅ",o:"ょ"};
+ for(let i=0;i<s.length;){const c=s[i],n=s[i+1],n2=s[i+2];
+  if(c=="'"){i++;continue}
+  if(V.includes(c)){o+=FGH[c];i++;continue}
+  if(c=="n"&&(!n||n=="'"||!V.includes(n)&&n!="y")){o+="ん";i++;continue}
+  if(c==n&&c!="n"){o+="っ";i++;continue}
+  if(c=="t"&&n=="c"&&n2=="h"){o+="っ";i++;continue}
+  const tri=s.slice(i,i+3),M3={shi:"し",chi:"ち",tsu:"つ"};if(M3[tri]){o+=M3[tri];i+=3;continue}
+  if((c=="s"||c=="c")&&n=="h"&&SM[n2]){o+=(c=="s"?"し":"ち")+SM[n2];i+=3;continue}
+  if(c=="j"&&SM[n]){o+="じ"+SM[n];i+=2;continue}
+  if(n=="y"&&SM[n2]&&FGC[c]){o+=FGC[c][1]+SM[n2];i+=3;continue}
+  if(FGC[c]&&V.includes(n)){const k=FGC[c][V.indexOf(n)];if(k!="？"){o+=k;i+=2;continue}}
+  if(c=="f"&&n=="u"){o+="ふ";i+=2;continue}
+  i++}return o}
+const FGM=new Map;
+/* [{s,e,rd}] character ranges in o with their hiragana reading, or null */
+function fgAlign(o,r){const key=o+"\u0001"+r;if(FGM.has(key))return FGM.get(key);let res=null;
+ try{const K=/[一-鿿々]/,parts=[];let i=0;const A=[...o];
+  while(i<A.length){if(K.test(A[i])){let j=i;while(j<A.length&&K.test(A[j]))j++;parts.push({k:1,s:i,e:j});i=j}else{let j=i;while(j<A.length&&!K.test(A[j]))j++;parts.push({k:0,t:A.slice(i,j).join("")});i=j}}
+  if(parts.some(p=>p.k)){const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+   const pat=parts.map(p=>{if(p.k)return"((?:[bcdfghjkmnprstvwyz]{0,3}[aeiou]|n(?![aeiouy]))+?)";const ks=fgKana(p.t);let q="",prev="";ks.forEach(([ro,,sm],x)=>{if(sm){const nx=ks[x+1];q+=nx&&nx[0]?"("+esc(nx[0][0])+")?":"";return}
+     const f=fgFold(ro);if(!f)return;
+     if(/^[aeiou]$/.test(f)){if(!prev&&(f=="u"||f=="i")){q+="(?:"+f+"|(?<="+(f=="u"?"[ou]":"[ei]")+"))";prev=f;return}if(!prev){const alt={e:"(?:e|he)",o:"(?:o|wo)"}[f];q+=alt||f;prev=f;return}if(f==prev||f=="u"&&prev=="o"||f=="i"&&prev=="e"){q+="(?:"+f+")?";return}}
+     const alt={wa:"(?:wa|ha)",ha:"(?:ha|wa)",e:"(?:e|he)",he:"(?:he|e)",o:"(?:o|wo)",wo:"(?:wo|o)"}[f];q+=alt||esc(f);prev=f[f.length-1]});return q}).join("");
+   const N=fgNorm(r),m=new RegExp("^"+pat+"$","d").exec(N.s);
+   if(m){
+    /* recompute with named order: rebuild using indices */
+    const caps=[];let gi=1;parts.forEach(p=>{if(p.k){caps.push(gi);gi++}else{const ks=fgKana(p.t);ks.forEach(([ro,,sm],x)=>{if(sm&&ks[x+1]&&ks[x+1][0])gi++})}});
+    const idx=m.indices,raw=r.toLowerCase();res=[];
+    for(let c=0;c<caps.length;c++){const p=parts.filter(q=>q.k)[c],[a,b]=idx[caps[c]];const ra=N.m[a],rb=b<N.m.length?N.m[b]:raw.length;let seg=raw.slice(ra,rb);
+     /* the romaji slice may include folded long vowels that belong to this group */
+     let rd=fgHira(seg);if(!rd)throw 0;{const nx=[...o][p.e]||"",V={う:"う",い:"い",あ:"あ",え:"え",お:"お",ウ:"う",イ:"い",ー:""}[nx];if(V!==undefined&&rd.length>1){const last=rd[rd.length-1];if(V?last==V:/[あいうえお]/.test(last))rd=rd.slice(0,-1)}}const kj=[...o].slice(p.s,p.e).join("");if(/^[大多遠通十氷凍覆狼]/.test(kj)&&/^[おこそとほ]う/.test(rd))rd=rd[0]+"お"+rd.slice(2);res.push({s:p.s,e:p.e,rd})}}}
+ }catch(e){res=null;}
+ FGM.set(key,res);return res}
+
+function fgRuby(el,o,r){const A=fgAlign(o,r);if(!A||!A.length)return false;const C=[...o];let cur=0,n=0;
+ el.querySelectorAll(".w").forEach(w=>{const t=[...(w.dataset.o||w.textContent)];if(!t.length)return;let at=-1;
+  for(let i=cur;i+t.length<=C.length;i++){let ok=1;for(let k=0;k<t.length;k++)if(C[i+k]!=t[k]){ok=0;break}if(ok){at=i;break}}if(at<0)return;cur=at+t.length;
+  const H=A.filter(a=>a.s>=at&&a.e<=at+t.length);if(!H.length)return;w.dataset.o=w.dataset.o||t.join("");w.textContent="";let p=0;
+  for(const a of H){if(a.s-at>p)w.append(t.slice(p,a.s-at).join(""));const rb=document.createElement("ruby");rb.append(t.slice(a.s-at,a.e-at).join(""));const rt=document.createElement("rt");rt.textContent=a.rd;rb.append(rt);w.append(rb);p=a.e-at;n++}
+  if(p<t.length)w.append(t.slice(p).join(""))});
+ if(n)el.classList.add("zpy");return n>0}
 /* Chinese: pinyin as ruby above each character. Needs one pinyin syllable per character; lines where they don't line up stay as they were. */
 const ZPY=()=>ls_("leyu_zpy")=="1";
 function zpyRuby(el,r){const H=/[\u4e00-\u9fff]/,tk=r.split(/\s+/).filter(Boolean).flatMap(t=>t.split(/(?<=[a-zA-Züāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])'(?=[a-z])/));let n=0;el.querySelectorAll(".w").forEach(w=>n+=[...w.textContent].filter(c=>H.test(c)).length);if(!n||n!=tk.length)return false;
@@ -2241,7 +2305,7 @@ let pgDrag=0;{const pg=$("#pg"),fr=e=>{const r=pg.getBoundingClientRect();return
  pg.onpointerup=e=>{if(!pgDrag)return;pgDrag=0;seek(fr(e)*dur())}}
 $("#bk").onclick=()=>has()&&seek(pos()-5);$("#fw").onclick=()=>has()&&seek(pos()+5);
 $("#spr").oninput=e=>spSet(e.target.value);$("#kyr").oninput=e=>keySet(e.target.value);$("#kym").onclick=()=>keySet(KEY-1);$("#kyp").onclick=()=>keySet(KEY+1);$("#kyz").onclick=()=>keySet(0);$("#lkb").onclick=e=>{e.stopPropagation();if(!song||!song.lrclib)return;const on=!lkG().l[song.lrclib];lkTog("l",song,on);lkUI();const h=$("#lkb");if(on){h.classList.remove("pop");void h.offsetWidth;h.classList.add("pop")}wToast(on?"Liked":"Removed from likes")};$("#clk").onclick=()=>{lkTog("l",song,!lkG().l[song.lrclib]);lkUI();wToast(lkG().l[song.lrclib]?"Liked":"Removed from likes")};$("#chd").onclick=()=>{const on=!lkG().h[song.lrclib];lkTog("h",song,on);lkUI();wToast(on?"You won’t see this in For you":"Can show in For you again")};$("#cfv").onclick=()=>{const a=arMain(song.artist),g=lg(song),on=!favHas(g,a);favTog(g,a,on);lkUI();wToast(on?a+" is a favourite":a+" removed from favourites")};
-$("#ckd").onclick=()=>{if(song&&lg(song)=="zh")ls_("leyu_zpy",ZPY()?"":"1");else ls_("leyu_krd",KRD()?"":"1");krdUI();if(song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};$("#spz").onclick=()=>spSet(1);$("#tpx").onclick=()=>$("#tpp").classList.remove("o");$("#tpb").onclick=e=>{e.stopPropagation();$("#tpp").classList.toggle("o");keyUI();spUI()};addEventListener("pointerdown",e=>{if(!e.target.closest("#tpp,#tpb"))$("#tpp").classList.remove("o")});$("#spm").onclick=()=>spSet(rate-.05);$("#spp").onclick=()=>spSet(rate+.05);
+$("#ckd").onclick=()=>{if(song&&lg(song)=="zh")ls_("leyu_zpy",ZPY()?"":"1");else if(song&&lg(song)=="ja")ls_("leyu_jfg",JFG()?"":"1");else ls_("leyu_krd",KRD()?"":"1");krdUI();if(song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};$("#spz").onclick=()=>spSet(1);$("#tpx").onclick=()=>$("#tpp").classList.remove("o");$("#tpb").onclick=e=>{e.stopPropagation();$("#tpp").classList.toggle("o");keyUI();spUI()};addEventListener("pointerdown",e=>{if(!e.target.closest("#tpp,#tpb"))$("#tpp").classList.remove("o")});$("#spm").onclick=()=>spSet(rate-.05);$("#spp").onclick=()=>spSet(rate+.05);
 
 /* phones: tuck the less-used top-bar controls into the ⋯ menu */
 {const box=$("#cfgx"),row=(t,...k)=>{const d=document.createElement("div");d.className="cfr";const l=document.createElement("span");l.className="cfl";l.textContent=t;const c=document.createElement("div");c.className="cfc";k.forEach(x=>c.append(x));d.append(l,c);box.append(d);return c};
@@ -2716,7 +2780,7 @@ addEventListener("pointerdown",e=>{const m=$("#lsm");if(m&&e.target.closest&&!e.
    Songs → users/{uid}/songs/{id} as JSON (audio files stay on each device, small covers go along);
    playlists, recent searches and view settings → users/{uid}/meta/prefs. Newest change wins. ===== */
 const FBC={apiKey:"AIzaSyCP5Su1rSJ6aUpIuSW776W34YGEoLmjDI8",authDomain:"leyu-ff702.firebaseapp.com",projectId:"leyu-ff702",storageBucket:"leyu-ff702.firebasestorage.app",messagingSenderId:"352853395098",appId:"1:352853395098:web:7c06467bf9d077b4390123",measurementId:"G-EK5XWSYPNV"}; /* Firebase web config (public by design; access is limited by the Firestore rules) */
-const FBV="12.0.0",SYK=["leyu_pl","leyu_rs","leyu_rc","leyu_vf","leyu_xl","leyu_bg","leyu_onb","leyu_tst","leyu_sc","leyu_fs","leyu_ws","leyu_est","leyu_vp","leyu_wb","leyu_wbo","leyu_pm","leyu_lvf","leyu_xh","leyu_xhoff","leyu_xhon","leyu_name","leyu_tl","leyu_h1","leyu_h2","leyu_krd","leyu_zpy","leyu_wbx","leyu_led","leyu_fyl","leyu_fyo","leyu_lk","leyu_thm"];
+const FBV="12.0.0",SYK=["leyu_pl","leyu_rs","leyu_rc","leyu_vf","leyu_xl","leyu_bg","leyu_onb","leyu_tst","leyu_sc","leyu_fs","leyu_ws","leyu_est","leyu_vp","leyu_wb","leyu_wbo","leyu_pm","leyu_lvf","leyu_xh","leyu_xhoff","leyu_xhon","leyu_name","leyu_tl","leyu_h1","leyu_h2","leyu_krd","leyu_zpy","leyu_jfg","leyu_wbx","leyu_led","leyu_fyl","leyu_fyo","leyu_lk","leyu_thm"];
 let FB=null,fbQ=new Map,fbT=0,fbPull=0,fbSeen=0,fbLast=0,fbBusy=0,fbErr="",fbOff=[];
 async function fbInit(){if(FB||!FBC||FILE)return FB;const u=m=>import("https://www.gstatic.com/firebasejs/"+FBV+"/firebase-"+m+".js");
  const[A,Au,F]=await Promise.all([u("app"),u("auth"),u("firestore")]);const app=A.initializeApp(FBC);
