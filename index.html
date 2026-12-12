@@ -974,7 +974,7 @@ input,textarea,select{font-size:16px!important}
 #wdv .fcw{font-size:clamp(44px,8vw,72px);font-weight:800;line-height:1.1;overflow-wrap:anywhere}
 #wdv .fcq{font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.3;max-width:560px}
 #wdv .fcl{font-size:17px;color:rgba(255,255,255,.75);line-height:1.55;max-width:560px}
-#wdv .fcr{font-size:19px;color:#a5b4fc}
+#wdv .fcr{font-size:19px;color:#a5b4fc}.fcrs{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-left:10px;vertical-align:middle}.fcru{font-size:12.5px;color:rgba(255,255,255,.45);margin-top:2px}.fclr{font-size:13px;color:rgba(255,255,255,.5)}.fcsg{font-weight:600;color:#f3b6cf}.fcals{display:flex;align-items:center;gap:6px}.fcals .wdab{margin-left:auto}.wdsr{grid-template-columns:1fr 1fr}.wdsrh{grid-column:1/-1;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.4)}
 #wdv .fcg2{font-size:20px;font-weight:600;max-width:560px}
 #wdv .fcn{font-size:14.5px;color:rgba(255,255,255,.8);background:rgba(251,191,36,.08);border-radius:12px;padding:8px 12px;max-width:560px}
 #wdv .fct{font-size:14px;color:rgba(255,255,255,.55);max-width:560px}
@@ -1960,10 +1960,26 @@ function wbCount(){const a=wbG(),d=wbDue(a).length;document.querySelectorAll(".w
 function cpBtn(get){const b=document.createElement("button");b.className="psv pcp";b.title="Copy word";b.setAttribute("aria-label","Copy word");const I='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';b.innerHTML=I;
  b.onclick=async e=>{e.stopPropagation();const t=String(get()||"").trim();if(!t)return;try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';setTimeout(()=>{b.innerHTML=I},1400)};return b}
 /* A saved word can hold the line it was heard in from several songs: the first is on the word itself (line, lr, le, lt, song, artist, lrclib, cover), the rest in ex[] */
-const CXF=["line","lr","le","lt","song","artist","lrclib","cover"];
+const CXF=["line","lr","le","lt","song","artist","lrclib","cover","sr"];
 const wbCtx=y=>[Object.fromEntries(CXF.map(k=>[k,y[k]])),...(y.ex||[])].filter(c=>c.line||c.song);
 const cxKey=c=>c.lrclib?"l"+c.lrclib:"s"+(c.song||"");
-function cxNow(l){const s=song||{};l=l||{};return{line:l.o||"",lr:l.r||"",le:l.e||"",lt:l.t||0,song:s.title||"",artist:s.artist||"",lrclib:s.lrclib||null,cover:s.cover||""}}
+function cxNow(l){const s=song||{};l=l||{};return{line:l.o||"",lr:l.r||"",le:l.e||"",lt:l.t||0,song:s.title||"",artist:s.artist||"",lrclib:s.lrclib||null,cover:s.cover||"",sr:""}}
+/* the stored context objects themselves (first one lives on the word), to change a field in place */
+const wbCtxRef=y=>[...(y.line||y.song?[y]:[]),...(y.ex||[])];
+/* how the word is read in this clip: your own "sung as" reading, else (Japanese) worked out from that line's romaji like the furigana */
+function cxRd(c,w,lang){if(c.sr)return c.sr;if(lang!="ja"||!c.line||!c.lr||!w||!/[\u4e00-\u9fff]/.test(w)||typeof fgAlign!="function")return"";const at=c.line.indexOf(w);if(at<0)return"";
+ const s0=[...c.line.slice(0,at)].length,W=[...w],A=fgAlign(c.line,c.lr);if(!A)return"";let out="";
+ for(let i=0;i<W.length;){const p=s0+i,a=A.find(z=>z.s==p);if(a){if(a.e>s0+W.length)return"";out+=a.rd;i+=a.e-a.s;continue}if(A.some(z=>z.s<p&&z.e>p))return"";const ch=W[i];if(/[\u4e00-\u9fff]/.test(ch))return"";out+=ch.replace(/[\u30a1-\u30f6]/g,k=>String.fromCharCode(k.charCodeAt(0)-96));i++}
+ return out}
+const rdN=t=>(t||"").replace(/[\u30a1-\u30f6]/g,k=>String.fromCharCode(k.charCodeAt(0)-96)).replace(/\s+/g,"");
+/* reading to show for a clip only when it differs from the word's usual one */
+const cxRdDiff=(c,x)=>{const r=cxRd(c,x.w,x.lang);return r&&rdN(r)!=rdN(x.rd)?r:""};
+/* after ⚙ Edit lyrics: carry the fixed line, romanization and translation into every saved word's clip from this song */
+function wbLedSync(s){if(!s||!s.lines)return;const k=cxKey({lrclib:s.lrclib,song:s.title}),a=wbG();let n=0;
+ a.forEach(y=>wbCtxRef(y).forEach(c=>{if(cxKey(c)!=k||c.lt==null)return;const l=ledLine(s.lines,{t:c.lt||0},-1);if(!l)return;for(const[f,g]of[["line","o"],["lr","r"],["le","e"]])if(l[g]!=null&&c[f]!==l[g]){c[f]=l[g];n++}}));
+ if(n)wbS(a)}
+function srEdit(x,c,done){const a=wbG(),y=a.find(z=>z.id==x.id);if(!y)return;const t=wbCtxRef(y).find(q=>cxKey(q)==cxKey(c));if(!t)return;
+ const v=prompt("How is “"+x.w+"” sung in "+(c.song||"this song")+"?\nOnly this song changes. Leave empty to use the usual reading.",t.sr||cxRd(c,x.w,x.lang)||x.rd||"");if(v==null)return;t.sr=v.trim().slice(0,60);wbS(a);done&&done(y)}
 function wbCtxDel(y,key){const C=wbCtx(y),k=C.findIndex(c=>cxKey(c)==key);if(k<0)return;C.splice(k,1);const[f,...r]=C;CXF.forEach(q=>y[q]=f?f[q]:(q=="lt"?0:q=="lrclib"?null:""));y.ex=r;if(!y.ex.length)delete y.ex}
 function wbBtn(get){const b=document.createElement("button");b.className="psv";b.setAttribute("aria-label","Save word");
  const hit=(y,x)=>y.id==x.lang+"_"+x.w||(y.lang==x.lang&&y.rd&&y.rd==x.w);
@@ -2074,9 +2090,9 @@ function wdRow(x,L2){const r=mkE("div","wdi");
  const m=mkE("div","wdm");m.append(mkE("div","wdg",x.gl||"No meaning yet — tap ✎ to add one"));if(!x.gl)m.firstChild.classList.add("emp");
  if(x.nt)m.append(mkE("div","wdn",x.nt));
  if(x.line){const l=mkE("div","wdln");wbMark(l,x.line,x.w);m.append(l)}
- if(x.song)m.append(mkE("div","wdso",[x.song,x.artist].filter(Boolean).join(" · ")));
+ if(x.song){const so=mkE("div","wdso",[x.song,x.artist].filter(Boolean).join(" · "));const h=cxRdDiff(x,x);if(h)so.prepend(mkE("b","fcsg","sung "+h+" · "));m.append(so)}
  const XC=wbCtx(x).slice(1);if(XC.length){const mb=mkE("button","wdmore","+ "+XC.length+" more song"+(XC.length>1?"s":"")),lst=mkE("div","wdcx");lst.hidden=true;
-  XC.forEach(c=>{const d=mkE("div","wdcxi"),l=mkE("div","wdln");wbMark(l,c.line||"",x.w);d.append(l);if(c.le)d.append(mkE("div","wdcxe",c.le));const so=mkE("div","wdcxs");if(c.cover){const im=mkE("i","wdcv");im.style.backgroundImage=`url("${c.cover}")`;so.append(im)}so.append([c.song,c.artist].filter(Boolean).join(" · "));
+  XC.forEach(c=>{const d=mkE("div","wdcxi"),l=mkE("div","wdln");wbMark(l,c.line||"",x.w);d.append(l);if(c.le)d.append(mkE("div","wdcxe",c.le));const so=mkE("div","wdcxs");if(c.cover){const im=mkE("i","wdcv");im.style.backgroundImage=`url("${c.cover}")`;so.append(im)}{const h=cxRdDiff(c,x);if(h)so.append(mkE("b","fcsg","sung "+h+" · "))}so.append([c.song,c.artist].filter(Boolean).join(" · "));
    if(c.lrclib){const pb=mkE("button","wdab");pb.innerHTML=ICO.play;pb.title="Hear it in this song";pb.setAttribute("aria-label",pb.title);pb.onclick=e=>{e.stopPropagation();wbPlay({...x,...c})};so.append(pb)}d.append(so);lst.append(d)});
   mb.onclick=e=>{e.stopPropagation();lst.hidden=!lst.hidden;mb.textContent=lst.hidden?"+ "+XC.length+" more song"+(XC.length>1?"s":""):"Hide other songs"};r._cx=[mb,lst]}
  const [sl,sc]=wdStatus(x.c.f),sb=mkE("span","wdsb s"+sc,sl);
@@ -2092,10 +2108,11 @@ function wdRow(x,L2){const r=mkE("div","wdi");
 function wdEditRow(x,L2){const f=mkE("form","wdi wdei");
  const fld=(lab,k,ph,area)=>{const d=mkE("label","wdf");d.append(mkE("span","",lab));const i=mkE(area?"textarea":"input","b");i.name=k;i.value=x[k]||"";i.placeholder=ph||"";if(area)i.rows=2;d.append(i);return d};
  const g=mkE("div","wdeg");g.append(fld("Word","w"),fld("Reading","rd","pinyin / kana / romanization"),fld("Meaning","gl","What it means",1),fld("Note","nt","Your own note, example or memory hook",1));f.append(g);
+ const CR=wbCtx(x).filter(c=>c.song);if(CR.length){const g2=mkE("div","wdeg wdsr");g2.append(mkE("div","wdsrh","How it’s sung in each song"));CR.forEach((c,j)=>{const d=mkE("label","wdf");d.append(mkE("span","",c.song));const i=mkE("input","b");i.name="sr_"+j;i.value=c.sr||"";i.placeholder=cxRd({...c,sr:""},x.w,x.lang)||x.rd||"Same as the reading above";d.append(i);g2.append(d)});f.append(g2)}
  const bt=mkE("div","wdeb"),rs=mkE("button","b wdrs","Reset progress");rs.type="button";rs.onclick=()=>{if(!confirm("Reset study progress for “"+x.w+"”? It becomes a new card again."))return;const a=wbG(),y=a.find(z=>z.id==x.id);if(y){delete y.c;y.b=0;y.due=0;wbS(a)}wToast("Progress reset");WD.edit=null;wdRender()};
  const cc=mkE("button","b","Cancel");cc.type="button";cc.onclick=()=>{WD.edit=null;wdList(L2)};const sv=mkE("button","b on","Save");sv.type="submit";bt.append(rs,mkE("span","sp"),cc,sv);f.append(bt);
  f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f),a=wbG(),y=a.find(z=>z.id==x.id);if(!y)return;const nw=String(fd.get("w")||"").trim();if(!nw){wToast("The word can’t be empty");return}
-  y.w=nw;y.rd=String(fd.get("rd")||"").trim();y.gl=String(fd.get("gl")||"").trim().slice(0,400);y.nt=String(fd.get("nt")||"").trim().slice(0,400);wbS(a);WD.edit=null;wToast("Saved");wdRender()};
+  y.w=nw;y.rd=String(fd.get("rd")||"").trim();y.gl=String(fd.get("gl")||"").trim().slice(0,400);y.nt=String(fd.get("nt")||"").trim().slice(0,400);{const T=wbCtxRef(y);wbCtx(x).filter(c=>c.song).forEach((c,j)=>{const t=T.find(q=>cxKey(q)==cxKey(c));if(t)t.sr=String(fd.get("sr_"+j)||"").trim().slice(0,60)})}wbS(a);WD.edit=null;wToast("Saved");wdRender()};
  f.addEventListener("keydown",e=>{if(e.key=="Escape"){WD.edit=null;wdList(L2)}});
  setTimeout(()=>{const i=f.querySelector('[name="gl"]');i&&i.focus()},0);return f}
 function wbX(id,on){let X=[];try{X=JSON.parse(ls_("leyu_wbx")||"[]")}catch(e){}X=X.filter(z=>z!=id);if(on)X.push(id);ls_("leyu_wbx",JSON.stringify(X.slice(-1500)))}
@@ -2153,13 +2170,14 @@ function wdCard(){const V=$("#wdv");V.innerHTML="";V.className="rv";const o=wdO(
  const back=mkE("div","fca2");back.hidden=!WD.shown;
  const hr=mkE("hr");back.append(hr);
  if(rev){back.append(mkE("div","fcw",x.w));if(x.line){const l=mkE("div","fcl");wbMark(l,x.line,x.w);back.append(l)}}
- if(x.rd)back.append(mkE("div","fcr",x.rd));
+ {const h=cxRdDiff(x,x);if(h){const d=mkE("div","fcr",h);d.append(mkE("span","fcrs","in this song"));back.append(d);if(x.rd)back.append(mkE("div","fcru","Usually "+x.rd))}else if(x.rd)back.append(mkE("div","fcr",x.rd))}
+ if(x.lr)back.append(mkE("div","fclr",x.lr));
  if(!rev)back.append(mkE("div","fcg2",x.gl||"(no meaning saved)"));
  if(x.nt)back.append(mkE("div","fcn",x.nt));
  if(x.le)back.append(mkE("div","fct","“"+x.le+"”"));
- if(CX.length>1){const al=mkE("div","fcal");al.append(mkE("div","fcalh","Also in"));CX.forEach((q,j)=>{if(j==ci)return;const d=mkE("div","fcali"),l=mkE("div","fcl");wbMark(l,q.line||"",x.w);d.append(l);if(q.le)d.append(mkE("div","fct","“"+q.le+"”"));d.append(mkE("div","fcals",[q.song,q.artist].filter(Boolean).join(" · ")));al.append(d)});back.append(al)}
+ if(CX.length>1){const al=mkE("div","fcal");al.append(mkE("div","fcalh","Also in"));CX.forEach((q,j)=>{if(j==ci)return;const d=mkE("div","fcali"),l=mkE("div","fcl");wbMark(l,q.line||"",x.w);d.append(l);if(q.lr)d.append(mkE("div","fclr",q.lr));if(q.le)d.append(mkE("div","fct","“"+q.le+"”"));const qr=cxRdDiff(q,x),so=mkE("div","fcals",[q.song,q.artist].filter(Boolean).join(" · "));if(qr)so.prepend(mkE("b","fcsg","sung "+qr+" · "));if(q.lrclib){const pb=mkE("button","wdab");pb.innerHTML=ICO.play;pb.title="Hear it in this song";pb.setAttribute("aria-label",pb.title);pb.onclick=()=>wbPlay({...x0,...q});so.append(pb)}d.append(so);al.append(d)});back.append(al)}
  const tools=mkE("div","fctl");const tb=(ic,t,f)=>{const b=mkE("button","b");b.innerHTML=ic+"<span>"+t+"</span>";b.onclick=f;tools.append(b)};
- tb(ICO.spk,"Pronounce",()=>wdSay(x));if(x.lrclib)tb(ICO.play,"Hear it in the song",()=>wbPlay(x));tb(ICO.ed,"Edit",()=>wdQEdit(x));back.append(tools);
+ tb(ICO.spk,"Pronounce",()=>wdSay(x));if(x.lrclib)tb(ICO.play,"Hear it in the song",()=>wbPlay(x));tb(ICO.ed,"Edit",()=>wdQEdit(x));if(x.song)tb(ICO.ed,"Reading in this song",()=>srEdit(x0,x,()=>wdCard()));back.append(tools);
  if(x.song)back.append(mkE("div","fcs",[x.song,x.artist].filter(Boolean).join(" · ")));
  card.append(back);V.append(card);
  const bar=mkE("div","fcb2");
@@ -3442,7 +3460,7 @@ const cl=()=>m.classList.remove("o");$("#edx").onclick=$("#edc").onclick=cl;
 $("#cle").onclick=()=>{$("#cfg").style.display="none";if(!song||!song.lines)return;const b=$("#edl");b.innerHTML="";song.lines.forEach((l,i)=>{const r=document.createElement("div");r.className="er";const t=document.createElement("div");t.className="tm";t.textContent=fmt(l.t||0);t.onclick=()=>seek((l.t||0)+off);const c=document.createElement("div");[["o","Original"],["r","Romanization"],["e","Translation"]].forEach(([k,ph])=>{const x=document.createElement("input");x.placeholder=ph;x.value=l[k]||"";x.dataset.k=k;x.dataset.v=x.value;if(k=="o"&&!x.value)x.className="mt";x.oninput=()=>{if(k=="o")x.classList.toggle("mt",!x.value)};c.append(x)});r.append(t,c);b.append(r)});m.classList.add("o")};
 $("#epa").onclick=()=>{const rows=[...document.querySelectorAll("#edl .er")],ls=$("#ept").value.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!/^\[.*\]$/.test(x)),md=$("#epm").value,only=$("#epo").checked;let it=[];if(md=="x"){for(let i=0;i<ls.length;i+=3)it.push({o:ls[i],r:ls[i+1],e:ls[i+2]})}else it=ls.map(v=>({[md]:v}));let n=0;it.forEach((q,i)=>{const r=rows[i];if(!r)return;for(const k in q){const x=r.querySelector('input[data-k="'+k+'"]');if(x&&q[k]!=null&&(!only||!x.value)){x.value=q[k];if(k=="o")x.classList.toggle("mt",!x.value);n++}}});$("#epi").textContent="Pasted "+it.length+" entries for "+rows.length+" lyric lines; filled "+n+" fields."+(it.length!=rows.length?" Counts differ, so check the alignment below.":"")+" Click Save to keep.";};
 $("#edu").onclick=()=>{if(!song||!song.lines)return;const rs=[...document.querySelectorAll("#edl .er")],ln=song.lines.map((l,i)=>{const c={...l};rs[i]&&rs[i].querySelectorAll("input").forEach(x=>c[x.dataset.k]=x.value);return{t:c.t,o:c.o||"",r:c.r||"",e:c.e||"",w:c.w||[],n:c.n||""}}),g=lg(song),pk={leyu:1,title:song.title||"",artist:song.artist||"",language:g=="oth"?"":g,lines:ln,grammar:song.grammar||[],loops:(song.loops||[]).map(x=>({name:x.name,start:x.start,end:x.end}))},a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(pk,null,1)],{type:"application/json"}));a.download=((song.artist?song.artist+" - ":"")+(song.title||"song")).replace(/[\/\\:*?"<>|]/g,"")+".lyu";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
-$("#eds2").onclick=()=>$("#eds").click();$("#eds").onclick=async()=>{if(song)song.lsLock=1;const ch=[];document.querySelectorAll("#edl .er").forEach((r,i)=>r.querySelectorAll("input").forEach(x=>{const l=song.lines[i],f=x.dataset.k;if(x.value===(x.dataset.v??""))return;ch.push({i,t:l.t||0,f,v:x.value});l[f]=x.value}));ledSave(song,ch);await idb("put",song);L=song.lines;render();cl()}})();(()=>{const h=$("#home");try{if(localStorage.sbc=="1")h.classList.add("sbc")}catch(e){}$("#sbt").onclick=$("#sbo").onclick=()=>{h.classList.toggle("sbc");try{localStorage.sbc=h.classList.contains("sbc")?1:0}catch(e){}const c=h.classList.contains("sbc");$("#sbt").title=c?"Expand sidebar":"Collapse sidebar"};document.querySelectorAll("#sb .sbn button,#npl").forEach(b=>{if(!b.title)b.title=b.textContent.replace(/^[＋+]\s*/,"").trim()});document.querySelectorAll("#sb .row2").forEach(r=>{if(!r.title)r.title=r.textContent.trim()})})();$("#cl2").onclick=clearLoop;
+$("#eds2").onclick=()=>$("#eds").click();$("#eds").onclick=async()=>{if(song)song.lsLock=1;const ch=[];document.querySelectorAll("#edl .er").forEach((r,i)=>r.querySelectorAll("input").forEach(x=>{const l=song.lines[i],f=x.dataset.k;if(x.value===(x.dataset.v??""))return;ch.push({i,t:l.t||0,f,v:x.value});l[f]=x.value}));ledSave(song,ch);wbLedSync(song);await idb("put",song);L=song.lines;render();cl()}})();(()=>{const h=$("#home");try{if(localStorage.sbc=="1")h.classList.add("sbc")}catch(e){}$("#sbt").onclick=$("#sbo").onclick=()=>{h.classList.toggle("sbc");try{localStorage.sbc=h.classList.contains("sbc")?1:0}catch(e){}const c=h.classList.contains("sbc");$("#sbt").title=c?"Expand sidebar":"Collapse sidebar"};document.querySelectorAll("#sb .sbn button,#npl").forEach(b=>{if(!b.title)b.title=b.textContent.replace(/^[＋+]\s*/,"").trim()});document.querySelectorAll("#sb .row2").forEach(r=>{if(!r.title)r.title=r.textContent.trim()})})();$("#cl2").onclick=clearLoop;
 const zm=f=>{const a=vs+vl/2;vl*=f;vs=a-vl/2;cV()};$("#zi").onclick=()=>zm(.5);$("#zo").onclick=()=>zm(2);$("#zf").onclick=()=>{vs=0;vl=dur()||1};
 $("#sg").onclick=e=>{const b=e.target.closest("button");if(!b)return;$("#sn").value=b.dataset.s;document.querySelectorAll("#sg button").forEach(x=>x.classList.toggle("on",x==b))};
 const sfs=v=>{lfs=Math.max(.6,Math.min(2.2,v));document.documentElement.style.setProperty("--fs",lfs)};{const f=d=>{sfs(Math.round((lfs+d)*10)/10);ls_("leyu_fs",String(lfs));scSet("fs",lfs)};$("#fm").onclick=()=>{f(-.1);cfSync()};$("#fp").onclick=()=>{f(.1);cfSync()}}
