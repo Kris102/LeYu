@@ -9,7 +9,7 @@
 Synced lyrics with romanization, translation and a tap-to-look-up dictionary,
 for Chinese, Japanese, Korean and six more languages.
 
-**[Open LeYu →](https://kris102.github.io/LeYu/)**
+**[Open LeYu →](https://kris102.github.io/LeYu/)** · [About LeYu](https://kris102.github.io/LeYu/about/)
 
 </div>
 
