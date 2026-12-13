@@ -2066,7 +2066,7 @@ function wdSay(x){try{const u=new SpeechSynthesisUtterance(x.w);u.lang={zh:"zh-C
 function wdOpen(rev){go("h");tab("wds");if(rev)wdStart()}
 function wbOpen(rev){wdOpen(rev)}
 
-function wdRender(){const V=$("#wdv");if(!V)return;if(WD.mode=="rev"){wdCard();return}
+function wdRender(){const V=$("#wdv");if(!V)return;wdLgSync();if(WD.mode=="rev"){wdCard();return}
  const a=wdAll(),o=wdO();V.innerHTML="";V.className="";
  const hd=mkE("div","wdh"),tt=mkE("div","wdt");tt.append(mkE("h1","srh","Words"));const sub=mkE("div","wdsub");tt.append(sub);hd.append(tt);
  const sp=mkE("span","sp");hd.append(sp);
@@ -2081,7 +2081,7 @@ function wdRender(){const V=$("#wdv");if(!V)return;if(WD.mode=="rev"){wdCard();r
  [["Total",a.length],["New",cf.filter(c=>c.st==0).length],["Learning",cf.filter(c=>c.st==1||c.st==3).length],["Young",cf.filter(c=>c.st==2&&c.ivl<21).length],["Mature",cf.filter(c=>c.st==2&&c.ivl>=21).length]].forEach(([k,v],i)=>{const d=mkE("div","wds1 k"+i);d.append(mkE("b","",String(v)),mkE("span","",k));st.append(d)});V.append(st);
  /* language pills */
  const lp=mkE("div","wdp");const cnt=g=>a.filter(x=>wdLg(x)==g).length;
- [["all","All",a.length],...["zh","ja","ko","bo","hi","ne","tl","vi","th","oth"].map(g=>[g,g=="oth"?"Other":LGN[g],cnt(g)]).filter(z=>z[2])].forEach(([k,n,c])=>{const b=mkE("button","b"+(WD.lg==k?" on":""));b.append(n+" ",mkE("small","",String(c)));b.onclick=()=>{WD.lg=k;wdRender()};lp.append(b)});
+ [["all","All",a.length],...["zh","ja","ko","bo","hi","ne","tl","vi","th","oth"].map(g=>[g,g=="oth"?"Other":LGN[g],cnt(g)]).filter(z=>z[2])].forEach(([k,n,c])=>{const b=mkE("button","b"+(WD.lg==k?" on":""));b.append(n+" ",mkE("small","",String(c)));b.onclick=()=>{WD.lg=k;WD.pickXl=xl;wdRender()};lp.append(b)});
  /* search, status, sort */
  const tb=mkE("div","wdtb"),s=mkE("input","b wdq");s.placeholder="Search words, meanings, lyrics, songs";s.value=WD.q;s.oninput=()=>{WD.q=s.value;wdList(L2)};
  const mk=(opts,cur,f,lab)=>{const x=mkE("select","b wds");x.setAttribute("aria-label",lab);opts.forEach(([v,t])=>{const p=mkE("option","",t);p.value=v;x.append(p)});x.value=cur;x.onchange=()=>f(x.value);return x};
@@ -2156,7 +2156,9 @@ function wdPick(){const o=wdO(),ct=wdCt(),now=Date.now(),end=wdEnd(),a=wdAll().f
   /* a word's reverse card waits until its front card has been seen */
   const nn=n.find(({x,k})=>k=="f"||x.c.f.st!=0);if(nn)return nn}
  const ahead=lrn.find(({x,k})=>x.c[k].due<=now+20*MIN);return ahead||null}
-function wdStart(){try{sessionStorage.leyu_wdrev="1"}catch(e){}WD.mode="rev";WD.hist=[];WD.cur=null;wdCard()}
+/* Words and Study follow the language you're exploring (if you've saved words in it), until you pick another filter yourself; switching the Explore language hands control back. */
+function wdLgSync(){if(typeof xl=="undefined"||WD.pickXl===xl)return;WD.lg=wdAll().some(x=>wdLg(x)==xl)?xl:"all";WD.pickXl=null}
+function wdStart(){wdLgSync();try{sessionStorage.leyu_wdrev="1"}catch(e){}WD.mode="rev";WD.hist=[];WD.cur=null;wdCard()}
 function wdQuit(){try{sessionStorage.removeItem("leyu_wdrev")}catch(e){}WD.mode="list";WD.cur=null;wdRender()}
 function wdCard(){const V=$("#wdv");V.innerHTML="";V.className="rv";const o=wdO();
  const fl=wdAll().filter(x=>WD.lg=="all"||wdLg(x)==WD.lg),cn=wdCount(fl,o);
