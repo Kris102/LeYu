@@ -1815,8 +1815,18 @@ Return only JSON: {"lines":[{"i":1,"t":"...","r":"..."}]} with exactly one entry
 ${i?"(This continues an earlier part of the same song.)\n":""}Lines:
 ${part.map((x,k)=>(k+1)+". "+x).join("\n")}`;
   const j=await gem(pr);(j.lines||[]).forEach(x=>{const o=part[(+x.i||0)-1];if(o&&x.t)out[o]={t:String(x.t).trim(),r:String(x.r||"").trim()}})}
- let n=0;ls.forEach(l=>{const x=out[l.o.trim()];if(!x)return;n++;if(TL=="en")l.e=x.t;else(l.tx=l.tx||{})[TL]=x.t;if(x.r&&rom&&!(Array.isArray(l.w)&&l.w.length)&&x.r.toLowerCase()!=l.o.toLowerCase())l.r=x.r});
- if(n<ls.length*.6)throw new Error(AIN()+" skipped too many lines");ls.forEach(l=>(l.ai=l.ai||{})[TL]=1);return n}
+ const n=aiApply(s,TL,out);if(!n)throw new Error(AIN()+" skipped too many lines");aiShPut(s,TL,out);return n}
+/* put AI results ({original line: {t, r}}) on the song's lines; 0 if they cover too little of it */
+function aiApply(s,TL,out){const rom=ROM[lg(s)],ls=(s.lines||[]).filter(l=>l.o&&l.o.trim());let n=0;
+ ls.forEach(l=>{const x=out[l.o.trim()];if(!x||!x.t)return;n++});if(!ls.length||n<ls.length*.6)return 0;
+ ls.forEach(l=>{const x=out[l.o.trim()];if(x&&x.t){if(TL=="en")l.e=x.t;else(l.tx=l.tx||{})[TL]=x.t;if(x.r&&rom&&!(Array.isArray(l.w)&&l.w.length)&&x.r.toLowerCase()!=l.o.toLowerCase())l.r=x.r}(l.ai=l.ai||{})[TL]=1});return n}
+/* Shared AI results: once anyone signed in translates a song with Gemini or Claude, it's kept in Firestore (aishare/{song}_{language})
+   and every later visitor gets it straight away, with or without an AI key. Only songs with a public id (LRCLIB or YouTube) are shared. */
+const aiShK=(s,TL)=>{const k=scKey(s);return/^[ly]/.test(k)&&!FILE?k+"_"+TL:""};
+async function aiShGet(s,TL){const k=aiShK(s,TL);if(!k)return 0;try{const F0=FB||await Promise.race([fbInit(),new Promise(r=>setTimeout(()=>r(null),4000))]);if(!F0)return 0;
+ const d=await Promise.race([F0.F.getDoc(F0.F.doc(F0.db,"aishare",k)),new Promise((_,j)=>setTimeout(()=>j(0),5000))]);if(!d.exists())return 0;return aiApply(s,TL,JSON.parse(d.data().d||"{}"))}catch(e){return 0}}
+async function aiShPut(s,TL,out){const k=aiShK(s,TL);if(!k||!fbU||!FB)return;try{const F=FB.F,r=F.doc(FB.db,"aishare",k);const d=JSON.stringify(out);if(d.length>250000)return;
+ if((await F.getDoc(r)).exists())return;await F.setDoc(r,{d,lang:lg(s),tl:TL,title:String(s.title||"").slice(0,200),artist:String(s.artist||"").slice(0,200),by:fbU.uid,m:AIN(),at:F.serverTimestamp()})}catch(e){}}
 const aiWC=new Map;
 async function aiWord(q,l,g,s){const TL=TLG(),k=[q,l.o,TL].join("|");if(aiWC.has(k))return aiWC.get(k);const lang=LGE[g]||LGE[lg(s)]||"the song's language";
  const p=gem(`Explain one word from a ${lang} song lyric to a learner, in ${tlName(TL)}.
@@ -1830,6 +1840,7 @@ function aiKeySet(kind){const C=kind=="claude",K=C?"leyu_cl":"leyu_gem",N=C?"Cla
  ls_(K,v.trim());if(v.trim())ls_("leyu_aip",kind);gmStop=0;gmSaid=0;accUI&&accUI();if(!v.trim()){wToast(N+" key removed");return}
  gem('Reply with only this JSON: {"ok":true}',GML).then(()=>{wToast(N+" is on");if(song)enrich(song)}).catch(e=>wToast(e.message=="badkey"?"That "+N+" key isn’t valid. Check it and try again.":e.message=="limit"?N+" key saved, but it can’t be used right now (limit or credit).":N+" key saved, but "+N+" didn’t answer: "+e.message))}
 async function enrich(s){if(krFill(s)&&s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y;if(!s._tmp)idb("put",s)}const id=++en,hl=HLM[lg(s)]||"auto",TL=TLG(),tx=TL!="en"&&!tlSame(s);
+ if((s.lines||[]).some(l=>l.o&&l.o.trim()&&!(l.ai&&l.ai[TL]))&&await aiShGet(s,TL)){if(id!=en)return;if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}if(!s._tmp)idb("put",s)}if(id!=en)return;
  const aiTodo=GMK()&&(s.lines||[]).some(l=>l.o&&l.o.trim()&&!(l.ai&&l.ai[TL]));let romOnly=GMK()&&!aiTodo?1:0;
  if(aiTodo&&Date.now()>=gmStop){await new Promise(r=>setTimeout(r,1200));if(id!=en)return;const st=$("#st");st.textContent="Translating with "+AIN()+"…";let ok=0;try{ok=await aiSong(s,TL)}catch(e){if(e.message=="badkey")wToast("Your "+AIN()+" key isn’t working, so LeYu is using Google Translate. Update it in the profile menu.");else if(e.message!="limit"&&e.message!="off")console.warn(AIN()+":",e.message)}
   if(id!=en)return;st.textContent="";if(ok){if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}if(!s._tmp)idb("put",s);romOnly=1}}
