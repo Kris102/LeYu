@@ -1520,6 +1520,7 @@ function dTail(w,l){const row=w.closest(".c-o,.c-r");let tail=w.dataset.o||w.tex
  return tail.replace(/^\s+/,"").split(/[\s、。，,.!?！？「」『』（）()…・~～“”"'：:；;།༎]/)[0]}
 const dLinks=(g,w)=>XHL[g]?[["Google Translate","https://translate.google.com/?sl="+g+"&tl=en&text="+encodeURIComponent(w)],["Wiktionary","https://en.wiktionary.org/wiki/"+encodeURIComponent(w)]]:g=="zh"?[["Pleco","plecoapi://x-callback-url/s?q="+encodeURIComponent(w)],["MDBG","https://www.mdbg.net/chinese/dictionary?wdqb="+encodeURIComponent(w)]]:g=="ja"?[["Jisho","https://jisho.org/search/"+encodeURIComponent(w)],["Weblio","https://ejje.weblio.jp/content/"+encodeURIComponent(w)]]:g=="ko"?[["Naver","https://korean.dict.naver.com/koendict/#/search?query="+encodeURIComponent(w)],["KRDict","https://krdict.korean.go.kr/eng/dicSearch/search?nation=eng&nationCode=6&mainSearchWord="+encodeURIComponent(w)]]:[];
 const pop=$("#pop");
+addEventListener("resize",()=>{if(pop.style.display!="block")return;const W=pop.offsetWidth,H=pop.offsetHeight;pop.style.left=Math.max(8,Math.min(parseFloat(pop.style.left)||8,innerWidth-W-8))+"px";pop.style.top=Math.max(8,Math.min(parseFloat(pop.style.top)||8,innerHeight-H-8))+"px"});
 $("#ly").onclick=e=>{const w=e.target.closest(".w");if(!w){pop.style.display="none";return}const t=w.textContent,tk=t.toLowerCase(),l=L[+w.closest(".l").dataset.i]||{};
  const ws=(l.w||[]).filter(Array.isArray),lc=v=>String(v||"").toLowerCase(),key=lc(w.dataset.o||t);
  let m=w.dataset.k!=null?(l.w||[])[+w.dataset.k]:null;
