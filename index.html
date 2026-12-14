@@ -345,6 +345,9 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .pdx{margin-top:8px}.pe{padding:9px 0;border-top:1px solid rgba(255,255,255,.08)}.pdx .pe:first-child{border-top:0;padding-top:2px}
 .pe .ph{font-size:17px;font-weight:700}.pe .ph small{font-weight:500;color:var(--dim);margin-left:8px;font-size:13px}
 .pwhy{font-size:12px;color:#ffc07a;margin-top:3px}.ptgs{margin-top:4px}.ptg{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.1);color:#ffe0ec;margin:0 4px 0 0}.ptg.c{background:rgba(80,200,120,.18);color:#6fdc8c}
+.ptg.hk{background:rgba(243,182,207,.16);color:#f3b6cf}
+.pex{margin-top:6px;font-size:14px;line-height:1.45}.pex small{display:block;font-size:12.5px;color:var(--dim)}
+.fcex{margin-top:14px;display:flex;flex-direction:column;gap:8px;max-width:560px}.fcex .pex{font-size:16px}.fcex .pex small{font-size:13px}.fchk{display:inline-block;margin-left:8px;vertical-align:middle;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(243,182,207,.16);color:#f3b6cf}
 .pe ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.42}.pe li{margin:3px 0}.pe .pp{display:block;font-size:11px;color:var(--dim);font-style:italic}
 .psx{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-top:10px}
 .pf{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.08);font-size:12px}.pf:empty{display:none}#pop .pf a{color:var(--ac);display:inline;margin:0}.pf .src{color:var(--dim);margin-left:auto}
@@ -1435,6 +1438,13 @@ const DN={zh:256,ja:1024,ko:256},DC=new Map;
 const dSh=(k,n)=>{const c=[...k];return(c[0].codePointAt(0)*65599+(c.length>1?c[1].codePointAt(0):0))%n};
 const dLoad=(g,i)=>{const k=g+i;if(!DC.has(k))DC.set(k,FILE?Promise.resolve({}):fetch("dict/"+g+"/"+i+".json").then(r=>r.ok?r.json():{}).catch(()=>({})));return DC.get(k)};
 const dGet=async(g,k)=>k?((await dLoad(g,dSh(k,DN[g])))[k]||null):null;
+/* HSK level, part-of-speech meanings and graded example sentences (Roxaleen/hsk-annotated-corpus, built by tools/build_hsk.py into dict/hsk) */
+const hskGet=async k=>{try{if(!k)return null;let v=(await dLoad("hsk",dSh(k,256)))[k];if(typeof v=="string"){k=v.slice(1);v=(await dLoad("hsk",dSh(k,256)))[k]}return Array.isArray(v)?{w:k,lv:v[0],f:v[1],ex:v[2]||[]}:null}catch(e){return null}};
+const hskTx=n=>n>6?"HSK 7–9":"HSK "+n;
+/* the examples are simplified: show them in traditional when the word was looked up in traditional (char map plus word overrides, dict/hsk/s2t.json) */
+let S2T=null;const hskS2T=()=>S2T||(S2T=fetch("dict/hsk/s2t.json").then(r=>r.ok?r.json():{}).catch(()=>({})));
+const s2t=(m,z)=>{let o="",i=0;while(i<z.length){let n=4;for(;n>1;n--)if(m[z.substr(i,n)])break;const k=z.substr(i,n);o+=m[k]||k;i+=n}return o};
+const hskEx=async(h,el,n,q)=>{const m=q&&q!=h.w?await hskS2T():null;if(!el.isConnected)return;h.ex.slice(0,n).forEach(([z,e])=>{const d=document.createElement("div");d.className="pex";d.append(m?s2t(m,z):z);const sm=document.createElement("small");sm.textContent=e;d.append(sm);el.append(d)})};
 /* Japanese de-conjugation: rules [ending, replacement, from-types, to-type, label] */
 const DR=[],DRr=(a,b,i,o,w)=>DR.push([a,b,i,o,w]);
 ["ます","ました","ません","ませんでした","ましょう","まして"].forEach(x=>DRr(x,"",["*"],"stem","polite"));
@@ -1508,7 +1518,9 @@ $("#ly").onclick=e=>{const w=e.target.closest(".w");if(!w){pop.style.display="no
   res.items.forEach((it,ix)=>{const pe=mk("pe",null,box),ph=mk("ph",null,pe);ph.append(it.hw);if(!ix&&it.hw==hd.textContent&&(!it.rd||it.rd==rd.textContent))ph.remove();if(it.rd&&!(it.hw==res.m&&rd.textContent==it.rd)){const s=document.createElement("small");s.textContent=it.rd;ph.append(s)}
    if(it.why)mk("pwhy",it.why,pe);if(it.tags.length){const tg=mk("ptgs",null,pe);it.tags.forEach(x=>{const s=document.createElement("span");s.className="ptg"+(x=="common"?" c":"");s.textContent=x;tg.append(s)})}
    const ol=document.createElement("ol");it.defs.slice(0,6).forEach(([pp,gl])=>{const li=document.createElement("li");if(pp){const s=document.createElement("span");s.className="pp";s.textContent=pp;li.append(s)}li.append(gl);ol.append(li)});pe.append(ol)});
-  dLinks(g,res.m).forEach(([n,u])=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent=n;foot.append(a)});const sc=document.createElement("span");sc.className="src";sc.textContent=res.src;foot.append(sc);place()}).catch(goo)};
+  dLinks(g,res.m).forEach(([n,u])=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.textContent=n;foot.append(a)});const sc=document.createElement("span");sc.className="src";sc.textContent=res.src;foot.append(sc);place();
+  if(g=="zh")hskGet(res.m).then(h=>{if(!h||!box.isConnected)return;const pe=box.querySelector(".pe");if(pe){let tg=pe.querySelector(".ptgs");if(!tg){tg=document.createElement("div");tg.className="ptgs";const ol=pe.querySelector("ol");pe.insertBefore(tg,ol)}const t=document.createElement("span");t.className="ptg hk";t.textContent=hskTx(h.lv);t.title="HSK level of this word";tg.prepend(t)}
+   if(h.ex.length){mk("psx","Examples",box);hskEx(h,box,2,res.m).then(place)}place()})}).catch(goo)};
 function tick(){requestAnimationFrame(tick);if(!buf&&!song)return;draw();{const f=L.find(x=>x.t!=null),k=$("#skp");k.style.display=f&&has()&&f.t+off-1>2&&pos()<f.t+off-1&&!skpX?"flex":"none"}updBar();
  const p=pos();if((isYT()||isAU())&&playing&&loopOn&&A!=null&&B>A&&p>=B){play(A);return}let c=-1;for(let i=0;i<L.length;i++){if(L[i].t+off<=p)c=i;else break}
  const po=pop.style.display=="block";
@@ -2196,6 +2208,7 @@ function wdCard(){const V=$("#wdv");V.innerHTML="";V.className="rv";const o=wdO(
  if(x.nt)back.append(mkE("div","fcn",x.nt));
  if(x.le)back.append(mkE("div","fct","“"+x.le+"”"));
  if(CX.length>1){const al=mkE("div","fcal");al.append(mkE("div","fcalh","Also in"));CX.forEach((q,j)=>{if(j==ci)return;const d=mkE("div","fcali"),l=mkE("div","fcl");wbMark(l,q.line||"",x.w);d.append(l);if(q.lr)d.append(mkE("div","fclr",q.lr));if(q.le)d.append(mkE("div","fct","“"+q.le+"”"));const qr=cxRdDiff(q,x),so=mkE("div","fcals",[q.song,q.artist].filter(Boolean).join(" · "));if(qr)so.prepend(mkE("b","fcsg","sung "+qr+" · "));if(q.lrclib){const pb=mkE("button","wdab");pb.innerHTML=ICO.play;pb.title="Hear it in this song";pb.setAttribute("aria-label",pb.title);pb.onclick=()=>wbPlay({...x0,...q});so.append(pb)}d.append(so);al.append(d)});back.append(al)}
+ if(wdLg(x0)=="zh"){const ex=mkE("div","fcex");back.append(ex);hskGet(x.w).then(h=>{if(!h||!ex.isConnected)return;const r=back.querySelector(".fcr")||card.querySelector(".fcw");if(r)r.append(mkE("span","fchk",hskTx(h.lv)));if(h.ex.length){ex.append(mkE("div","fcalh","More examples"));hskEx(h,ex,2,x.w)}})}
  const tools=mkE("div","fctl");const tb=(ic,t,f)=>{const b=mkE("button","b");b.innerHTML=ic+"<span>"+t+"</span>";b.onclick=f;tools.append(b)};
  tb(ICO.spk,"Pronounce",()=>wdSay(x));if(x.lrclib)tb(ICO.play,"Hear it in the song",()=>wbPlay(x));tb(ICO.ed,"Edit",()=>wdQEdit(x));if(x.song)tb(ICO.ed,"Reading in this song",()=>srEdit(x0,x,()=>wdCard()));back.append(tools);
  if(x.song)back.append(mkE("div","fcs",[x.song,x.artist].filter(Boolean).join(" · ")));
