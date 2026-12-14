@@ -1117,7 +1117,16 @@ input,textarea,select{font-size:16px!important}
 #accm .a2o{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:rgba(255,255,255,.85);font-size:13.5px;padding:8px 6px;border-radius:10px;cursor:pointer}
 #accm .a2o:hover{background:rgba(255,255,255,.07)}#accm .a2o svg{width:16px;height:16px;color:rgba(255,255,255,.55)}
 #accm .a2w{background:none;border:0;color:rgba(255,255,255,.4);font-size:12px;padding:8px 6px;cursor:pointer}#accm .a2w:hover{color:#fca5a5}
-#accm .a2cr{text-align:center;font-size:11.5px;color:rgba(255,255,255,.35);padding:8px 0 4px}#accm .a2cr a{color:rgba(255,255,255,.55);text-decoration:none}#accm .a2cr a:hover{color:#fff}
+#accm .a2g{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.1);margin:0 -8px;padding:6px 0}
+#accm .a2g .a2i{gap:16px;padding:10px 18px;border-radius:0;font-size:14.5px;color:#fff;min-height:44px}
+#accm .a2g .a2i>svg:first-child{width:22px;height:22px;color:#fff;opacity:.9}
+#accm .a2g .a2i span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#accm .a2g .a2ch{color:rgba(255,255,255,.7)}
+#accm .a2sw input{display:none}#accm .a2sw i{flex:none;width:34px;height:20px;border-radius:999px;background:rgba(255,255,255,.2);position:relative;transition:background .2s}#accm .a2sw i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}#accm .a2sw input:checked+i{background:var(--ac)}#accm .a2sw input:checked+i::after{transform:translateX(14px)}
+#accm .a2g .a2w{align-self:flex-start;margin:0 0 0 56px;padding:2px 0 6px}
+#accm .a2ln{display:flex!important;flex-direction:row!important;align-items:center;gap:5px;font-size:12.5px;color:rgba(255,255,255,.7);margin-top:4px;white-space:nowrap}#accm .a2ln span{overflow:hidden;text-overflow:ellipsis}#accm .a2ln svg{width:14px;height:14px;flex:none}
+#accm>.a2ln{margin:0;padding:0 10px 12px}#accm>.a2ln.u{padding-left:64px;margin-top:-6px}
+.a2cr{text-align:center;font-size:11.5px;color:rgba(255,255,255,.35);padding:8px 0 4px}#accm .a2cr a{color:rgba(255,255,255,.55);text-decoration:none}#accm .a2cr a:hover{color:#fff}
 
 /* interest chips: no emoji, check mark when picked; picture tiles once images exist */
 .onk .onch{display:inline-flex;align-items:center;gap:0;padding:9px 16px;font-weight:500;transition:background .15s,color .15s,border-color .15s,padding .15s}
@@ -2832,7 +2841,7 @@ addEventListener("pointerdown",e=>{const m=$("#lsm");if(m&&e.target.closest&&!e.
    Songs → users/{uid}/songs/{id} as JSON (audio files stay on each device, small covers go along);
    playlists, recent searches and view settings → users/{uid}/meta/prefs. Newest change wins. ===== */
 const FBC={apiKey:"AIzaSyCP5Su1rSJ6aUpIuSW776W34YGEoLmjDI8",authDomain:"leyu-ff702.firebaseapp.com",projectId:"leyu-ff702",storageBucket:"leyu-ff702.firebasestorage.app",messagingSenderId:"352853395098",appId:"1:352853395098:web:7c06467bf9d077b4390123",measurementId:"G-EK5XWSYPNV"}; /* Firebase web config (public by design; access is limited by the Firestore rules) */
-const FBV="12.0.0",SYK=["leyu_pl","leyu_rs","leyu_rc","leyu_vf","leyu_xl","leyu_bg","leyu_onb","leyu_tst","leyu_sc","leyu_fs","leyu_ws","leyu_est","leyu_vp","leyu_wb","leyu_wbo","leyu_pm","leyu_lvf","leyu_xh","leyu_xhoff","leyu_xhon","leyu_name","leyu_tl","leyu_h1","leyu_h2","leyu_krd","leyu_zpy","leyu_jfg","leyu_wbx","leyu_led","leyu_fyl","leyu_fyo","leyu_lk","leyu_thm"];
+const FBV="12.0.0",SYK=["leyu_pl","leyu_rs","leyu_rc","leyu_vf","leyu_xl","leyu_bg","leyu_onb","leyu_tst","leyu_sc","leyu_fs","leyu_ws","leyu_est","leyu_vp","leyu_wb","leyu_wbo","leyu_pm","leyu_lvf","leyu_xh","leyu_xhoff","leyu_xhon","leyu_name","leyu_tl","leyu_h1","leyu_h2","leyu_krd","leyu_zpy","leyu_jfg","leyu_wbx","leyu_led","leyu_fyl","leyu_fyo","leyu_lk","leyu_thm","leyu_mfx"];
 let FB=null,fbQ=new Map,fbT=0,fbPull=0,fbSeen=0,fbLast=0,fbBusy=0,fbErr="",fbOff=[];
 async function fbInit(){if(FB||!FBC||FILE)return FB;const u=m=>import("https://www.gstatic.com/firebasejs/"+FBV+"/firebase-"+m+".js");
  const[A,Au,F]=await Promise.all([u("app"),u("auth"),u("firestore")]);const app=A.initializeApp(FBC);
@@ -3163,7 +3172,7 @@ function wStop(){document.body.classList.remove("kawaii")}
 addEventListener("keydown",e=>{if($("#wv").hidden||(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]")))return;
  const k=e.key.length==1?e.key.toLowerCase():({ArrowUp:"U",ArrowDown:"D",ArrowLeft:"L",ArrowRight:"R"})[e.key]||"";if(!k)return;wKeys=(wKeys+k).slice(-16);const an=curTab=="w:anime",z=wKeys,end=w=>z.endsWith(w)&&(wKeys="",1);
  if(end("UUDDLRLRba"))wEgg(an?"domain":"daebak");else if(end("nani"))wEgg("nani");else if(end("dattebayo"))wEgg("ninja");else if(end("saranghae"))wEgg("heart");else if(end("aigoo"))wEgg("aigoo");else if(end("hwaiting")||end("fighting"))wEgg("fighting")});
-addEventListener("pointermove",e=>{if(!document.body.classList.contains("kawaii")||Math.random()<.6)return;const s=document.createElement("i");s.className="wspk";s.textContent=["✦","✧","♡","⋆"][Math.random()*4|0];s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.append(s);setTimeout(()=>s.remove(),900)},{passive:true});
+addEventListener("pointermove",e=>{if(!document.body.classList.contains("kawaii")||Math.random()<.6||ls_("leyu_mfx")=="0")return;const s=document.createElement("i");s.className="wspk";s.textContent=["✦","✧","♡","⋆"][Math.random()*4|0];s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.append(s);setTimeout(()=>s.remove(),900)},{passive:true});
 /* Player: songs from a world get a light themed effect (petals, rain, or Goblin’s snow) */
 async function wTheme(){const p=$("#player");p.querySelectorAll(".pwfx").forEach(x=>x.remove());document.body.dataset.world="";if(!song)return;
  if(!WID){const a=await xLoad();WID=new Map;for(const[w,ss]of Object.entries(a.worlds||{}))for(const S of ss)for(const it of S.items||[])WID.set(it.lrclib,[w,S.k])}
@@ -3209,13 +3218,19 @@ const A2I={sync:A2S('<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 
  key:A2S('<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2 2"/>'),
  fb:A2S('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>'),
  pv:A2S('<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
+ user:A2S('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
+ moon:A2S('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'),
+ globe:A2S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+ tr:A2S('<path d="M4 5h8M8 3v2M6 5c0 4 2.5 7 6 8M10 5c0 4-2.5 7-6 8"/><path d="m13 21 4-9 4 9M14.5 18h5"/>'),
+ heart:A2S('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
+ mouse:A2S('<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/>'),
  out:A2S('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'),
  chev:'<svg class="a2ch" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>'};
 const myName=()=>ls_("leyu_name")||(fbU&&fbU.displayName)||"";
 let accView="";
 const SETP={lang:"Languages",fav:"Favourite artists",ai:"AI & integrations",pref:"Preferences"};
 function acSet(m,mk){const cl=()=>$("#accm").style.display="none",sub=accView.split(":")[1]||"",nav=v=>{accView=v;accUI();$("#accm").scrollTop=0};
- const hd=mk("div","a2bk");hd.innerHTML='<button class="a2bb" aria-label="Back">‹</button><b></b>';hd.querySelector("b").textContent=SETP[sub]||"Settings";hd.querySelector("button").onclick=e=>{e.stopPropagation();nav(sub?"set":"")};
+ const hd=mk("div","a2bk");hd.innerHTML='<button class="a2bb" aria-label="Back">‹</button><b></b>';hd.querySelector("b").textContent=SETP[sub]||"Settings";hd.querySelector("button").onclick=e=>{e.stopPropagation();nav("")};
  if(!sub){const L0=mk("div","a2l"),O=jG("leyu_onb")||{},nf=Object.values(lkG().f).reduce((n,o)=>n+Object.keys(o).length,0),T={"":"Dark",light:"Light",auto:"Auto"};
   [["lang",A2I.pz,(O.langs||[]).map(l=>LGE[l]||l).concat(Object.keys(XHL).filter(xhOn).map(k=>XHL[k][1])).slice(0,3).join(", ")||"Levels, languages"],
    ["fav",A2I.pz,nf?nf+" artist"+(nf>1?"s":""):"None yet"],
@@ -3225,6 +3240,7 @@ function acSet(m,mk){const cl=()=>$("#accm").style.display="none",sub=accView.sp
  const L=mk("div","a2l"),it=(ic,t,f,tag)=>{const b=document.createElement("button");b.className="a2i";b.innerHTML=ic+"<span></span>"+(tag?'<small></small>':"")+A2I.chev;b.querySelector("span").textContent=t;if(tag)b.querySelector("small").textContent=tag;b.onclick=()=>{cl();f()};L.append(b);return b};
  if(sub=="pref"){mk("div","a2sh","Appearance");
  {const r=mk("label","a2tg a2tl");r.innerHTML='<span>Theme</span><select class="b"><option value="">Dark</option><option value="light">Light</option><option value="auto">Match my device</option></select>';const se=r.querySelector("select");se.value=ls_("leyu_thm")||"";se.onclick=e=>e.stopPropagation();se.onchange=()=>{ls_("leyu_thm",se.value);thmApply()}}
+ {const r=mk("label","a2tg");r.innerHTML='<span>Mouse effects (cursor trail, background follows the mouse)</span><input type="checkbox"><i></i>';const c=r.querySelector("input");c.checked=mfxOn();c.onchange=()=>mfxSet(c.checked)}
  mk("div","a2sh","Lyrics");
  {const r=mk("label","a2tg a2tl");r.innerHTML='<span>Translate lyrics into</span><select class="b"></select>';const se=r.querySelector("select");TLS.forEach(([v,n])=>se.add(new Option(n,v)));se.value=TLG();se.onchange=()=>tlSet(se.value);se.onclick=e=>e.stopPropagation()}
  mk("div","a2sh","For you");
@@ -3251,21 +3267,24 @@ function acSet(m,mk){const cl=()=>$("#accm").style.display="none",sub=accView.sp
  it2(A2I.key,"YouTube API key",()=>$("#dkey").onclick(),ytKey()?"Set":"Optional").title="Optional: lets LeYu find each song’s video automatically"}
  if(sub=="pref"){mk("div","a2sh","Words");const L3=mk("div","a2l"),b3=it(A2I.sync,"Recover saved words",wbRecover);L3.append(b3);
  mk("div","a2sh","Privacy");const row=mk("label","a2tg");row.innerHTML='<span>Share usage stats to help improve LeYu</span><input type="checkbox"><i></i>';const cb=row.querySelector("input");cb.checked=anOK();cb.onchange=()=>anSet(cb.checked)}L.remove()}
-function acMore(m,mk){if(accView.startsWith("set"))return acSet(m,mk);const S=stG(),cl=()=>$("#accm").style.display="none";
- const box=mk("div","a2st"),sk=(S.last==today()||S.last==new Date(Date.now()-864e5).toLocaleDateString("en-CA")?S.streak||0:0);
- [[sk,"day streak",A2I.fire],[S.plays||0,"songs"],[S.words||0,"words"]].forEach(([v,l,ic])=>{const d=document.createElement("div");d.innerHTML="<b></b><span></span>";d.querySelector("b").innerHTML=(ic||"")+"<em></em>";d.querySelector("em").textContent=v;d.querySelector("span").textContent=l;box.append(d)});
- const L=mk("div","a2l"),it=(ic,t,f,tag)=>{const b=document.createElement("button");b.className="a2i";b.innerHTML=ic+"<span></span>"+(tag?'<small></small>':"")+A2I.chev;b.querySelector("span").textContent=t;if(tag)b.querySelector("small").textContent=tag;b.onclick=()=>{cl();f()};L.append(b);return b};
- it(A2I.pz,"Personalize",()=>onbShow(1));
- {const nb=it(A2I.pz,"Username",()=>{},myName()||"Not set");nb.onclick=e=>{e.stopPropagation();const w=document.createElement("div");w.className="a2nm";w.innerHTML='<input class="b" maxlength="40" placeholder="Your name"><button class="b on">Save</button>';
+function acMore(m,mk){if(accView.startsWith("set"))return acSet(m,mk);const S=stG(),cl=()=>$("#accm").style.display="none",nav=v=>{accView=v;accUI();$("#accm").scrollTop=0};
+ const sk=(S.last==today()||S.last==new Date(Date.now()-864e5).toLocaleDateString("en-CA")?S.streak||0:0);
+ {const ln=document.createElement("div");ln.className="a2ln";ln.innerHTML=A2I.fire+"<span></span>";ln.querySelector("span").textContent=sk+"-day streak · "+(S.plays||0)+" song"+(S.plays==1?"":"s")+" · "+(S.words||0)+" word"+(S.words==1?"":"s");if(m.querySelector(".ach"))ln.classList.add("u");m.append(ln)}
+ let G;const grp=()=>G=mk("div","a2g"),it=(ic,t,v,f,sub)=>{const b=document.createElement("button");b.className="a2i";b.innerHTML=ic+"<span></span>"+(sub?A2I.chev:"");b.querySelector("span").textContent=t+(v?": "+v:"");b.onclick=e=>{if(sub){e.stopPropagation();f()}else{cl();f()}};G.append(b);return b};
+ grp();it(A2I.pz,"Personalize","",()=>onbShow(1));
+ {const nb=it(A2I.user,"Username",myName()||"Not set",()=>{});nb.onclick=e=>{e.stopPropagation();const w=document.createElement("div");w.className="a2nm";w.innerHTML='<input class="b" maxlength="40" placeholder="Your name"><button class="b on">Save</button>';
   const inp=w.querySelector("input");inp.value=myName();const save=()=>{const v=inp.value.trim().slice(0,40);ls_("leyu_name",v);if(fbU&&FB&&v)try{FB.Au.updateProfile(fbU,{displayName:v}).catch(()=>{});FB.F.setDoc(fbRef(),{name:v},{merge:true}).catch(()=>{})}catch(e){}accUI()};
   w.querySelector("button").onclick=e=>{e.stopPropagation();save()};inp.onkeydown=e=>{if(e.key=="Enter")save();if(e.key=="Escape")accUI()};w.onclick=e=>e.stopPropagation();nb.replaceWith(w);inp.focus();inp.select()}}
- {const b=it(A2I.pz,"Settings",()=>{},"Languages, AI, theme");b.onclick=e=>{e.stopPropagation();accView="set";accUI();$("#accm").scrollTop=0}}
- it(A2I.fb,"Feedback & Support",()=>fbkShow());
- it(A2I.pv,"Privacy",()=>privacy());
- if(ls_("leyu_dev")=="1")it(A2I.sync,"Export timing fixes",()=>fxExport(),"Creator");
- const f=mk("div","a2f");
- if(fbU){const o=document.createElement("button");o.className="a2o";o.innerHTML=A2I.out+"<span>Sign out</span>";o.onclick=async()=>{await fbSignOut();cl()};f.append(o);
-  const w=document.createElement("button");w.className="a2w";w.textContent="Delete cloud data";w.onclick=fbWipe;f.append(w)}
+ grp();{const O=jG("leyu_onb")||{},nf=Object.values(lkG().f).reduce((n,o)=>n+Object.keys(o).length,0),T={"":"Dark",light:"Light",auto:"Device theme"};
+  it(A2I.moon,"Appearance",T[ls_("leyu_thm")||""],()=>nav("set:pref"),1);
+  it(A2I.globe,"Languages",(O.langs||[]).map(l=>LGE[l]||l).concat(Object.keys(XHL).filter(xhOn).map(k=>XHL[k][1])).slice(0,3).join(", ")||"Not set",()=>nav("set:lang"),1);
+  it(A2I.tr,"Translate into",(TLS.find(([v])=>v==TLG())||[,""])[1],()=>nav("set:pref"),1);
+  it(A2I.heart,"Favourite artists",nf?String(nf):"None yet",()=>nav("set:fav"),1);
+  it(A2I.key,"AI",AIP()=="gemini"||AIP()=="claude"?AIN()+" on":"Off",()=>nav("set:ai"),1);
+  {const r=document.createElement("label");r.className="a2i a2sw";r.innerHTML=A2I.mouse+'<span>Mouse effects</span><input type="checkbox"><i></i>';const c=r.querySelector("input");c.checked=mfxOn();c.onchange=()=>mfxSet(c.checked);r.onclick=e=>e.stopPropagation();G.append(r)}}
+ grp();it(A2I.fb,"Feedback & Support","",()=>fbkShow());it(A2I.pv,"Privacy","",()=>privacy());
+ if(ls_("leyu_dev")=="1")it(A2I.sync,"Export timing fixes","",()=>fxExport());
+ if(fbU){grp();it(A2I.out,"Sign out","",async()=>{await fbSignOut()});const w=document.createElement("button");w.className="a2w";w.textContent="Delete cloud data";w.onclick=fbWipe;G.append(w)}
  const cr=mk("div","a2cr");cr.innerHTML='Made by <a href="https://instagram.com/toshinnnn" target="_blank" rel="noopener">@toshinnnn</a>'}
 /* ===== Personalisation. leyu_onb: answers to the sign-in questions {langs:[main,…],level,likes:[…],t}. leyu_tst: what you open {l:{lang:n},a:{artist:[name,n]},w:{world:n},s:{"world:section":n},seen:[lrclib…]}.
    Both sync with your account (SYK). "For you" on Explore ranks charts.json songs by these. ===== */
@@ -3418,7 +3437,8 @@ $("#tabs").onclick=e=>{const b=e.target.closest("button");b&&tab(b.dataset.v)};
 const dGo=()=>dSearch($("#dq").value);$("#dgo").onclick=dGo;$("#dq").onkeydown=e=>{if(e.key=="Enter")dGo()};
 $("#dkey").onclick=()=>{const v=prompt("Optional YouTube Data API key.\nWith it, LeYu finds each song’s video automatically (about 100 songs a day for free).\nWithout it, you paste a YouTube link once per song.\n\nGet one at console.cloud.google.com → APIs & Services → enable “YouTube Data API v3” → Credentials → Create API key.\nLeave empty to remove.",ytKey());if(v!=null)ls_("leyu_ytk",v.trim())};
 
-/* Swirl cursor */
+/* Swirl cursor. "Mouse effects" in the account menu turns this and the background's mouse-follow off (leyu_mfx="0") */
+const mfxOn=()=>ls_("leyu_mfx")!="0";window.mfxSet=v=>{ls_("leyu_mfx",v?"1":"0");if(typeof re=="function")re()};
 const sw=$("#sw"),sc=sw.getContext("2d"),mq=matchMedia("(hover: hover) and (pointer: fine)"),rm=matchMedia("(prefers-reduced-motion: reduce)");
 let raf=0,pts=[],mx=-99,my=-99,inter=0;
 const mv=e=>{mx=e.clientX;my=e.clientY;inter=!!(e.target.closest&&e.target.closest("a, button, input"))};
@@ -3428,7 +3448,7 @@ function frame(){raf=requestAnimationFrame(frame);const dp=Math.min(devicePixelR
  const gr=sc.createLinearGradient(x0,0,x1,0);gr.addColorStop(0,"#FFFFFF");gr.addColorStop(1,"#f3b6cf");sc.strokeStyle=gr;sc.globalAlpha=.45;sc.lineCap="round";
  const hw=9*(inter?1.4:1),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
  for(let i=1;i<n-1;i++){const a=mid(pts[i-1],pts[i]),b=mid(pts[i],pts[i+1]);sc.lineWidth=hw*i/(n-1);sc.beginPath();sc.moveTo(a[0],a[1]);sc.quadraticCurveTo(pts[i][0],pts[i][1],b[0],b[1]);sc.stroke()}}
-function mount(){unmount();if(!mq.matches||rm.matches)return;sw.style.display="block";addEventListener("pointermove",mv);raf=requestAnimationFrame(frame)}
+function mount(){unmount();if(!mq.matches||rm.matches||!mfxOn())return;sw.style.display="block";addEventListener("pointermove",mv);raf=requestAnimationFrame(frame)}
 function unmount(){cancelAnimationFrame(raf);raf=0;removeEventListener("pointermove",mv);sw.style.display="none";pts=[]}
 const re=()=>{$("#home").classList.contains("show")?mount():unmount()};mq.addEventListener("change",re);rm.addEventListener("change",re);mount();
 
@@ -3536,7 +3556,7 @@ const sh=(t,s)=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShade
 const P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,"#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.0-1.0,0.0,1.0);}"));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,F));gl.linkProgram(P);gl.useProgram(P);gl.bindVertexArray(gl.createVertexArray());
 const U=n=>gl.getUniformLocation(P,n);
 for(const[k,v]of Object.entries(CONFIG)){const n=k=="bgColor"?"uBg":"u"+k[0].toUpperCase()+k.slice(1),l=U(n);if(typeof v=="string"){const x=parseInt(v.slice(1),16);gl.uniform3f(l,(x>>16&255)/255,(x>>8&255)/255,(x&255)/255)}else gl.uniform1f(l,v)}
-const m={x:0,y:0,ax:0,ay:0,tx:0,ty:0};addEventListener("pointermove",e=>{m.tx=(e.clientX/innerWidth-.5)*innerWidth/innerHeight;m.ty=.5-e.clientY/innerHeight},{passive:true});
+const m={x:0,y:0,ax:0,ay:0,tx:0,ty:0};addEventListener("pointermove",e=>{if(ls_("leyu_mfx")=="0"){m.tx=m.ty=0;return}m.tx=(e.clientX/innerWidth-.5)*innerWidth/innerHeight;m.ty=.5-e.clientY/innerHeight},{passive:true});
 let pv=performance.now(),ck=0;
 (function f(now){requestAnimationFrame(f);const raw=now-pv;pv=now;if(!glOn||document.hidden)return;const ms=Math.min(50,Math.max(4.167,raw)),s=ms>36.7?2.2:ms*.06;ck+=ms*.001;
  const w=Math.max(1,innerWidth),h=Math.max(1,innerHeight);if(c.width!=w||c.height!=h){c.width=w;c.height=h;gl.viewport(0,0,w,h);gl.uniform2f(U("iResolution"),w,h)}
