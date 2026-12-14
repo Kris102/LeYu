@@ -1086,7 +1086,7 @@ input,textarea,select{font-size:16px!important}
 @media(max-width:760px){#cfg{width:auto!important}#cfgx .cfs .b{padding:0 9px;font-size:12px}}
 
 /* account menu v2 */
-#accm{gap:0!important;padding:8px!important;width:min(320px,calc(100vw - 16px))!important;border-radius:20px!important;background:rgba(24,22,32,.96)!important;border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+#accm{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;gap:0!important;padding:8px!important;width:min(320px,calc(100vw - 16px))!important;border-radius:20px!important;background:rgba(24,22,32,.96)!important;border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 #accm>h3,#accm>p.sub,#accm>.acg,#accm>.acs{margin-left:8px;margin-right:8px}#accm>h3{margin-top:10px;margin-bottom:4px}#accm>p.sub{margin-bottom:12px!important;color:var(--dim)}#accm>.acg{margin-bottom:10px}
 #accm .ach{display:flex;align-items:center;gap:12px;padding:10px 8px 12px}
 #accm .ach img{width:44px;height:44px;border-radius:50%;flex:none;object-fit:cover}
@@ -2896,7 +2896,7 @@ function accUI(){const b=$("#acc"),m=$("#accm");if(!b)return;b.hidden=FILE;
  else{mk("h3",null,"Sync across devices");mk("p","sub","Sign in with Google to keep your library, playlists and settings on your phone and Mac. Nothing on this device is removed.");
   const g=mk("button","b on acg");g.innerHTML='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Sign in with Google</span>';
   g.disabled=!FBC;g.onclick=fbSignIn;if(!FBC)mk("div","acs err","Sync isn’t set up yet.");else if(fbErr)mk("div","acs err",fbErr)}acMore(m,mk)}
-$("#acc").onclick=e=>{e.stopPropagation();const m=$("#accm"),o=m.style.display!="flex";accView="";m.style.display=o?"flex":"none";if(o){const r=$("#acc").getBoundingClientRect();m.style.top=r.bottom+8+"px";m.style.right=Math.max(8,innerWidth-r.right)+"px";accUI()}};
+$("#acc").onclick=e=>{e.stopPropagation();const m=$("#accm"),o=m.style.display!="flex";accView="";m.style.display=o?"flex":"none";if(o){const r=$("#acc").getBoundingClientRect();m.style.top=r.bottom+8+"px";m.style.right=Math.max(8,innerWidth-r.right)+"px";{const bh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh"))||0;m.style.maxHeight=Math.max(240,innerHeight-r.bottom-8-bh-12)+"px"}accUI()}};
 addEventListener("pointerdown",e=>{const m=$("#accm");if(m&&m.style.display=="flex"&&!e.target.closest("#accm,#acc"))m.style.display="none"});
 addEventListener("pagehide",()=>{if(fbQ.size)fbFlush()});
 accUI();if(FBC&&!FILE)setTimeout(fbInit,800);
