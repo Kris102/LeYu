@@ -1412,6 +1412,18 @@ html body #top #svb.on,html body #top #svb.on:disabled{background:var(--ac)!impo
 #qp .mxc button{white-space:nowrap;border:1px solid rgba(255,255,255,.14);background:none;color:rgba(255,255,255,.7);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}
 #qp .mxc button.on{background:rgba(243,182,207,.18);color:#fff;border-color:rgba(243,182,207,.6)}
 #qp .mxi{margin:8px 0 0;font-size:12px;color:rgba(255,255,255,.55)}
+
+/* Translate with ChatGPT */
+#cgd{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:200}
+#cgd.o{display:grid}
+#cgd .cgs{display:flex;gap:10px;align-items:flex-start;margin:12px 0 8px;font-size:13.5px;color:rgba(255,255,255,.8)}
+#cgd .cgs b{flex:none;width:22px;height:22px;border-radius:50%;background:#f3b6cf;color:#2a1420;display:grid;place-items:center;font-size:12px}
+#cgd .cgp{display:flex;flex-wrap:wrap;gap:8px}
+#cgd .cgc.ok{color:#9fe6b8}
+#cgd .cgo{text-decoration:none;color:#fff}
+#cgd #cgm{flex:1;min-width:0}
+#cgd .ipft{gap:10px;align-items:center}
+#cgd textarea{width:100%;box-sizing:border-box;border-radius:12px;padding:10px 12px;font:13px/1.4 ui-monospace,Menlo,monospace;text-align:left;resize:vertical}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -3402,9 +3414,62 @@ addEventListener("keydown",e=>{if(!TS)return;const k=e.key;
  const b=document.createElement("button");b.className="lsy lsyn";b.innerHTML='<i></i><span>Sync it yourself<small>Tap along to set word-by-word timing</small></span><em>›</em>';b.onclick=tsOpen;
  const r=document.createElement("label");r.className="lsy lest";r.innerHTML='<i></i><span>Estimate word timing<small>Fill words smoothly when a song is only synced by line</small></span><input type="checkbox">';
  const c=r.querySelector("input");c.checked=ESTon();c.onchange=()=>{ls_("leyu_est",c.checked?"1":"0");render()};
- q.after(b);b.after(r)}
+ const cg=document.createElement("button");cg.className="lsy lsyn";cg.innerHTML='<i></i><span>Translate with ChatGPT<small>Copy a prompt, paste the reply back: translations, readings and word meanings</small></span><em>›</em>';cg.onclick=()=>{m.style.display="none";cgOpen()};
+ q.after(b);b.after(r);r.after(cg)}
 
 
+/* ===== Translate with ChatGPT (or any chatbot): copy a prompt with the song's numbered lines, paste the JSON reply back.
+   It fills the same places LeYu's own AI pass does: the translation, the romanization, and l.w = [[word, reading, meaning]] which makes each word tappable with its meaning in this line. ===== */
+const CGN=45;
+const cgKey=(s,TL)=>{const k=scKey(s)+"|"+TL;let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))|0;return"LEYU-"+(h>>>0).toString(36)};
+const cgLines=s=>[...new Set((s.lines||[]).map(l=>String(l.o||"").trim()).filter(Boolean))];
+function cgPrompt(s,TL,part){const g=lg(s),lang=LGE[g]||"the song's language",rom=ROM[g],U=cgLines(s),N=Math.ceil(U.length/CGN),a=part*CGN,P=U.slice(a,a+CGN),T=tlName(TL);
+ return `I'm learning ${lang} through song lyrics. Song: "${s.title||""}"${s.artist?" by "+s.artist:""}.${N>1?` This is part ${part+1} of ${N} of the song's lines.`:""}
+
+Read all the lines first so the meaning flows. Then for each numbered line give:
+- "t": a natural ${T} translation. Accurate, not flowery. Translate idioms and slang by meaning, keep names as they are. If a line is already in ${T}, repeat it.
+- "r": ${rom?rom+'. Use "" if the line has no '+lang+" script.":'"" (no romanization needed).'}
+- "w": the line split into words, in order, each as ["word", "reading", "meaning"]:
+  - "word": copied EXACTLY as written in the line (same script and spelling, nothing added), so the words in order rebuild the line. Skip punctuation and spaces.
+  - "reading": ${rom?"the romanization of just that word, written the same way as in \"r\"":'""'}.
+  - "meaning": what the word means in THIS line, in ${T}, 1 to 4 words. For particles and grammar endings, say what they do (for example "topic marker", "past tense").
+
+Reply with ONLY one JSON code block and nothing else, in exactly this shape, one entry per numbered line, same numbers:
+{"key":"${cgKey(s,TL)}","part":${part+1},"lines":[{"i":${a+1},"t":"...","r":"...","w":[["...","...","..."]]}]}
+
+Lines:
+${P.map((x,k)=>(a+k+1)+". "+x).join("\n")}`}
+/* every JSON object in the pasted text that has a "lines" list (several replies pasted together are fine) */
+function cgParse(txt){const out=[];txt=String(txt||"").replace(/[“”]/g,'"');for(let i=0;i<txt.length;i++){if(txt[i]!="{")continue;let d=0,q=0,e=0;
+  for(let j=i;j<txt.length;j++){const c=txt[j];if(q){if(e)e=0;else if(c=="\\")e=1;else if(c=='"')q=0;continue}if(c=='"')q=1;else if(c=="{")d++;else if(c=="}"){d--;if(!d){try{const o=JSON.parse(txt.slice(i,j+1));if(o&&Array.isArray(o.lines)){out.push(o);i=j}}catch(x){}break}}}}
+ return out}
+function cgApply(s,TL,txt){const objs=cgParse(txt);if(!objs.length)return{err:"Couldn't find the JSON in that. Paste ChatGPT's whole reply, including the code block."};
+ const key=cgKey(s,TL);if(objs.every(o=>o.key&&o.key!=key))return{err:"That reply is for a different song or language. Copy the prompt again from this song."};
+ const U=cgLines(s),rom=ROM[lg(s)],by={};
+ objs.forEach(o=>o.lines.forEach(x=>{const u=U[(+x.i||0)-1];if(u&&x&&(x.t||x.w))by[u]=x}));
+ let n=0,nw=0;(s.lines||[]).forEach(l=>{const o=String(l.o||"").trim(),x=by[o];if(!x)return;n++;
+  if(x.t){const t=String(x.t).trim();if(TL=="en")l.e=t;else(l.tx=l.tx||{})[TL]=t;(l.ai=l.ai||{})[TL]=1}
+  if(rom&&x.r&&String(x.r).toLowerCase()!=o.toLowerCase())l.r=String(x.r).trim();
+  if(Array.isArray(x.w)){let at=0;const W=[];x.w.forEach(y=>{if(!Array.isArray(y))return;const w=String(y[0]||"").trim();if(!w)return;const j=l.o.indexOf(w,at);if(j<0)return;at=j+w.length;W.push([w,String(y[1]||"").trim(),String(y[2]||"").trim()])});if(W.length){l.w=W;nw+=W.length}}
+  l.x=1});
+ return{n,nw,lines:U.length,got:Object.keys(by).length}}
+function cgOpen(){const s=song;if(!s)return;if(!(s.lines||[]).length){wToast("This song has no lyrics yet.");return}
+ let d=$("#cgd");if(!d){d=document.createElement("div");d.id="cgd";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+  d.innerHTML='<div class="g box ipbx"><div class="row"><h3 style="margin-right:auto">Translate with ChatGPT</h3><button class="b" id="cgx" aria-label="Close">✕</button></div><p class="sub cgi"></p><div class="cgs"><b>1</b><span>Copy the prompt and send it to ChatGPT (or Gemini, Claude…). The best model you have gives the best results.</span></div><div class="cgp"></div><div class="cgs"><b>2</b><span>Copy ChatGPT’s whole reply and paste it here. Long songs come in parts: paste the replies one after another.</span></div><textarea id="cgt" class="b" rows="6" spellcheck="false" placeholder="Paste the reply here"></textarea><div class="row ipft"><span class="sub" id="cgm"></span><button class="b on" id="cga">Apply</button></div></div>';
+  document.body.append(d);const cl=()=>d.classList.remove("o");d.querySelector("#cgx").onclick=cl;d.onclick=e=>{if(e.target===d)cl()}}
+ const TL=TLG(s),U=cgLines(s),N=Math.ceil(U.length/CGN),T=tlName(TL);
+ d.querySelector(".cgi").textContent="Into "+T+" for “"+(s.title||"this song")+"”: "+U.length+" different lines."+(TL=="en"?"":" Change the language in Settings › Preferences.");
+ const P=d.querySelector(".cgp");P.innerHTML="";for(let k=0;k<N;k++){const b=document.createElement("button");b.className="b cgc";b.textContent=N>1?"Copy prompt, part "+(k+1)+" of "+N:"Copy prompt";
+  b.onclick=async()=>{const t=cgPrompt(s,TL,k);let ok=0;try{await navigator.clipboard.writeText(t);ok=1}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();try{ok=document.execCommand("copy")}catch(x){}a.remove()}
+   b.textContent=ok?(N>1?"Copied part "+(k+1):"Copied"):"Couldn't copy";b.classList.add("ok");setTimeout(()=>{b.textContent=N>1?"Copy prompt, part "+(k+1)+" of "+N:"Copy prompt"},2500)};P.append(b)}
+ const o=document.createElement("a");o.className="b cgo";o.href="https://chatgpt.com/";o.target="_blank";o.rel="noopener";o.textContent="Open ChatGPT ↗";P.append(o);
+ const t=d.querySelector("#cgt"),m=d.querySelector("#cgm");t.value="";m.textContent="";
+ d.querySelector("#cga").onclick=()=>{if(song!==s){m.textContent="The song changed. Close this and open it again.";return}const r=cgApply(s,TL,t.value);if(r.err){m.textContent=r.err;return}
+  if(!r.n){m.textContent="None of the lines matched this song.";return}
+  if(!s._tmp)idb("put",s);const y=$("#ly").scrollTop;L=s.lines;render();$("#ly").scrollTop=y;track("chatgpt_apply",{n:r.n});
+  const miss=r.lines-r.got;m.textContent="Applied to "+r.n+" lines, "+r.nw+" words."+(miss>0?" "+miss+" lines weren’t in the reply"+(N>1?": paste the other parts too.":"."):"");
+  if(!miss)setTimeout(()=>{d.classList.remove("o");wToast("ChatGPT translations added. Tap any word for its meaning in this line.")},900)};
+ d.classList.add("o")}
 /* ===== Worlds: themed Anime and K-drama pages (sidebar → Worlds). Songs come from charts.json "worlds", built by charts.py.
    Each section has its own look, a background effect and a hidden easter egg (click the section). Typed eggs work on a keyboard. ===== */
 const WT={
