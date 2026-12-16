@@ -689,7 +689,7 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .tsall button{display:flex;gap:12px;align-items:baseline;border:0;background:none;color:rgba(255,255,255,.7);text-align:left;font:inherit;font-size:14px;padding:7px 8px;border-radius:8px;cursor:pointer}.tsall button:hover{background:rgba(255,255,255,.06)}
 .tsall button.on{background:rgba(255,255,255,.1);color:#fff}.tsall button.ok em::after{content:" ✓";color:#7ee2a8}.tsall em{font-style:normal;font-size:12px;color:rgba(255,255,255,.45);width:56px;flex:none;font-variant-numeric:tabular-nums}
 #tst2{position:fixed;left:50%;bottom:calc(var(--barh,80px) + 24px);transform:translate(-50%,20px);z-index:95;padding:11px 18px;border-radius:999px;background:rgba(20,20,26,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);font-size:14px;opacity:0;pointer-events:none;transition:.25s}#tst2.on{opacity:1;transform:translate(-50%,0)}
-.lsy{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:#fff;text-align:left;padding:10px 16px;cursor:pointer;font-size:14px;font-family:inherit}.lsy:hover{background:rgba(255,255,255,.05)}.lsy span{flex:1;min-width:0}.lsy small{display:block;color:var(--dim);font-size:12px;margin-top:2px}.lsy i{width:16px;flex:none}.lsyn em{font-style:normal;opacity:.6}.lest{cursor:pointer}.lest input{width:18px;height:18px;accent-color:#f3b6cf;flex:none}
+.lsy{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:#fff;text-align:left;padding:10px 16px;cursor:pointer;font-size:14px;font-family:inherit}.lsy:hover{background:rgba(255,255,255,.05)}.lsy span{flex:1;min-width:0}.lsy small{display:block;color:var(--dim);font-size:12px;margin-top:2px}.lsy i{width:16px;flex:none}.lsyn em,.lsyq em{font-style:normal;opacity:.6}.lest{cursor:pointer}.lest input{width:18px;height:18px;accent-color:#f3b6cf;flex:none}
 @media(max-width:760px){#tsx{padding:0;align-items:stretch}.tsc{border-radius:0;max-height:none;height:100%;padding:16px 14px calc(16px + env(safe-area-inset-bottom));gap:10px}.tsv{flex:1;min-height:0}.tsk button{padding:9px 11px}.tstap{height:120px}}
 body.tson #tst2{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
 
@@ -1354,6 +1354,30 @@ html body #top #svb.on,html body #top #svb.on:disabled{background:var(--ac)!impo
 #sgd .psv.on{background:#fbbf24;border-color:#fbbf24;color:#1a1300}
 #sgd .sgk{height:34px}
 #sgd .sgq mark{background:none;color:#f3b6cf;font-weight:700}
+
+/* sync editor: resume bar, syllables, line list */
+#tsx .tsr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:9px 12px;border-radius:12px;background:rgba(243,182,207,.12);color:#f8d7e5;font-size:13.5px}
+#tsx .tsr[hidden]{display:none}
+#tsx .tsr span{flex:1;min-width:180px}
+#tsx .tsr button{background:none;border:1px solid rgba(243,182,207,.5);color:#f3b6cf;border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+#tsx .tso{font-size:15px;color:rgba(255,255,255,.55);margin-bottom:4px;min-height:0}
+#tsx .tso:empty{display:none}
+#tsx .tsn.syl span.sy{margin-right:0}
+#tsx .tsn.syl span.sy+span.sy::before{content:"·";opacity:.35;margin:0 .14em}
+#tsx .tsd summary small{font-weight:400;opacity:.55;margin-left:6px}
+#tsx .tsall{max-height:34vh;overflow-y:auto}
+#tsx .tsv{flex:none;min-height:170px}
+#tsx .tsc{overflow-y:auto}
+
+/* suggested words: one colour per level */
+.sgc1{--sgc:#86efac}.sgc2{--sgc:#5eead4}.sgc3{--sgc:#93c5fd}.sgc4{--sgc:#a5b4fc}.sgc5{--sgc:#c4b5fd}.sgc6{--sgc:#f3b6cf}.sgc7{--sgc:#fcd34d}
+#ly .w.sug:not(.sgp),#ly .w.sgp .sgu{text-decoration-color:var(--sgc,#f3b6cf)!important}
+#sgd .sgsh{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--sgc);margin:8px 4px 0}
+#sgd .sgsh i{width:18px;border-bottom:2px dotted var(--sgc)}
+#sgd .sgsh small{font-weight:500;color:rgba(255,255,255,.45)}
+#sgd .sgi{border-left:3px solid var(--sgc)}
+#sgd .sgtg{color:var(--sgc);background:color-mix(in srgb,var(--sgc) 16%,transparent)}
+#sgd .sgq mark{color:var(--sgc)!important}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -1762,7 +1786,7 @@ function lsUse(s,k,v){track("lyrics_source",{src:k,word_sync:v.word?1:0});const 
  s.lines=v.lines.map(l=>{const q=old.get(l.o);if(q)for(const f of["r","e","x","w","n"])if(q[f]!=null&&l[f]==null)l[f]=q[f];return{...l}});
  s.ls=k;s.lsn=k=="lp"?"LyricsPlus"+(v.src?" · "+v.src:""):"LRCLIB";s.lsw=!!v.word;if(v.id&&!s.lrclib)s.lrclib=v.id;
  if(s===song){L=s.lines;const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y;cur=-1;enrich(s)}idb("put",s);lsUI()}
-async function lsAuto(s){if(FILE||lsOwn(s)||s.lsLock)return;if(!s.ls&&s.lrclib)s.ls="lr";if(!(s.lines||[]).length){s._lf=1;if(s===song)render()}try{await lsAuto2(s)}finally{if(s._lf){delete s._lf;if(s===song&&!(s.lines||[]).length)render()}}}
+async function lsAuto(s){if(FILE||lsOwn(s)||s.lsLock||wsE(s))return;if(!s.ls&&s.lrclib)s.ls="lr";if(!(s.lines||[]).length){s._lf=1;if(s===song)render()}try{await lsAuto2(s)}finally{if(s._lf){delete s._lf;if(s===song&&!(s.lines||[]).length)render()}}}
 async function lsAuto2(s){
  const lp=await lsProbe(s,"lp");if(s.lsLock)return;if(lp&&(lp.word||!(s.lines||[]).length)&&s.ls!="lp"){lsUse(s,"lp",lp);return}
  if(!(s.lines||[]).length){const lr=await lsProbe(s,"lr");if(lr&&!s.lsLock)lsUse(s,"lr",lr)}}
@@ -2252,25 +2276,27 @@ function lwbRender(){const H=$("#lwb");if(!H)return;H.innerHTML="";let a=[];try{
 /* ===== Suggested words: words in this song at the level you're working on that aren't in your word book yet.
    Chinese uses the HSK lists (lv/hsk.txt), Japanese and Korean use word-frequency bands (lv/ja.txt, lv/ko.txt). ===== */
 const SGK="leyu_sg",KNK="leyu_known";
-const sgO=()=>{const v=jG(SGK);return Object.assign({on:1,zh:3,ja:1,ko:1},v&&typeof v=="object"?v:{})};
+const sgO=()=>{const v=jG(SGK);return Object.assign({on:1,pre:1,zh:3,ja:1,ko:1},v&&typeof v=="object"?v:{})};
+/* a word's level: HSK 1–7 (7 = 7–9) for Chinese, frequency band 1–3 for Japanese and Korean */
+const sgLvOf=(g,r)=>g=="zh"?r:r<2000?1:r<6000?2:3;
 const sgSet=(k,v)=>{const o=sgO();o[k]=v;ls_(SGK,JSON.stringify(o));sgMark()};
 const knG=()=>new Set(jG(KNK)||[]);
 const SGB={1:[250,2000],2:[2000,6000],3:[6000,25000]};
 const sgLvN=(g,v)=>g=="zh"?hskTx(v):LVN[v];
 const koStem=(w,d)=>{if(d.has(w))return w;const a=[...w];for(const k of[1,2,3])if(a.length>k){const s=a.slice(0,-k).join("");if(d.has(s))return s}return""};
 let SGN=0,SGL=[];
-async function sgMark(){const n=++SGN,ly=$("#ly"),pb=sgPill();if(!ly)return;ly.querySelectorAll(".w[data-sg]").forEach(w=>{if(w.classList.contains("sgp"))w.textContent=w.textContent;w.classList.remove("sug","sgp");delete w.dataset.sg});SGL=[];pb.hidden=true;
+async function sgMark(){const n=++SGN,ly=$("#ly"),pb=sgPill();if(!ly)return;ly.querySelectorAll(".w[data-sg]").forEach(w=>{if(w.classList.contains("sgp"))w.textContent=w.textContent;w.classList.remove("sug","sgp","sgc1","sgc2","sgc3","sgc4","sgc5","sgc6","sgc7");delete w.dataset.sg});SGL=[];pb.hidden=true;
  const g=song&&lg(song);if(!["zh","ja","ko"].includes(g))return;
  let d,m=null;try{d=await lvDict(g=="zh"?"hsk":g);if(g=="zh")m=await hskS2T()}catch(e){return}if(n!=SGN)return;
- const o=sgO(),lv=o[g]||1,ok=r=>r&&(g=="zh"?r==lv:r>=SGB[lv][0]&&r<SGB[lv][1]),U=new RegExp(LVU[g]);
+ const o=sgO(),lv=o[g]||1,lo=o.pre?1:lv,ok=r=>{if(!r)return false;if(g!="zh"&&r<SGB[1][0])return false;const z=sgLvOf(g,r);return z>=lo&&z<=lv&&(g=="zh"||r<SGB[lv][1])},U=new RegExp(LVU[g]);
  const have=new Set,add=w=>{have.add(w);if(m)have.add(s2t(m,w))};wbG().filter(x=>x.lang==g).forEach(x=>add(x.w));knG().forEach(k=>{if(k.startsWith(g+":"))add(k.slice(g.length+1))});
  const isHave=w=>have.has(w)||(m&&have.has(s2t(m,w)));
  const seen=new Map;
  ly.querySelectorAll(".l").forEach(le=>{const li=+le.dataset.i;le.querySelectorAll(".w").forEach(w=>{const t=w.textContent.trim();if(!t||!U.test(t))return;
   const segs=g=="ko"?[koStem(t.replace(/[^가-힣]/g,""),d)].filter(Boolean):lvSeg(t,d,g=="zh"?4:6);
   for(const x of segs){if(g=="ja"&&/^[぀-ゟー]{1,2}$/.test(x))continue;const r=d.get(x);if(!ok(r)||isHave(x))continue;
-   w.dataset.sg=x;if(o.on){w.classList.add("sug");const k=t.indexOf(x);if(x!=t&&k>=0&&w.childNodes.length==1&&w.firstChild.nodeType==3){const u=document.createElement("u");u.className="sgu";u.textContent=x;w.textContent="";w.append(t.slice(0,k),u,t.slice(k+x.length));w.classList.add("sgp")}}if(!seen.has(x))seen.set(x,{w:x,r,li});break}})});
- SGL=[...seen.values()];if(SGL.length){pb.hidden=false;pb.innerHTML='<i></i>'+SGL.length+(SGL.length==1?" word":" words")+" to learn";pb.title="Words at "+sgLvN(g,lv)+" that aren't in your word book yet"}
+   w.dataset.sg=x;const z=sgLvOf(g,r);if(o.on){w.classList.add("sug","sgc"+z);const k=t.indexOf(x);if(x!=t&&k>=0&&w.childNodes.length==1&&w.firstChild.nodeType==3){const u=document.createElement("u");u.className="sgu";u.textContent=x;w.textContent="";w.append(t.slice(0,k),u,t.slice(k+x.length));w.classList.add("sgp")}}if(!seen.has(x))seen.set(x,{w:x,r,z,li});break}})});
+ SGL=[...seen.values()].sort((a,b)=>b.z-a.z);if(SGL.length){pb.hidden=false;pb.innerHTML='<i></i>'+SGL.length+(SGL.length==1?" word":" words")+" to learn";pb.title="Words up to "+sgLvN(g,lv)+" that aren't in your word book yet"}
  const D=$("#sgd");if(D&&D.classList.contains("o"))sgList()}
 function sgPill(){let b=$("#sgb");if(!b){b=document.createElement("button");b.id="sgb";b.hidden=true;b.onclick=e=>{e.stopPropagation();sgOpen()};($("#player")||document.body).append(b)}return b}
 function sgOpen(){let D=$("#sgd");if(!D){D=document.createElement("div");D.id="sgd";D.innerHTML='<div class="sgp" role="dialog" aria-label="Words to learn"><div class="sgh"><b>Words to learn</b><span class="sp"></span><button class="b ic sgx" aria-label="Close" title="Close">✕</button></div><div class="sgc"></div><div class="sgl"></div><div class="sgf"></div></div>';
@@ -2279,9 +2305,10 @@ function sgOpen(){let D=$("#sgd");if(!D){D=document.createElement("div");D.id="s
 function sgClose(){const D=$("#sgd");if(D)D.classList.remove("o")}
 async function sgList(){const D=$("#sgd");if(!D||!song)return;const g=lg(song),o=sgO(),C=D.querySelector(".sgc"),L=D.querySelector(".sgl"),F=D.querySelector(".sgf");C.innerHTML=L.innerHTML=F.innerHTML="";
  const sel=mkE("select","b sgs");sel.setAttribute("aria-label","Level you're working on");(g=="zh"?[1,2,3,4,5,6,7]:[1,2,3]).forEach(v=>{const op=mkE("option","",(g=="zh"?"Working on ":"")+sgLvN(g,v));op.value=v;sel.append(op)});sel.value=o[g]||1;sel.onchange=()=>sgSet(g,+sel.value);
- const hl=mkE("label","sgt"),cb=mkE("input");cb.type="checkbox";cb.checked=!!o.on;cb.onchange=()=>{const x=sgO();x.on=cb.checked?1:0;ls_(SGK,JSON.stringify(x));sgMark()};hl.append(cb,"Highlight in lyrics");C.append(sel,hl);
+ const hl=mkE("label","sgt"),cb=mkE("input");cb.type="checkbox";cb.checked=!!o.on;cb.onchange=()=>{const x=sgO();x.on=cb.checked?1:0;ls_(SGK,JSON.stringify(x));sgMark()};hl.append(cb,"Highlight in lyrics");const pl=mkE("label","sgt"),pc=mkE("input");pc.type="checkbox";pc.checked=!!o.pre;pc.onchange=()=>{const x=sgO();x.pre=pc.checked?1:0;ls_(SGK,JSON.stringify(x));sgMark()};pl.append(pc,"Include earlier levels");C.append(sel,hl,pl);
  if(!SGL.length){L.append(mkE("div","sge","No new words at this level in this song. Try another level."));return}
- const bs=[];SGL.forEach(it=>{const r=mkE("div","sgi"),w=mkE("div","sgw"),rd=mkE("small","",""),gl=mkE("div","sgg","");w.append(mkE("b","",it.w),rd,mkE("span","wdhk",sgLvN(g,g=="zh"?it.r:o[g])));
+ const bs=[];let gz=0;SGL.forEach(it=>{if(it.z!==gz){gz=it.z;const n=SGL.filter(x=>x.z==gz).length,h=mkE("div","sgsh sgc"+gz);h.append(mkE("i"),sgLvN(g,gz)+(gz==(o[g]||1)?" · the level you're on":" · earlier level"),mkE("small",""," "+n+(n==1?" word":" words")));L.append(h)}
+  const r=mkE("div","sgi sgc"+it.z),w=mkE("div","sgw"),rd=mkE("small","",""),gl=mkE("div","sgg","");w.append(mkE("b","",it.w),rd,mkE("span","wdhk sgtg",sgLvN(g,it.z)));
   const ln=(L0=>L0&&L0.o||"")((song.lines||[])[it.li]),q=mkE("div","sgq");wbMark(q,ln,it.w);
   const st={rd:"",gl:""};dLook(g,it.w).then(x=>{const e=x&&x.items&&x.items[0];if(!e)return;st.rd=e.rd||"";st.gl=String((e.defs[0]||[])[1]||"").slice(0,160);rd.textContent=st.rd;gl.textContent=e.defs.slice(0,3).map(z=>z[1]).join("; ")}).catch(()=>{});
   const ac=mkE("div","sga"),sv=wbBtn(()=>({w:it.w,rd:st.rd,lang:g,l:(song.lines||[])[it.li]||{},gl:st.gl}));bs.push(sv);
@@ -2513,7 +2540,7 @@ $("#ckd").onclick=()=>{if(song&&lg(song)=="zh")ls_("leyu_zpy",ZPY()?"":"1");else
 
 /* phones: tuck the less-used top-bar controls into the ⋯ menu */
 {const box=$("#cfgx"),row=(t,...k)=>{const d=document.createElement("div");d.className="cfr";const l=document.createElement("span");l.className="cfl";l.textContent=t;const c=document.createElement("div");c.className="cfc";k.forEach(x=>c.append(x));d.append(l,c);box.append(d);return c};
- const ofw=$("#ofw");ofw.childNodes.forEach(n=>{if(n.nodeType==3)n.remove()});row("Lyrics timing",ofw);{const b=document.createElement("button");b.className="cfsy";b.id="tsy";b.textContent="Out of sync? Tap a line as it’s sung";b.onclick=syncStart;box.append(b)}
+ const ofw=$("#ofw");ofw.childNodes.forEach(n=>{if(n.nodeType==3)n.remove()});row("Lyrics timing",ofw);
  {const g=document.createElement("div");g.className="cfs";[["0","Hidden"],["1","Shown"]].forEach(([v,t])=>{const b=document.createElement("button");b.className="b pmb";b.dataset.v=v;b.textContent=t;b.onclick=()=>pmSet(v=="1");g.append(b)});row("Loop buttons",g)}
  const fv=document.createElement("span");fv.id="fsv";row("Text size",$("#fm"),fv,$("#fp"));$("#fm").textContent="A";$("#fp").textContent="A";$("#fm").setAttribute("aria-label","Smaller text");$("#fp").setAttribute("aria-label","Bigger text");
  const sel=$("#bgm"),sg=document.createElement("div");sg.className="cfs";[...sel.options].forEach(o=>{const b=document.createElement("button");b.className="b";b.dataset.v=o.value;b.textContent=o.textContent.replace("Background: ","");b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event("change"));cfSync()};sg.append(b)});row("Background",sg,sel);
@@ -2974,7 +3001,7 @@ $("#wbl").onclick=()=>wdOpen();wbCount();addEventListener("storage",e=>{if(e.key
 $("#ytc").onclick=e=>{e.stopPropagation();vpOpen()};$("#lsv").onclick=()=>{$("#lsm").style.display="none";vpOpen()};
 $("#lsp").onclick=()=>{const m=$("#lsm"),o=m.style.display!="flex";m.style.display=o?"flex":"none";if(o){const R=$("#lsp").getBoundingClientRect(),w=Math.min(360,innerWidth-24);m.style.top=Math.round(R.bottom+10)+"px";m.style.bottom="auto";m.style.left=Math.round(Math.max(12,Math.min(R.right-w,innerWidth-w-12)))+"px"}if(o&&song&&!lsOwn(song)){lsProbe(song,"lp");lsProbe(song,"lr")}lsUI()};
 $(".lso").onclick=()=>{if(!song||lsOwn(song))return;song.lsLock=0;idb("put",song);lsUI();lsAuto(song)};
-document.querySelectorAll(".lsx").forEach(b=>b.onclick=async()=>{const s=song,k=b.dataset.k;if(!s||k=="file")return;const v=await lsProbe(s,k);if(v&&s===song){s.lsLock=1;lsUse(s,k,v)}});
+document.querySelectorAll(".lsx").forEach(b=>b.onclick=async()=>{const s=song,k=b.dataset.k;if(!s||k=="file")return;if(wsE(s)&&k!=(s.ls||"lr")&&!confirm("You synced these lyrics yourself. Other lyrics can't keep your timing, but it stays saved and comes back if you switch back. Switch anyway?"))return;const v=await lsProbe(s,k);if(v&&s===song){s.lsLock=1;lsUse(s,k,v)}});
 $("#lsmm").onclick=()=>{so(-.1);lsUI()};$("#lsmp").onclick=()=>{so(.1);lsUI()};
 $("#lss").onclick=async()=>{const s=song;if(!s)return;const t=prompt("Song title",s.title||"");if(t==null||!t.trim())return;const a=prompt("Artist",s.artist||"");if(a==null)return;
  const C=lsC(s);C.qt=t.trim();C.qa=a.trim();const[lp,lr]=await Promise.all([lsProbe(s,"lp",1),lsProbe(s,"lr",1)]);const v=lp&&lp.word?lp:lr||lp;
@@ -3073,6 +3100,27 @@ function wsEst(l,nx){if(l.t==null)return null;const T=wsTok(l.o,reCJ.test(l.o||"
  const W=T.map(wsW),tot=W.reduce((a,b)=>a+b,0),gap=nx&&nx.t>l.t?nx.t-l.t:tot*.45+1,sung=Math.max(.4,Math.min(gap*.9,tot*.42+.3)),u=sung/tot;
  let t=l.t;return T.map((x,i)=>{const a=t;t+=W[i]*u;return[a,t,x.a,x.c]})}
 function wsG(){return jG("leyu_ws")||{}}
+/* your saved timing for a song, also under the key it had before it got an LRCLIB or video id */
+function wsE(s){if(!s)return null;const W=wsG();for(const k of[scKey(s),s.lrclib?"l"+s.lrclib:"",s.yt?"y"+s.yt:"","s"+s.id])if(k&&W[k]&&W[k].L)return[k,W[k]];return null}
+/* syllables to tap: Japanese morae (a kanji splits into its reading, は·や·く), Korean syllable blocks, Latin vowel groups; Chinese stays one character each.
+   a/c are character offsets with spaces removed, like wsTok, so several syllables can share one kanji. */
+const SYV="aeiouyàáâãäåèéêëìíîïòóôõöùúûüāēīōūǎěǐǒǔ",SYS=/[ゃゅょぁぃぅぇぉゎャュョァィゥェォヮっッーｰ]/;
+function wsSyl(l,g){const o=String(l.o||""),A=[...o],T=[],pos=[];let n=0;A.forEach(c=>{if(/\s/.test(c))pos.push(-1);else pos.push(n++)});
+ let al=[];if(g=="ja"&&l.r&&/[一-鿿々]/.test(o)&&typeof fgAlign=="function")try{al=fgAlign(o,l.r)||[]}catch(e){}
+ const rom=k=>{if(!/[぀-ヿ]/.test(k))return k;try{return fgKana(k).map(x=>Array.isArray(x)?x[0]:x).join("")||k}catch(e){return k}};
+ const mora=k=>{const out=[];for(const c of k){if(SYS.test(c)&&out.length)out[out.length-1]+=c;else out.push(c)}return out};
+ const V=new RegExp("[^"+SYV+"]*["+SYV+"]+(?:[^"+SYV+"]*$|[^"+SYV+"](?=[^"+SYV+"]))?","gi");
+ let i=0;while(i<A.length){const c=A[i];if(pos[i]<0){i++;continue}
+  if(reP.test(c)){if(T.length)T[T.length-1].c=pos[i]+1;i++;continue}
+  const a=al.find(z=>z.s==i&&z.rd);if(a){const e=a.e-1;mora(a.rd).forEach(k=>T.push({x:rom(k),k,a:pos[a.s],c:pos[e]+1}));i=a.e;continue}
+  if(/[぀-ヿ]/.test(c)){let k=c,j=i+1;while(j<A.length&&SYS.test(A[j])){k+=A[j];j++}T.push({x:rom(k),k,a:pos[i],c:pos[j-1]+1});i=j;continue}
+  if(/[a-z0-9À-ɏ']/i.test(c)){let j=i;while(j<A.length&&/[a-z0-9À-ɏ']/i.test(A[j]))j++;const w=A.slice(i,j).join("");let P=w.match(V)||[w];
+   if(P.length>1&&/^[^aeiouy]+e$/i.test(P[P.length-1])&&w.length>3){P=P.slice(0,-2).concat(P[P.length-2]+P[P.length-1])}
+   let q=i;P.forEach(z=>{const m=[...z].length;T.push({x:z,a:pos[q],c:pos[q+m-1]+1});q+=m});if(q<j&&T.length)T[T.length-1].c=pos[j-1]+1;i=j;continue}
+  T.push({x:c,a:pos[i],c:pos[i]+1});i++}
+ return T}
+/* karaoke spans from saved taps over ranges R; syllables sharing a character merge into one span */
+function wsK(st,end,R){const k=[];R.forEach(([a,c],j)=>{const s0=st[j],e0=j+1<st.length?st[j+1]:end;const z=k[k.length-1];if(z&&z[2]==a&&z[3]==c)z[1]=e0;else k.push([s0,e0,a,c])});return k}
 /* ===== Shared timing fixes: fixes.json holds the creator's offsets, line/word timing and chosen videos, used whenever you haven't set your own ===== */
 let FX={sc:{},ws:{},vp:{}};fetch("fixes.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.sc)FX=j}).catch(()=>{});
 function fxOff(s){if(!s)return;const c=scG()[scKey(s)]||{};if(c.off!=null||s.off)return;const f=(FX.sc||{})[scKey(s)];if(f&&f.off!=null&&(!f.yt||f.yt==s.yt)){off=f.off;showOff();cur=-1}}
@@ -3084,92 +3132,111 @@ async function fxExport(){const sc={},ws={},vp={},led={},all=(await idb("all"))|
  Object.entries(W).forEach(([k,e])=>{if(ok(k)&&e&&e.L)ws[k]=e});Object.entries(V).forEach(([k,v])=>{if(k[0]=="l"&&v)vp[k]=v});
  const out={v:1,t:new Date().toISOString(),sc,ws,vp,led},b=new Blob([JSON.stringify(out)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="fixes.json";document.body.append(a);a.click();a.remove();
  wToast(`Exported ${Object.keys(sc).length} offsets, ${Object.keys(ws).length} retimed songs, ${Object.keys(vp).length} videos`)}
-function wsApply(s){if(!s||!s.lines)return;const E=wsG()[scKey(s)]||(FX.ws||{})[scKey(s)];if(!E||!E.L)return;const used=new Set;
- for(const[o,t,st,end]of E.L){let i=s.lines.findIndex((l,j)=>!used.has(j)&&l.o==o&&Math.abs((l.t||0)-t)<25);if(i<0)i=s.lines.findIndex((l,j)=>!used.has(j)&&l.o==o);if(i<0)continue;used.add(i);
+function wsApply(s){if(!s||!s.lines)return;const E=(wsE(s)||[])[1]||(FX.ws||{})[scKey(s)];if(!E||!E.L)return;const used=new Set;
+ for(const[o,t,st,end,RR,ix]of E.L){let i=ix!=null&&s.lines[ix]&&s.lines[ix].o==o&&!used.has(ix)?ix:-1;if(i<0)i=s.lines.findIndex((l,j)=>!used.has(j)&&l.o==o&&Math.abs((l.t||0)-t)<25);if(i<0)i=s.lines.findIndex((l,j)=>!used.has(j)&&l.o==o);if(i<0)continue;used.add(i);
   const l=s.lines[i],d=t-(l.t||0);l.t=t;
-  if(st){const T=wsTok(o,E.m);if(T.length==st.length){l.k=T.map((x,j)=>[st[j],j+1<st.length?st[j+1]:end,x.a,x.c]);l.kU=1}}
+  if(st&&RR&&RR.length==st.length){l.k=wsK(st,end,RR);l.kU=1}
+  else if(st){const T=wsTok(o,E.m);if(T.length==st.length){l.k=T.map((x,j)=>[st[j],j+1<st.length?st[j+1]:end,x.a,x.c]);l.kU=1}}
   else if(l.k&&!l.kU)l.k=l.k.map(([a,b,x,y])=>[a+d,b+d,x,y])}
  s.lines.sort((a,b)=>a.t-b.t)}
 function wsToast(t){let e=$("#tst2");if(!e){e=document.createElement("div");e.id="tst2";document.body.append(e)}e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
 
 /* the editor */
 let TS=null;
+/* units offered per language */
+const TSU={zh:[["c","Per character"],["w","Per word"]],ja:[["s","Per syllable"],["c","Per character"]],ko:[["s","Per syllable"],["w","Per word"]]},tsUnits=g=>TSU[g]||[["s","Per syllable"],["w","Per word"]];
+const tsDone=e=>!!e&&(e.raw?true:TS&&TS.mode=="l"?e.t!=null:!!(e.s&&e.s.length&&e.end!=null));
 function tsOpen(){const s=song;if(!s)return;if(!(s.lines||[]).length){wsToast("This song has no lyrics yet. Find lyrics first, then sync them.");return}
  $("#lsm").style.display="none";
- const E=wsG()[scKey(s)]||(FX.ws||{})[scKey(s)]||{},m=E.m||wsMode(s,s.lines.map(l=>l.o).join(""));
- TS={s,mode:"w",unit:m,li:0,ti:0,tap:new Map,hist:[],rate0:rate,dirty:0};
- /* start from your saved taps, if any */
- for(const[o,t,st,end]of E.L||[]){const i=s.lines.findIndex(l=>l.o==o&&Math.abs((l.t||0)-t)<.05);if(i>=0)TS.tap.set(i,{t,s:st?st.slice():null,end})}
- const P=pos()-off,i=s.lines.findIndex((l,j)=>(s.lines[j+1]?s.lines[j+1].t:1e9)>P);TS.li=Math.max(0,i);
+ const g=lg(s),U=tsUnits(g),F=wsE(s),E=(F&&F[1])||(FX.ws||{})[scKey(s)]||{},m=U.some(u=>u[0]==E.m)?E.m:U[0][0];
+ TS={s,g,mode:"w",unit:m,li:0,ti:0,tap:new Map,hist:[],rate0:rate,dirty:0,seek:0};
+ /* start from your saved taps: kept as they are unless you redo the line */
+ (E.L||[]).forEach(r=>{const[o,t,st,end,RR,ix]=r;let i=ix!=null&&s.lines[ix]&&s.lines[ix].o==o?ix:-1;if(i<0)i=s.lines.findIndex((l,j)=>!TS.tap.has(j)&&l.o==o&&Math.abs((l.t||0)-t)<.05);if(i>=0)TS.tap.set(i,{t,s:st?st.slice():null,end,raw:r})});
+ const P=pos()-off,ip=s.lines.findIndex((l,j)=>(s.lines[j+1]?s.lines[j+1].t:1e9)>P);TS.li=Math.max(0,ip);
+ /* continue where you left off */
+ const last=Math.max(-1,...TS.tap.keys());if(TS.tap.size&&last+1<s.lines.length){TS.li=last+1;TS.seek=1}else if(TS.tap.size){TS.li=s.lines.findIndex((_,j)=>!TS.tap.has(j));if(TS.li<0)TS.li=0;else TS.seek=1}
  let o=$("#tsx");if(!o){o=document.createElement("div");o.id="tsx";document.body.append(o)}
  o.innerHTML=`<div class="tsc">
   <div class="tsh"><div><b>Sync it yourself</b><small></small></div><button class="tsq" data-a="x" aria-label="Close">✕</button></div>
+  <div class="tsr" hidden><span></span><button data-a="top">Start from the top</button></div>
   <div class="tsb"><div class="tseg" data-g="mode"><button data-v="w">Words</button><button data-v="l">Lines</button></div>
-   <div class="tseg" data-g="unit"><button data-v="w">Per word</button><button data-v="c">Per character</button></div>
+   <div class="tseg" data-g="unit">${U.map(u=>`<button data-v="${u[0]}">${u[1]}</button>`).join("")}</div>
    <div class="tseg" data-g="rate"><button data-v=".5">0.5×</button><button data-v=".75">0.75×</button><button data-v="1">1×</button></div></div>
   <p class="tsi"></p>
-  <div class="tsv"><div class="tsp"></div><div class="tsn"></div><div class="tsx2"></div></div>
-  <div class="tsk"><button data-a="back" title="Back 3 seconds (←)">↺ 3s</button><button data-a="undo" title="Undo last tap (Backspace)">Undo</button><button data-a="play" class="tspl"></button><button data-a="line" title="Replay this line">Replay line</button><button data-a="skip" title="Skip this line">Skip</button></div>
+  <div class="tsv"><div class="tsp"></div><div class="tso"></div><div class="tsn"></div><div class="tsx2"></div></div>
+  <div class="tsk"><button data-a="back" title="Back 3 seconds (←)">↺ 3s</button><button data-a="undo" title="Undo last tap (Backspace)">Undo</button><button data-a="play" class="tspl"></button><button data-a="line" title="Redo this line from its start">Redo line</button><button data-a="skip" title="Leave this line as it is">Skip</button></div>
   <button class="tstap" data-a="tap"><span>Tap</span><small></small></button>
-  <div class="tsf"><span class="tsg"></span><button data-a="clear" class="tsl">Clear this song's timing</button><button data-a="save" class="b on">Save</button></div>
-  <details class="tsd"><summary>All lines</summary><div class="tsall"></div></details>
+  <div class="tsf"><span class="tsg"></span><button data-a="clear" class="tsl">Clear this song's timing</button><button data-a="save" class="b on">Done</button></div>
+  <details class="tsd" open><summary>All lines <small>tap a line to redo just that part</small></summary><div class="tsall"></div></details>
  </div>`;
  o.querySelector(".tsh small").textContent=(s.title||"")+(s.artist?" · "+s.artist:"");
- o.querySelectorAll(".tseg button").forEach(b=>b.onclick=()=>{const g=b.parentNode.dataset.g,v=b.dataset.v;
-  if(g=="mode"){TS.mode=v;TS.ti=0}if(g=="unit"&&v!=TS.unit){if([...TS.tap.values()].some(x=>x.s)&&!confirm("Switching clears the word taps you made in this session. Continue?"))return;TS.tap.forEach(x=>x.s=null);TS.unit=v;TS.ti=0}
-  if(g=="rate")tsRate(+v);tsDraw()});
+ o.querySelectorAll(".tseg button").forEach(b=>b.onclick=()=>{const gg=b.parentNode.dataset.g,v=b.dataset.v;
+  if(gg=="mode"){TS.mode=v;TS.ti=0}
+  if(gg=="unit"&&v!=TS.unit){const live=[...TS.tap.values()].some(x=>!x.raw&&x.s&&x.s.length);if(live&&!confirm("Switching clears the taps you made since your last finished line. Continue?"))return;TS.tap.forEach((x,k)=>{if(!x.raw&&x.s&&x.end==null)TS.tap.delete(k)});TS.unit=v;TS.ti=0}
+  if(gg=="rate")tsRate(+v);tsDraw()});
  o.querySelectorAll("[data-a]").forEach(b=>{const a=b.dataset.a;if(a=="tap")b.onpointerdown=e=>{e.preventDefault();tsTap()};else b.onclick=()=>tsAct(a)});
  o.classList.add("on");document.body.classList.add("tson");tsRate(rate<=.5?.5:rate<=.75?.75:1);tsDraw();
  clearInterval(TS.iv);TS.iv=setInterval(tsLive,80)}
-function tsRate(v){const S=$("#sp");if(+S.value!=v){S.value=String(v).replace(/^\./,"0.");S.onchange({target:S});if(typeof spSync=="function")spSync()}}
-function tsToks(i){const l=TS.s.lines[i];return wsTok(l.o,TS.unit)}
-function tsSeekLine(i){const L2=TS.s.lines,t=Math.max(0,(i>0&&TS.mode=="l"?L2[i-1].t:L2[i].t-2.2)+off);seek(t);if(!playing)play(t)}
+function tsRate(v){if(Math.abs(rate-v)>.001)spSet(v)}
+function tsToks(i){const l=TS.s.lines[i];return TS.unit=="s"?wsSyl(l,TS.g):wsTok(l.o,TS.unit)}
+function tsSeekLine(i){const L2=TS.s.lines;if(!L2[i])return;const t=Math.max(0,(i>0&&TS.mode=="l"?L2[i-1].t:L2[i].t-2.2)+off);seek(t);if(!playing)play(t)}
 function tsTap(){if(!TS)return;const L2=TS.s.lines,p=pos()-off;if(TS.li>=L2.length)return;
- if(!playing){play(off0);return}
- TS.hist.push({li:TS.li,ti:TS.ti,e:JSON.stringify(TS.tap.get(TS.li)||null),pe:TS.li>0?JSON.stringify(TS.tap.get(TS.li-1)||null):null});TS.dirty=1;
- if(TS.mode=="l"){const e=TS.tap.get(TS.li)||{};e.t=p;TS.tap.set(TS.li,e);const pv=TS.tap.get(TS.li-1);if(pv&&pv.s&&pv.end==null)pv.end=p;TS.li++;tsDraw();return}
+ if(!playing||TS.seek){if(TS.seek){TS.seek=0;tsSeekLine(TS.li)}else play(off0);tsDraw();return}
+ TS.hist.push({li:TS.li,ti:TS.ti,e:TS.tap.get(TS.li)||null,pe:TS.li>0?(TS.tap.get(TS.li-1)?{...TS.tap.get(TS.li-1)}:null):null});TS.dirty=1;
+ if(TS.mode=="l"){const e0=TS.tap.get(TS.li),e={t:p,s:e0&&!e0.raw?e0.s:null,end:e0&&!e0.raw?e0.end:null};TS.tap.set(TS.li,e);const pv=TS.tap.get(TS.li-1);if(pv&&!pv.raw&&pv.s&&pv.end==null)pv.end=p;TS.li++;tsSave(1);tsDraw();return}
  const T=tsToks(TS.li);let e=TS.tap.get(TS.li);
- if(TS.ti==0){e={t:p,s:[],end:null};TS.tap.set(TS.li,e);const pv=TS.tap.get(TS.li-1);if(pv&&pv.s&&pv.s.length&&(pv.end==null||pv.end>p||pv._auto))pv.end=Math.min(p,pv.s[pv.s.length-1]+2.5)}
+ if(TS.ti==0||!e||e.raw){e={t:p,s:[],end:null};TS.tap.set(TS.li,e);TS.ti=0;const pv=TS.tap.get(TS.li-1);if(pv&&!pv.raw&&pv.s&&pv.s.length&&(pv.end==null||pv.end>p||pv._auto))pv.end=Math.min(p,pv.s[pv.s.length-1]+2.5)}
  e.s.push(p);TS.ti++;
- if(TS.ti>=T.length){const st=e.s,avg=st.length>1?(st[st.length-1]-st[0])/(st.length-1):.6;e.end=st[st.length-1]+Math.min(1.5,Math.max(.25,avg*1.2));e._auto=1;TS.li++;TS.ti=0}
+ if(TS.ti>=T.length){const st=e.s,avg=st.length>1?(st[st.length-1]-st[0])/(st.length-1):.6;e.end=st[st.length-1]+Math.min(1.5,Math.max(.25,avg*1.2));e._auto=1;e.R=T.map(x=>[x.a,x.c]);TS.li++;TS.ti=0;tsSave(1)}
  tsDraw()}
 function tsAct(a){if(!TS)return;const L2=TS.s.lines;
- if(a=="x"){if(TS.dirty&&!confirm("Close without saving your taps?"))return;tsClose();return}
- if(a=="play"){playing?pause():play(off0);tsDraw();return}
+ if(a=="x"){if(TS.ti>0&&!confirm("Close? The line you're in the middle of isn't saved; every finished line already is."))return;tsClose();return}
+ if(a=="play"){if(TS.seek&&!playing){TS.seek=0;tsSeekLine(TS.li)}else playing?pause():play(off0);tsDraw();return}
  if(a=="back"){seek(Math.max(0,pos()-3));return}
- if(a=="line"){if(TS.mode=="w"){TS.tap.delete(TS.li);TS.ti=0}tsSeekLine(TS.li);tsDraw();return}
- if(a=="skip"){TS.li=Math.min(L2.length,TS.li+1);TS.ti=0;tsDraw();return}
- if(a=="undo"){const h=TS.hist.pop();if(!h)return;TS.li=h.li;TS.ti=h.ti;const r=v=>{const x=JSON.parse(v);return x};
-  const e=r(h.e);e?TS.tap.set(h.li,e):TS.tap.delete(h.li);if(h.pe!=null){const pe=r(h.pe);pe?TS.tap.set(h.li-1,pe):TS.tap.delete(h.li-1)}tsDraw();return}
- if(a=="clear"){if(!confirm("Remove your own timing for this song?"))return;const W=wsG();delete W[scKey(TS.s)];ls_("leyu_ws",JSON.stringify(W));TS.s.lines.forEach(l=>{if(l.kU){delete l.k;delete l.kU}});if(!TS.s._tmp)idb("put",TS.s);TS.dirty=0;tsClose();wsToast("Removed. Reopen the song to get the original line timing back.");return}
- if(a=="save")tsSave()}
-function tsSave(){const s=TS.s,L2=s.lines,W=wsG(),K=scKey(s),old=(W[K]&&W[K].L)||[],out=new Map;let n=0;
- /* keep earlier saved lines you didn't redo */
- for(const r of old){const i=L2.findIndex(l=>l.o==r[0]&&Math.abs((l.t||0)-r[1])<.05);if(i>=0&&!TS.tap.has(i))out.set(i,r)}
- TS.tap.forEach((e,i)=>{const l=L2[i];if(!l||e.t==null)return;const T=wsTok(l.o,TS.unit);
-  if(e.s&&e.s.length==T.length){out.set(i,[l.o,+e.t.toFixed(2),e.s.map(v=>+v.toFixed(2)),+(e.end!=null?e.end:e.s[e.s.length-1]+.6).toFixed(2)]);n++}
-  else if(!e.s||!e.s.length){const pr=out.get(i);out.set(i,[l.o,+e.t.toFixed(2),pr&&pr[2]?pr[2]:null,pr?pr[3]:null]);n++}});
- if(!n){wsToast("Nothing to save yet: finish tapping at least one line.");return}
- W[K]={t:Date.now(),m:TS.unit,L:[...out.values()]};
- let E=Object.entries(W);if(E.length>40){E.sort((a,b)=>(b[1].t||0)-(a[1].t||0));E=E.slice(0,40)}
+ if(a=="top"){TS.li=0;TS.ti=0;TS.seek=1;o_r();tsDraw();return}
+ if(a=="line"){if(TS.mode=="w"){const e=TS.tap.get(TS.li);if(e&&!e.raw&&e.end==null)TS.tap.delete(TS.li);TS.ti=0}TS.seek=0;tsSeekLine(TS.li);tsDraw();return}
+ if(a=="skip"){TS.li=Math.min(L2.length,TS.li+1);TS.ti=0;TS.seek=1;tsDraw();return}
+ if(a=="undo"){const h=TS.hist.pop();if(!h)return;TS.li=h.li;TS.ti=h.ti;h.e?TS.tap.set(h.li,h.e):TS.tap.delete(h.li);if(h.pe)TS.tap.set(h.li-1,h.pe);if(h.e&&h.e.s&&!h.e.raw)h.e.s=h.e.s.slice(0,h.ti);if(h.e&&!h.e.raw){h.e.end=null;delete h.e.R}tsSave(1);tsDraw();return}
+ if(a=="clear"){if(!confirm("Remove your own timing for this song?"))return;const W=wsG(),F=wsE(TS.s);if(F)delete W[F[0]];delete W[scKey(TS.s)];ls_("leyu_ws",JSON.stringify(W));TS.s.lines.forEach(l=>{if(l.kU){delete l.k;delete l.kU}});delete TS.s.lsLock;if(!TS.s._tmp)idb("put",TS.s);TS.dirty=0;TS.tap.clear();tsClose();wsToast("Removed. Reopen the song to get the original line timing back.");return}
+ if(a=="save"){tsSave();tsClose()}}
+function o_r(){const r=$("#tsx .tsr");if(r)r.hidden=true}
+/* saves every finished line as you go (quiet) and once more on Done */
+function tsSave(quiet){if(!TS)return;const s=TS.s,L2=s.lines,W=wsG(),K=scKey(s),F=wsE(s),old=(F&&F[1].L)||[],out=new Map;let n=0;
+ TS.tap.forEach((e,i)=>{const l=L2[i];if(!l||e.t==null)return;
+  if(e.raw){out.set(i,[...e.raw.slice(0,5),i]);n++;return}
+  if(e.s&&e.s.length&&e.end!=null&&e.R&&e.R.length==e.s.length){out.set(i,[l.o,+e.t.toFixed(2),e.s.map(v=>+v.toFixed(2)),+e.end.toFixed(2),e.R,i]);n++}
+  else if(!e.s||!e.s.length){out.set(i,[l.o,+e.t.toFixed(2),null,null,null,i]);n++}});
+ /* lines saved before that aren't in this session (other lyrics, renamed lines) stay */
+ for(const r of old){if(![...out.values()].some(x=>x[0]==r[0]&&Math.abs(x[1]-r[1])<.05)&&!L2.some((l,i)=>out.has(i)&&l.o==r[0]&&r[5]==i))if(!L2.some(l=>l.o==r[0]))out.set("x"+out.size,r)}
+ if(!n){if(!quiet)wsToast("Nothing saved yet: finish tapping at least one line.");return}
+ if(F&&F[0]!=K)delete W[F[0]];
+ W[K]={t:Date.now(),m:TS.unit,ls:s.ls||"",L:[...out.values()].sort((a,b)=>a[1]-b[1])};
+ let E=Object.entries(W);if(E.length>60){E.sort((a,b)=>(b[1].t||0)-(a[1].t||0));E=E.slice(0,60)}
  ls_("leyu_ws",JSON.stringify(Object.fromEntries(E)));
- wsApply(s);if(!s._tmp)idb("put",s);track("own_sync",{lines:n,mode:TS.mode});TS.dirty=0;tsClose();wsToast("Saved your timing for "+n+" line"+(n==1?"":"s")+".")}
-function tsClose(){const t=TS;clearInterval(t&&t.iv);TS=null;$("#tsx").classList.remove("on");document.body.classList.remove("tson");if(t)tsRate(t.rate0);if(song)L=song.lines;render();ui()}
+ if(!s.lsLock){s.lsLock=1;if(!s._tmp)idb("put",s)}
+ TS.dirty=0;TS.saved=Date.now();
+ if(!quiet){wsApply(s);if(!s._tmp)idb("put",s);track("own_sync",{lines:n,mode:TS.mode,unit:TS.unit});wsToast("Saved your timing for "+n+" line"+(n==1?"":"s")+". Open Sync it yourself again any time to continue or fix a part.")}}
+function tsClose(){const t=TS;if(t&&t.tap.size)try{tsSave(1)}catch(e){}clearInterval(t&&t.iv);TS=null;$("#tsx").classList.remove("on");document.body.classList.remove("tson");if(t)tsRate(t.rate0);if(t&&t.s)wsApply(t.s);if(song)L=song.lines;render();ui()}
 function tsDraw(){if(!TS)return;const o=$("#tsx"),L2=TS.s.lines,i=TS.li,done=i>=L2.length;
  o.querySelectorAll(".tseg").forEach(g=>g.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==(g.dataset.g=="mode"?TS.mode:g.dataset.g=="unit"?TS.unit:String(rate).replace(/^0/,"")))));
  o.querySelector('[data-g="unit"]').hidden=TS.mode=="l";
- o.querySelector(".tsi").textContent=TS.mode=="w"?"Press play, then tap each "+(TS.unit=="c"?"character":"word")+" the moment it’s sung. Space or Enter also taps, Backspace undoes.":"Press play, then tap as each line starts. Space or Enter also taps, Backspace undoes.";
- const pv=o.querySelector(".tsp"),cu=o.querySelector(".tsn"),nx=o.querySelector(".tsx2");
- pv.textContent=i>0?L2[i-1].o:"";nx.textContent=L2[i+1]?L2[i+1].o:"";cu.innerHTML="";
- if(done){cu.textContent="All lines done. Save to keep them.";cu.classList.add("dn")}else{cu.classList.remove("dn");
-  if(TS.mode=="w"){tsToks(i).forEach((x,j)=>{const sp=document.createElement("span");sp.textContent=x.x;sp.className=j<TS.ti?"d":j==TS.ti?"nx":"";cu.append(sp)})}
+ const nDone=[...TS.tap.values()].filter(tsDone).length;
+ {const r=o.querySelector(".tsr");if(r&&!r._shown&&TS.seek&&nDone){r.hidden=false;r._shown=1;r.querySelector("span").textContent="Continuing from line "+(i+1)+" · "+nDone+" of "+L2.length+" lines already synced"}}
+ const un=TS.unit=="s"?"syllable":TS.unit=="c"?"character":"word";
+ o.querySelector(".tsi").textContent=TS.mode=="w"?"Press play, then tap each "+un+" the moment it’s sung. Space or Enter also taps, Backspace undoes. Every finished line saves itself.":"Press play, then tap as each line starts. Space or Enter also taps, Backspace undoes. Every line saves itself.";
+ const pv=o.querySelector(".tsp"),so=o.querySelector(".tso"),cu=o.querySelector(".tsn"),nx=o.querySelector(".tsx2");
+ pv.textContent=i>0&&L2[i-1]?L2[i-1].o:"";nx.textContent=L2[i+1]?L2[i+1].o:"";cu.innerHTML="";so.textContent="";
+ if(done){cu.textContent="All lines done. Tap Done to finish, or pick a line below to redo it.";cu.classList.add("dn")}else{cu.classList.remove("dn");
+  if(TS.mode=="w"){const T=tsToks(i);if(TS.unit=="s"&&T.some(x=>x.x!=L2[i].o.slice(0,0)&&/[a-z]/i.test(x.x))&&/[぀-ヿ㐀-鿿가-힣]/.test(L2[i].o))so.textContent=L2[i].o;
+   T.forEach((x,j)=>{const sp=document.createElement("span");sp.textContent=x.x;sp.className=(j<TS.ti?"d":j==TS.ti?"nx":"")+(TS.unit=="s"?" sy":"");cu.append(sp)});cu.classList.toggle("syl",TS.unit=="s")}
   else{const sp=document.createElement("span");sp.className="nx";sp.textContent=L2[i].o;cu.append(sp)}}
  const nt=!done&&TS.mode=="w"?(tsToks(i)[TS.ti]||{}).x:!done?"line "+(i+1):"";
- o.querySelector(".tstap span").textContent=playing?"Tap":"Play";o.querySelector(".tstap small").textContent=playing&&nt?"next: "+nt:"";
+ const go=!playing||TS.seek;o.querySelector(".tstap span").textContent=go?(TS.seek?"Play from line "+(i+1):"Play"):"Tap";o.querySelector(".tstap small").textContent=!go&&nt?"next: "+nt:"";
  o.querySelector(".tspl").textContent=playing?"Pause":"Play";
- const c=[...TS.tap.values()].filter(e=>TS.mode=="l"?e.t!=null:e.s&&e.end!=null).length;o.querySelector(".tsg").textContent=c+" of "+L2.length+" lines done";
- const al=o.querySelector(".tsall");if(o.querySelector(".tsd").open||!al.childElementCount){al.innerHTML="";L2.forEach((l,j)=>{const b=document.createElement("button");const e=TS.tap.get(j);b.className=(j==i?"on ":"")+(e&&(TS.mode=="l"?e.t!=null:e.s&&e.end!=null)?"ok":"");b.innerHTML="<em></em><span></span>";b.querySelector("em").textContent=fmt(Math.max(0,(l.t||0)+off));b.querySelector("span").textContent=l.o;b.onclick=()=>{TS.li=j;TS.ti=0;if(TS.mode=="w")TS.tap.delete(j);tsSeekLine(j);tsDraw()};al.append(b)})}}
-function tsLive(){if(!TS)return;const b=$("#tsx .tstap span");if(b&&b.textContent!=(playing?"Tap":"Play"))tsDraw()}
+ o.querySelector(".tsg").textContent=nDone+" of "+L2.length+" lines synced"+(TS.saved?" · saved":"");
+ const al=o.querySelector(".tsall");al.innerHTML="";L2.forEach((l,j)=>{const b=document.createElement("button");const e=TS.tap.get(j);b.className=(j==i?"on ":"")+(tsDone(e)?"ok":"");b.innerHTML="<em></em><span></span>";b.querySelector("em").textContent=fmt(Math.max(0,(l.t||0)+off));b.querySelector("span").textContent=l.o;b.onclick=()=>{TS.li=j;TS.ti=0;const e2=TS.tap.get(j);if(TS.mode=="w"&&e2&&!e2.raw&&e2.end==null)TS.tap.delete(j);TS.seek=0;tsSeekLine(j);tsDraw()};al.append(b)});
+ {const c=al.querySelector("button.on");if(c&&al._li!==i){al._li=i;c.scrollIntoView({block:"nearest"})}}}
+function tsLive(){if(!TS)return;if(TS._pl!==playing){TS._pl=playing;tsDraw()}}
 addEventListener("keydown",e=>{if(!TS)return;const k=e.key;
  if(k==" "||k=="Enter"){if(e.target.closest&&e.target.closest("summary,select"))return;e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)tsTap()}
  else if(k=="Backspace"){e.preventDefault();e.stopImmediatePropagation();tsAct("undo")}
@@ -3177,10 +3244,12 @@ addEventListener("keydown",e=>{if(!TS)return;const k=e.key;
  else if(k=="Escape"){e.preventDefault();e.stopImmediatePropagation();tsAct("x")}
  else e.stopImmediatePropagation()},true);
 /* lyrics menu: open the editor + estimate toggle */
-{const m=$("#lsm"),b=document.createElement("button");b.className="lsy lsyn";b.innerHTML='<i></i><span>Sync it yourself<small>Tap along to set word-by-word timing</small></span><em>›</em>';b.onclick=tsOpen;
+{const m=$("#lsm"),q=document.createElement("button");q.className="lsy lsyq";q.id="tsy";q.innerHTML='<i></i><span>Out of sync? Tap a line as it’s sung<small>One tap moves the whole song to match the singer</small></span><em>›</em>';q.onclick=syncStart;
+ const st=m.querySelector(".lst");st.after(q);
+ const b=document.createElement("button");b.className="lsy lsyn";b.innerHTML='<i></i><span>Sync it yourself<small>Tap along to set word-by-word timing</small></span><em>›</em>';b.onclick=tsOpen;
  const r=document.createElement("label");r.className="lsy lest";r.innerHTML='<i></i><span>Estimate word timing<small>Fill words smoothly when a song is only synced by line</small></span><input type="checkbox">';
  const c=r.querySelector("input");c.checked=ESTon();c.onchange=()=>{ls_("leyu_est",c.checked?"1":"0");render()};
- m.insertBefore(b,m.querySelector(".lst"));m.insertBefore(r,m.querySelector(".lst"))}
+ q.after(b);b.after(r)}
 
 
 /* ===== Worlds: themed Anime and K-drama pages (sidebar → Worlds). Songs come from charts.json "worlds", built by charts.py.
@@ -3626,7 +3695,7 @@ let pbK="";function pbn(t,btns,k){const n=$("#pbn");pbK=k||"";n.querySelector(".
 function pbHide(){$("#pbn").classList.remove("o");pbK=""}
 $("#pbn .pbx").onclick=()=>{if(syncM)syncEnd();else pbHide()};
 let syncM=0;
-function syncStart(){if(!song)return;$("#cfg").style.display="none";syncM=1;document.body.classList.add("sync");if(has()&&!playing)$("#pp").click();pbn("Tap the line the singer is on, right as it starts. LeYu moves the lyrics to match.",[],"sync")}
+function syncStart(){if(!song)return;$("#cfg").style.display="none";$("#lsm").style.display="none";syncM=1;document.body.classList.add("sync");if(has()&&!playing)$("#pp").click();pbn("Tap the line the singer is on, right as it starts. LeYu moves the lyrics to match.",[],"sync")}
 function syncEnd(){syncM=0;document.body.classList.remove("sync");if(pbK=="sync")pbHide();const e=document.querySelector(".l.on");if(e)e.scrollIntoView({block:"center",behavior:"smooth"})}
 function syncSet(l){const nv=Math.round((pos()-l.t)*10)/10;so(nv-off);syncEnd();pbn("Lyrics timing set to "+(nv>0?"+":"")+nv.toFixed(1)+" s. Fine-tune it in ⚙ → Lyrics timing.",[],"done");setTimeout(()=>{if(pbK=="done")pbHide()},4500)}
 let drK="";setInterval(()=>{if(pbK.startsWith("drift")&&(!song||pbK!="drift"+song.id+"|"+song.yt))pbHide();if(!song||!song.yt||!isYT()||!song.dur||syncM)return;const k=song.id+"|"+song.yt;if(drK==k)return;const D=dur();if(!(D>0))return;drK=k;const df=D-song.dur;
