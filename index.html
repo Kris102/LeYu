@@ -2587,9 +2587,32 @@ const mxSet=(k,v)=>{const o=mxO();o[k]=v;ls_(MXK,JSON.stringify(o));if(k=="on"&&
 var MIX=null,deckB=null,deckP=null,MIXT=null;
 const qSame=(a,b)=>!!a&&!!b&&(!!(a.sid&&a.sid==b.sid)||!!(a.lrclib&&a.lrclib==b.lrclib)||!!(a.nm&&a.nm==b.nm));
 const BPMC=(()=>{try{return JSON.parse(ls_("leyu_bpm")||"{}")||{}}catch(e){return{}}})();
-async function bpmOf(x){const k=nrm(x.artist||"")+"|"+nrm(x.title||"");if(k in BPMC)return BPMC[k];let b=0;
- try{const q=encodeURIComponent('artist:"'+String(x.artist||"").split(/[,&、，]/)[0].trim()+'" track:"'+(x.title||"")+'"');const j=await jinaJ("https://api.deezer.com/search?limit=5&q="+q);const D=j.data||[],d=D.find(y=>!x.dur||!y.duration||Math.abs(y.duration-x.dur)<6)||D[0];if(d){const t=await jinaJ("https://api.deezer.com/track/"+d.id);b=+t.bpm||0}}catch(e){return 0}
- BPMC[k]=b;try{const ks=Object.keys(BPMC);if(ks.length>400)delete BPMC[ks[0]];ls_("leyu_bpm",JSON.stringify(BPMC))}catch(e){}return b}
+/* BPM: measured from the song's audio with Essentia (the beat tracker the practice tools use), using the NetEase or Kugou
+   stream of the same song even when it plays from YouTube. Deezer's BPM is the fallback. Cached per song. */
+const bpmK=x=>nrm(x.artist||"")+"|"+nrm(x.title||"");
+async function bpmUrl(x){if(song&&(x===song||qSame(x,{sid:song.id,nm:song.nm,lrclib:song.lrclib}))&&isAU()&&AU.src)return AU.src;
+ const sx=x.sid?((await idb("all"))||[]).find(y=>y.id==x.sid):null,o=sx||x;let nm=o.nm;
+ if(nm){try{const u=await auUrl(nm);if(u)return u}catch(e){}}
+ if(!nm){try{const D=o.dur||x.dur||0,n=z=>nrm(z||""),L=await neSearch((String(o.artist||"").split(/[,&、，]/)[0]+" "+(o.title||"")).trim());
+  const m=L.find(y=>n(y.title).includes(n(o.title))&&(!D||!y.dur||Math.abs(y.dur-D)<5))||L.find(y=>D&&y.dur&&Math.abs(y.dur-D)<3);
+  if(m){const u=await auUrl(m.nm);if(u)return u}}catch(e){}}
+ try{return await kgUrl(o)||""}catch(e){return""}}
+async function bpmAudio(x){const u=await bpmUrl(x);if(!u)return 0;const r=await tmo(u,60000);if(!r.ok)return 0;
+ const ab=await r.arrayBuffer(),b=await ctx.decodeAudioData(ab),sr=44100,st=Math.min(30,b.duration*.2),ln=Math.min(75,b.duration-st);
+ const oc=new OfflineAudioContext(1,Math.ceil(ln*sr),sr),sc=oc.createBufferSource();sc.buffer=b;sc.connect(oc.destination);sc.start(0,st,ln);
+ const d=(await oc.startRendering()).getChannelData(0),ess=await loadEss(),R=ess.RhythmExtractor2013(ess.arrayToVector(d),208,"multifeature",40);
+ let v=+R.bpm||0;return Math.round(v*10)/10}
+async function bpmDeezer(x){const D=x.dur||0,a=String(x.artist||"").split(/[,&、，]/)[0].trim();
+ for(const q of ['artist:"'+a+'" track:"'+(x.title||"")+'"',a+" "+(x.title||"")]){
+  const j=await jinaJ("https://api.deezer.com/search?limit=6&q="+encodeURIComponent(q)),L=(j.data||[]).filter(y=>!D||!y.duration||Math.abs(y.duration-D)<8).slice(0,3);
+  for(const d of L){const t=await jinaJ("https://api.deezer.com/track/"+d.id);if(+t.bpm>40)return+t.bpm}}return 0}
+const BPMW={};
+function bpmOf(x){const k=bpmK(x);if(BPMC[k])return Promise.resolve(BPMC[k]);if(BPMW[k])return BPMW[k];
+ return BPMW[k]=(async()=>{let b=0,src="";try{b=await bpmAudio(x);src="audio"}catch(e){}
+  if(!b)try{b=await bpmDeezer(x);src="deezer"}catch(e){}
+  if(!b&&AIP())try{const t=await gem('What is the tempo in BPM of the song "'+(x.title||"")+'" by '+(x.artist||"unknown")+'? Reply with only the number. If you do not know this song, reply 0.');const v=+(String(t).match(/\d{2,3}(\.\d+)?/)||[0])[0];if(v>=50&&v<=220){b=v;src="ai"}}catch(e){}
+  delete BPMW[k];if(b){BPMC[k]=b;BPMS[k]=src;try{ls_("leyu_bpms",JSON.stringify(BPMS));const ks=Object.keys(BPMC);if(ks.length>400)delete BPMC[ks[0]];ls_("leyu_bpm",JSON.stringify(BPMC))}catch(e){}}return b})()}
+const BPMS=(()=>{try{return JSON.parse(ls_("leyu_bpms")||"{}")||{}}catch(e){return{}}})();
 /* the incoming song's speed that puts it on the outgoing song's tempo (half or double time counts); 1 when they're too far apart */
 const mxRatio=(a,b)=>{if(!a||!b)return 1;const c=[a/b,2*a/b,a/(2*b)].sort((u,v)=>Math.abs(u-1)-Math.abs(v-1))[0];return Math.abs(c-1)<=.08&&Math.abs(c-1)>.005?Math.round(c*100)/100:1};
 async function mxResolve(x){if(!x||(x.nm&&!x.lrclib))return null;let s=null;
@@ -2671,8 +2694,8 @@ function djPlayB(){const M=MIX;if(!M||!M.dj||!M.ready){djLoadB();return}const st
  M.on=1;M.t0=M.kick=performance.now();try{deckB.setPlaybackRate(M.rB||1);djVol();if(st==5||st==2)deckB.playVideo();else deckB.loadVideoById({videoId:M.id,startSeconds:M.cue||0})}catch(e){}djDraw()}
 function djTap(k){const T=k=="a"?DJ.tA:DJ.tB,n=performance.now();if(T.length&&n-T[T.length-1]>2000)T.length=0;T.push(n);if(T.length>8)T.shift();
  if(T.length<4){djDraw();return}const bpm=60000/((T[T.length-1]-T[0])/(T.length-1)),r=k=="a"?rate:(MIX&&MIX.rB||1),base=bpm/r,x=k=="a"?song:MIX&&MIX.x;
- if(k=="a")DJ.bA=base;else DJ.bB=base;if(x){BPMC[nrm(x.artist||"")+"|"+nrm(x.title||"")]=base;try{ls_("leyu_bpm",JSON.stringify(BPMC))}catch(e){}}djDraw()}
-function djSync(){const M=MIX;if(!M||!M.dj||!deckB){wToast("Load deck B first.");return}const a=DJ.bA,b=DJ.bB;if(!a||!b){wToast("Need both BPMs. Tap along to each deck (4 taps or more).");return}
+ if(k=="a")DJ.bA=base;else DJ.bB=base;if(x){BPMC[bpmK(x)]=base;BPMS[bpmK(x)]="tap";try{ls_("leyu_bpms",JSON.stringify(BPMS))}catch(e){}try{ls_("leyu_bpm",JSON.stringify(BPMC))}catch(e){}}djDraw()}
+function djSync(){const M=MIX;if(!M||!M.dj||!deckB){wToast("Load deck B first.");return}const a=DJ.bA,b=DJ.bB;if(!a||!b){wToast(DJ.wA||DJ.wB?"Still finding the BPM, one moment.":"Couldn't find "+(!a?"deck A":"deck B")+"'s BPM. Tap along to it (4 taps or more).");return}
  const t=a*rate;let r=[t/b,t/(2*b),2*t/b].sort((u,v)=>Math.abs(u-1)-Math.abs(v-1))[0];r=Math.round(Math.min(1.2,Math.max(.8,r))*20)/20;M.rB=r;try{deckB.setPlaybackRate(r)}catch(e){}
  wToast("Deck B at "+Math.round(b*r)+" BPM, deck A at "+Math.round(t)+(Math.abs(b*r-t)>1.5?" (YouTube speeds go in 5% steps)":""));djDraw()}
 function djOpen(){let P=$("#dj");if(!P){P=document.createElement("div");P.id="dj";
@@ -2706,15 +2729,15 @@ function djDraw(){const P=$("#dj");if(!P||!P.classList.contains("o"))return;cons
  fill(A,song);fill(B,M&&M.x);
  const yt=isYT();const ar=A.querySelector(".dkr input");ar.step=yt?"0.05":"0.01";ar.value=rate;A.querySelector(".dkr em").textContent=(rate>=1?"+":"")+Math.round((rate-1)*100)+"%";
  const br=B.querySelector(".dkr input");br.value=M&&M.rB||1;B.querySelector(".dkr em").textContent=M?((M.rB||1)>=1?"+":"")+Math.round(((M.rB||1)-1)*100)+"%":"";
- A.querySelector(".dkbpm").textContent=DJ.bA?Math.round(DJ.bA*rate)+" BPM":"BPM ?";B.querySelector(".dkbpm").textContent=DJ.bB?Math.round(DJ.bB*(M&&M.rB||1))+" BPM":"BPM ?";
+ const bs=x=>x?BPMS[bpmK(x)]=="ai"?"≈":"":"",bl=(v,r,w,x)=>v?bs(x)+Math.round(v*r)+" BPM":w?"Finding BPM…":"BPM ? (tap along)";A.querySelector(".dkbpm").textContent=bl(DJ.bA,rate,DJ.wA,song);B.querySelector(".dkbpm").textContent=bl(DJ.bB,M&&M.rB||1,DJ.wB&&M,M&&M.x);
  const tp=(k,T)=>{const b=(k=="a"?A:B).querySelector(".dktap");b.textContent=T.length&&performance.now()-T[T.length-1]<2000?"Tap "+T.length:"Tap"};tp("a",DJ.tA);tp("b",DJ.tB);
  const nx=qPeek(),ld=B.querySelector(".dkld");ld.hidden=!!(M&&M.ready);ld.textContent=M&&!M.ready?"Loading…":nx?"Load next: "+nx.title:"Nothing up next";ld.disabled=!nx||!!(M&&!M.ready);
  B.classList.toggle("off",!(M&&M.ready));P.querySelector(".djf").value=DJ.xf;
  const st=djBst();A.querySelector(".dkpl").textContent=playing?"Pause":"Play";B.querySelector(".dkpl").textContent=M&&(st==1||st==3)?"Pause":"Play";
  P.querySelector(".dji").textContent=!M?"":DJ.xf>=100?"Fader at B: B takes over…":"Push the fader to B to hand over"}
 function djTick(){const P=$("#dj");if(!P||!P.classList.contains("o")){clearInterval(DJ.iv);return}
- if(song!==DJ.aSong){DJ.aSong=song;DJ.bA=null;DJ.tA=[];if(song){const s0=song;bpmOf(s0).then(b=>{if(DJ.aSong===s0&&!DJ.bA&&b){DJ.bA=b;djDraw()}})}}
- const M=MIX&&MIX.dj?MIX:null,X=M&&M.x;if(X!==DJ.bX){DJ.bX=X;DJ.bB=null;DJ.tB=[];if(X)bpmOf(X).then(b=>{if(DJ.bX===X&&!DJ.bB&&b){DJ.bB=b;djDraw()}})}
+ if(song!==DJ.aSong){DJ.aSong=song;DJ.bA=null;DJ.tA=[];if(song){const s0=song;DJ.wA=1;bpmOf({sid:s0.id,nm:s0.nm,lrclib:s0.lrclib,title:s0.title,artist:s0.artist,dur:s0.dur}).then(b=>{if(DJ.aSong!==s0)return;DJ.wA=0;if(!DJ.bA&&b)DJ.bA=b;djDraw()})}}
+ const M=MIX&&MIX.dj?MIX:null,X=M&&M.x;if(X!==DJ.bX){DJ.bX=X;DJ.bB=null;DJ.tB=[];if(X){DJ.wB=1;bpmOf(X).then(b=>{if(DJ.bX!==X)return;DJ.wB=0;if(!DJ.bB&&b)DJ.bB=b;djDraw()})}}
  if(!M&&!DJ.loading&&qPeek()&&!(MIX&&!MIX.dj&&MIX.on)){DJ.loading=1;djLoadB().finally(()=>DJ.loading=0)}
  const fm=s=>fmt(Math.max(0,s||0)),A=P.querySelector('[data-d="a"]'),B=P.querySelector('[data-d="b"]'),D=dur()||0,p=pos();
  A.querySelector(".dkp i").style.width=(D?p/D*100:0)+"%";A.querySelector(".dktm span").textContent=fm(p);A.querySelector(".dktm span:last-child").textContent="-"+fm(D-p);
