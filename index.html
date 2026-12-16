@@ -3177,7 +3177,10 @@ function wsSyl(l,g){const o=String(l.o||""),A=[...o],T=[],pos=[];let n=0;A.forEa
   if(/[a-z0-9À-ɏ']/i.test(c)){let j=i;while(j<A.length&&/[a-z0-9À-ɏ']/i.test(A[j]))j++;const w=A.slice(i,j).join("");let P=w.match(V)||[w];
    if(P.length>1&&/^[^aeiouy]+e$/i.test(P[P.length-1])&&w.length>3){P=P.slice(0,-2).concat(P[P.length-2]+P[P.length-1])}
    let q=i;P.forEach(z=>{const m=[...z].length;T.push({x:z,a:pos[q],c:pos[q+m-1]+1});q+=m});if(q<j&&T.length)T[T.length-1].c=pos[j-1]+1;i=j;continue}
-  T.push({x:c,a:pos[i],c:pos[i]+1});i++}
+  /* Devanagari, Bengali, Thai, Tibetan…: a letter keeps its vowel signs and marks; a virama joins it to the next letter (मा·या, ख्छु) */
+  {let j=i+1;const VR=/[\u094D\u09CD\u0A4D\u0ACD\u0B4D\u0BCD\u0C4D\u0CCD\u0D4D\u0DCA\u0F84\u1039\u103A\u17D2\u1A60]/;
+   while(j<A.length&&pos[j]>=0&&(/[\p{M}\u200C\u200D]/u.test(A[j])||(VR.test(A[j-1])&&/\p{L}/u.test(A[j]))))j++;
+   T.push({x:A.slice(i,j).join(""),a:pos[i],c:pos[j-1]+1});i=j}}
  return T}
 /* karaoke spans from saved taps over ranges R; syllables sharing a character merge into one span */
 function wsK(st,end,R){const k=[];R.forEach(([a,c],j)=>{const s0=st[j],e0=j+1<st.length?st[j+1]:end;const z=k[k.length-1];if(z&&z[2]==a&&z[3]==c)z[1]=e0;else k.push([s0,e0,a,c])});return k}
