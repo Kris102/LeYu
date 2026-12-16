@@ -1378,6 +1378,16 @@ html body #top #svb.on,html body #top #svb.on:disabled{background:var(--ac)!impo
 #sgd .sgi{border-left:3px solid var(--sgc)}
 #sgd .sgtg{color:var(--sgc);background:color-mix(in srgb,var(--sgc) 16%,transparent)}
 #sgd .sgq mark{color:var(--sgc)!important}
+
+/* known and saved words in the lyrics */
+#ly .w.kn,#ly .w .kn{color:#9fe6b8}
+#ly .w.svk,#ly .w .svk{color:#f3b6cf}
+#pop .pkn{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:600 13px/1 inherit;cursor:pointer}
+#pop .pkn:hover{background:rgba(255,255,255,.12)}
+#pop .pkn.on{color:#9fe6b8;border-color:rgba(159,230,184,.45);background:rgba(159,230,184,.12)}
+#sgd .sgky{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;font-weight:600;margin-top:2px}
+#sgd .sgky span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+#sgd .sgky .kn{color:#9fe6b8}#sgd .sgky .svk{color:#f3b6cf}#sgd .sgky .sgu2{color:#93c5fd}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -1629,7 +1639,7 @@ $("#ly").onclick=e=>{const w=e.target.closest(".w");if(!w){pop.style.display="no
  let m=w.dataset.k!=null?(l.w||[])[+w.dataset.k]:null;
  if(!m)m=ws.find(x=>x.slice(0,2).some(v=>lc(v)==key||lc(v).replace(/\s+/g,"")==key.replace(/\s+/g,"")))||ws.find(x=>x.slice(0,2).some(v=>v&&(lc(v).includes(tk)||(String(v).length>1&&tk.includes(lc(v))))));
  pop.innerHTML="";const mk=(c,x,h)=>{const d=document.createElement("div");d.className=c;if(x!=null)d.textContent=x;(h||pop).append(d);return d};
- const tail=dTail(w,l),g=dLang(tail,l),q=w.dataset.o||t,hd=mk("pw",m?m[0]:q),rd=mk("pr",m&&m[1]?m[1]:"");{const bx=document.createElement("div");bx.className="pbx";bx.append(cpBtn(()=>hd.textContent),wbBtn(()=>({w:hd.textContent,rd:rd.textContent,lang:g||lg(song)||"",l,gl:(m&&m[2])||wbGloss()})));pop.append(bx)}
+ const tail=dTail(w,l),g=dLang(tail,l),q=w.dataset.o||t,hd=mk("pw",m?m[0]:q),rd=mk("pr",m&&m[1]?m[1]:"");{const bx=document.createElement("div");bx.className="pbx";bx.append(cpBtn(()=>hd.textContent),knBtn(()=>({w:hd.textContent,lang:g||lg(song)||""})),wbBtn(()=>({w:hd.textContent,rd:rd.textContent,lang:g||lg(song)||"",l,gl:(m&&m[2])||wbGloss()})));pop.append(bx)}
  if(m&&m[2]){mk("psx","In this song");mk("pm",m[2])}
  const box=mk("pdx");mk("pm pld","Looking up the meaning",box);if(trOf(l))mk("pl","“"+trOf(l)+"”");if(l.n)mk("pn",l.n);const foot=mk("pf");
  const r=w.getBoundingClientRect(),place=()=>{pop.style.left=Math.max(8,Math.min(r.left,innerWidth-pop.offsetWidth-8))+"px";pop.style.top=Math.max(8,Math.min(r.bottom+8,innerHeight-pop.offsetHeight-8))+"px"};pop.style.display="block";place();
@@ -2276,26 +2286,43 @@ function lwbRender(){const H=$("#lwb");if(!H)return;H.innerHTML="";let a=[];try{
 /* ===== Suggested words: words in this song at the level you're working on that aren't in your word book yet.
    Chinese uses the HSK lists (lv/hsk.txt), Japanese and Korean use word-frequency bands (lv/ja.txt, lv/ko.txt). ===== */
 const SGK="leyu_sg",KNK="leyu_known";
-const sgO=()=>{const v=jG(SGK);return Object.assign({on:1,pre:1,zh:3,ja:1,ko:1},v&&typeof v=="object"?v:{})};
+const sgO=()=>{const v=jG(SGK);return Object.assign({on:1,pre:1,kc:1,zh:3,ja:1,ko:1},v&&typeof v=="object"?v:{})};
 /* a word's level: HSK 1–7 (7 = 7–9) for Chinese, frequency band 1–3 for Japanese and Korean */
 const sgLvOf=(g,r)=>g=="zh"?r:r<2000?1:r<6000?2:3;
 const sgSet=(k,v)=>{const o=sgO();o[k]=v;ls_(SGK,JSON.stringify(o));sgMark()};
 const knG=()=>new Set(jG(KNK)||[]);
+/* "Know it" toggle in the word pop-up: known words turn green in the lyrics */
+function knBtn(get){const b=document.createElement("button");b.className="pkn";const sync=()=>{const x=get(),on=knG().has(x.lang+":"+x.w);b.classList.toggle("on",on);b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>'+(on?"Known":"Know it")+"</span>";b.title=on?"Marked as known. Tap to undo":"Mark this word as one you know"};
+ b.onclick=e=>{e.stopPropagation();const x=get(),k=knG(),id=x.lang+":"+x.w;k.has(id)?k.delete(id):k.add(id);ls_(KNK,JSON.stringify([...k]));sync();sgMark()};setTimeout(sync);return b}
 const SGB={1:[250,2000],2:[2000,6000],3:[6000,25000]};
 const sgLvN=(g,v)=>g=="zh"?hskTx(v):LVN[v];
 const koStem=(w,d)=>{if(d.has(w))return w;const a=[...w];for(const k of[1,2,3])if(a.length>k){const s=a.slice(0,-k).join("");if(d.has(s))return s}return""};
 let SGN=0,SGL=[];
-async function sgMark(){const n=++SGN,ly=$("#ly"),pb=sgPill();if(!ly)return;ly.querySelectorAll(".w[data-sg]").forEach(w=>{if(w.classList.contains("sgp"))w.textContent=w.textContent;w.classList.remove("sug","sgp","sgc1","sgc2","sgc3","sgc4","sgc5","sgc6","sgc7");delete w.dataset.sg});SGL=[];pb.hidden=true;
- const g=song&&lg(song);if(!["zh","ja","ko"].includes(g))return;
- let d,m=null;try{d=await lvDict(g=="zh"?"hsk":g);if(g=="zh")m=await hskS2T()}catch(e){return}if(n!=SGN)return;
+async function sgMark(){const n=++SGN,ly=$("#ly"),pb=sgPill();if(!ly)return;ly.querySelectorAll(".w[data-sg],.w[data-kn]").forEach(w=>{if(w.classList.contains("sgp"))w.textContent=w.textContent;w.classList.remove("sug","sgp","sgc1","sgc2","sgc3","sgc4","sgc5","sgc6","sgc7","kn","svk");delete w.dataset.sg;delete w.dataset.kn});SGL=[];pb.hidden=true;
+ const g=song&&lg(song);if(!g)return;
+ /* words you know (green) and words you're learning (pink) */
+ const kn=new Set,sv=new Set,o0=sgO();let m=null;if(g=="zh")try{m=await hskS2T()}catch(e){}if(n!=SGN)return;
+ const ad=(S,w)=>{if(!w)return;S.add(w);if(g!="zh"&&g!="ja"&&g!="ko")S.add(String(w).toLowerCase());if(m)S.add(s2t(m,w))};
+ knG().forEach(k=>{if(k.startsWith(g+":"))ad(kn,k.slice(g.length+1))});
+ wbG().filter(x=>x.lang==g).forEach(x=>{try{if(wdStatus(x.c||{})[1]=="m"){ad(kn,x.w);return}}catch(e){}ad(sv,x.w)});
+ const kc=w=>kn.has(w)?"kn":sv.has(w)?"svk":"";
+ const paint=(w,t,R)=>{if(!R.length)return;w.dataset.kn=1;
+  if(R.length==1&&R[0][0]==0&&R[0][1]>=t.length){if(R[0][2]!="sgu")w.classList.add(R[0][2]);return}
+  if(!(w.childNodes.length==1&&w.firstChild.nodeType==3))return;
+  w.textContent="";let p=0;R.sort((a,b)=>a[0]-b[0]).forEach(([a,b,c])=>{w.append(t.slice(p,a));const e=document.createElement(c=="sgu"?"u":"span");e.className=c;e.textContent=t.slice(a,b);w.append(e);p=b});w.append(t.slice(p));w.classList.add("sgp")};
+ if(!["zh","ja","ko"].includes(g)){if(o0.kc)ly.querySelectorAll(".l .w").forEach(w=>{const t=w.textContent.trim(),c=kc(t.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,""));if(c)paint(w,t,[[0,t.length,c]])});return}
+ let d;try{d=await lvDict(g=="zh"?"hsk":g)}catch(e){return}if(n!=SGN)return;
  const o=sgO(),lv=o[g]||1,lo=o.pre?1:lv,ok=r=>{if(!r)return false;if(g!="zh"&&r<SGB[1][0])return false;const z=sgLvOf(g,r);return z>=lo&&z<=lv&&(g=="zh"||r<SGB[lv][1])},U=new RegExp(LVU[g]);
- const have=new Set,add=w=>{have.add(w);if(m)have.add(s2t(m,w))};wbG().filter(x=>x.lang==g).forEach(x=>add(x.w));knG().forEach(k=>{if(k.startsWith(g+":"))add(k.slice(g.length+1))});
- const isHave=w=>have.has(w)||(m&&have.has(s2t(m,w)));
+ const isHave=w=>!!kc(w)||(m&&!!kc(s2t(m,w)));
  const seen=new Map;
  ly.querySelectorAll(".l").forEach(le=>{const li=+le.dataset.i;le.querySelectorAll(".w").forEach(w=>{const t=w.textContent.trim();if(!t||!U.test(t))return;
   const segs=g=="ko"?[koStem(t.replace(/[^가-힣]/g,""),d)].filter(Boolean):lvSeg(t,d,g=="zh"?4:6);
+  const R=[];
   for(const x of segs){if(g=="ja"&&/^[぀-ゟー]{1,2}$/.test(x))continue;const r=d.get(x);if(!ok(r)||isHave(x))continue;
-   w.dataset.sg=x;const z=sgLvOf(g,r);if(o.on){w.classList.add("sug","sgc"+z);const k=t.indexOf(x);if(x!=t&&k>=0&&w.childNodes.length==1&&w.firstChild.nodeType==3){const u=document.createElement("u");u.className="sgu";u.textContent=x;w.textContent="";w.append(t.slice(0,k),u,t.slice(k+x.length));w.classList.add("sgp")}}if(!seen.has(x))seen.set(x,{w:x,r,z,li});break}})});
+   w.dataset.sg=x;const z=sgLvOf(g,r);if(o.on){w.classList.add("sug","sgc"+z);const k=t.indexOf(x);if(k>=0)R.push([k,k+x.length,"sgu"])}if(!seen.has(x))seen.set(x,{w:x,r,z,li});break}
+  if(o.kc){if(g=="ko"){const st=koStem(t.replace(/[^가-힣]/g,""),{has:x=>!!kc(x)});if(st&&!R.length)R.push([0,t.length,kc(st)])}
+   else for(let i=0;i<t.length;){let hit=0;for(let k=Math.min(6,t.length-i);k>0;k--){const sub=t.slice(i,i+k),c=kc(sub);if(c&&!(g=="ja"&&/^[぀-ゟー]{1,2}$/.test(sub))&&!R.some(r=>r[0]<i+k&&i<r[1])){R.push([i,i+k,c]);hit=k;break}}i+=hit||1}}
+  paint(w,t,R)})});
  SGL=[...seen.values()].sort((a,b)=>b.z-a.z);if(SGL.length){pb.hidden=false;pb.innerHTML='<i></i>'+SGL.length+(SGL.length==1?" word":" words")+" to learn";pb.title="Words up to "+sgLvN(g,lv)+" that aren't in your word book yet"}
  const D=$("#sgd");if(D&&D.classList.contains("o"))sgList()}
 function sgPill(){let b=$("#sgb");if(!b){b=document.createElement("button");b.id="sgb";b.hidden=true;b.onclick=e=>{e.stopPropagation();sgOpen()};($("#player")||document.body).append(b)}return b}
@@ -2305,7 +2332,7 @@ function sgOpen(){let D=$("#sgd");if(!D){D=document.createElement("div");D.id="s
 function sgClose(){const D=$("#sgd");if(D)D.classList.remove("o")}
 async function sgList(){const D=$("#sgd");if(!D||!song)return;const g=lg(song),o=sgO(),C=D.querySelector(".sgc"),L=D.querySelector(".sgl"),F=D.querySelector(".sgf");C.innerHTML=L.innerHTML=F.innerHTML="";
  const sel=mkE("select","b sgs");sel.setAttribute("aria-label","Level you're working on");(g=="zh"?[1,2,3,4,5,6,7]:[1,2,3]).forEach(v=>{const op=mkE("option","",(g=="zh"?"Working on ":"")+sgLvN(g,v));op.value=v;sel.append(op)});sel.value=o[g]||1;sel.onchange=()=>sgSet(g,+sel.value);
- const hl=mkE("label","sgt"),cb=mkE("input");cb.type="checkbox";cb.checked=!!o.on;cb.onchange=()=>{const x=sgO();x.on=cb.checked?1:0;ls_(SGK,JSON.stringify(x));sgMark()};hl.append(cb,"Highlight in lyrics");const pl=mkE("label","sgt"),pc=mkE("input");pc.type="checkbox";pc.checked=!!o.pre;pc.onchange=()=>{const x=sgO();x.pre=pc.checked?1:0;ls_(SGK,JSON.stringify(x));sgMark()};pl.append(pc,"Include earlier levels");C.append(sel,hl,pl);
+ const hl=mkE("label","sgt"),cb=mkE("input");cb.type="checkbox";cb.checked=!!o.on;cb.onchange=()=>{const x=sgO();x.on=cb.checked?1:0;ls_(SGK,JSON.stringify(x));sgMark()};hl.append(cb,"Highlight in lyrics");const pl=mkE("label","sgt"),pc=mkE("input");pc.type="checkbox";pc.checked=!!o.pre;pc.onchange=()=>{const x=sgO();x.pre=pc.checked?1:0;ls_(SGK,JSON.stringify(x));sgMark()};pl.append(pc,"Include earlier levels");const kl=mkE("label","sgt"),kb=mkE("input");kb.type="checkbox";kb.checked=!!o.kc;kb.onchange=()=>{const x=sgO();x.kc=kb.checked?1:0;ls_(SGK,JSON.stringify(x));sgMark()};kl.append(kb,"Colour words you know");const ky=mkE("div","sgky");ky.innerHTML='<span class="kn">Known</span><span class="svk">Saved, still learning</span><span class="sgu2">To learn</span>';C.append(sel,hl,pl,kl,ky);
  if(!SGL.length){L.append(mkE("div","sge","No new words at this level in this song. Try another level."));return}
  const bs=[];let gz=0;SGL.forEach(it=>{if(it.z!==gz){gz=it.z;const n=SGL.filter(x=>x.z==gz).length,h=mkE("div","sgsh sgc"+gz);h.append(mkE("i"),sgLvN(g,gz)+(gz==(o[g]||1)?" · the level you're on":" · earlier level"),mkE("small",""," "+n+(n==1?" word":" words")));L.append(h)}
   const r=mkE("div","sgi sgc"+it.z),w=mkE("div","sgw"),rd=mkE("small","",""),gl=mkE("div","sgg","");w.append(mkE("b","",it.w),rd,mkE("span","wdhk sgtg",sgLvN(g,it.z)));
