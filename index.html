@@ -1382,6 +1382,7 @@ html body #top #svb.on,html body #top #svb.on:disabled{background:var(--ac)!impo
 
 /* known and saved words in the lyrics */
 #ly .w.kn,#ly .w .kn{color:#9fe6b8}
+#ly .w ruby.sgu{text-decoration:underline dotted var(--sgc,#f3b6cf);text-decoration-thickness:2px;text-underline-offset:.18em}
 #ly .w.svk,#ly .w .svk{color:#f3b6cf}
 #pop .pkn{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:600 13px/1 inherit;cursor:pointer}
 #pop .pkn:hover{background:rgba(255,255,255,.12)}
@@ -1720,7 +1721,7 @@ $("#ly").onclick=e=>{const w=e.target.closest(".w");if(!w){pop.style.display="no
  if(TLG()!="en"&&g){const tb=document.createElement("div");tb.className="ptlx";pop.insertBefore(tb,box);gt(q,HLM[g]||"auto",TLG()).then(x=>{if(x&&x.tr&&tb.isConnected){mk("psx",(TLS.find(([v])=>v==TLG())||[,""])[1],tb);mk("pm ptl",x.tr,tb);place()}}).catch(()=>{})}
   const goo=()=>gt(q,HLM[g||lg(song)]||"auto",TLG()).then(x=>{box.innerHTML="";mk("pm",x.tr||"No result",box);if(x.bd)mk("pn",x.bd,box);place()}).catch(()=>{box.innerHTML="";mk("pm","Lookup needs internet.",box);place()});
  if(!g){goo();return}
- dLook(g,tail).then(res=>{if(!res){goo();return}trackWord(g,res);box.innerHTML="";if(!m){hd.textContent=res.m;rd.textContent=res.items[0]&&res.items[0].hw==res.m?res.items[0].rd:""}
+ dLook(g,tail).then(res=>{if(!res){goo();return}trackWord(g,res);box.innerHTML="";if(!m){hd.textContent=res.m;rd.textContent=res.items[0]&&res.items[0].hw==res.m?res.items[0].rd:"";pop.querySelectorAll(".pbx button").forEach(b=>b._sync&&b._sync())}
   res.items.forEach((it,ix)=>{const pe=mk("pe",null,box),ph=mk("ph",null,pe);ph.append(it.hw);if(!ix&&it.hw==hd.textContent&&(!it.rd||it.rd==rd.textContent))ph.remove();if(it.rd&&!(it.hw==res.m&&rd.textContent==it.rd)){const s=document.createElement("small");s.textContent=it.rd;ph.append(s)}
    if(it.alt){const z=mk("zalt",null,pe),zi=document.createElement("i");zi.textContent=it.altk=="t"?"Traditional":"Simplified";z.append(zi,it.alt)}
    if(it.why)mk("pwhy",it.why,pe);if(it.tags.length){const tg=mk("ptgs",null,pe);it.tags.forEach(x=>{const s=document.createElement("span");s.className="ptg"+(x=="common"?" c":"");s.textContent=x;tg.append(s)})}
@@ -2237,7 +2238,7 @@ function wbBtn(get){const b=document.createElement("button");b.className="psv";b
    if(song&&C.length&&!C.some(c=>cxKey(c)==cxKey(cx))){(y.ex=y.ex||[]).push(cx);wbS(a);sync();track("word_save_more",{lang:y.lang||""});wToast("“"+y.w+"” is now saved from "+(C.length+1)+" songs");return}
    if(song&&C.length>1){wbCtxDel(y,cxKey(cx));wbS(a);sync();wToast("Removed this song. “"+y.w+"” is still saved from "+(C.length-1)+(C.length-1>1?" songs":" song"));return}
    wbX(y.id,1);a.splice(i,1)}else{wbX(id2,0);const l=x.l||{};a.push({id:id2,w:x.w,rd:x.rd||"",gl:x.gl||"",lang:x.lang||"",...cxNow(l),t:Date.now(),b:0,due:0});track("word_save",{lang:x.lang||""})}
-  wbS(a);sync();if(i<0)wToast("Saved to Words")};sync();return b}
+  wbS(a);sync();if(i<0)wToast("Saved to Words")};b._sync=sync;sync();return b}
 function wbGloss(){const p=$("#pop");if(TLG()!="en"){const a=p.querySelector(".pai .pm:not(.pld)")||p.querySelector(".ptl");if(a&&a.textContent.trim())return a.textContent.trim().slice(0,160)}const li=p.querySelector("ol li");if(li){const c=li.cloneNode(true);c.querySelectorAll(".pp").forEach(e=>e.remove());return c.textContent.trim().slice(0,160)}const m=[...p.querySelectorAll(".pm")].map(e=>e.textContent).find(t=>t&&!/^Looking up/.test(t));return(m||"").slice(0,160)}
 function wbMark(el,line,w){el.textContent="";const i=w?line.indexOf(w):-1;if(i<0){el.textContent=line;return}el.append(line.slice(0,i));const m=document.createElement("mark");m.textContent=w;el.append(m,line.slice(i+w.length))}
 /* ===== Words page (tab "wds"): your saved words as a library, filtered by language and status, with editable meanings and Anki-style review.
@@ -2371,12 +2372,12 @@ const sgSet=(k,v)=>{const o=sgO();o[k]=v;ls_(SGK,JSON.stringify(o));sgMark()};
 const knG=()=>new Set(jG(KNK)||[]);
 /* "Know it" toggle in the word pop-up: known words turn green in the lyrics */
 function knBtn(get){const b=document.createElement("button");b.className="pkn";const sync=()=>{const x=get(),on=knG().has(x.lang+":"+x.w);b.classList.toggle("on",on);b.innerHTML='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>'+(on?"Known":"Know it")+"</span>";b.title=on?"Marked as known. Tap to undo":"Mark this word as one you know"};
- b.onclick=e=>{e.stopPropagation();const x=get(),k=knG(),id=x.lang+":"+x.w;k.has(id)?k.delete(id):k.add(id);ls_(KNK,JSON.stringify([...k]));sync();sgMark()};setTimeout(sync);return b}
+ b.onclick=e=>{e.stopPropagation();const x=get(),k=knG(),id=x.lang+":"+x.w;k.has(id)?k.delete(id):k.add(id);ls_(KNK,JSON.stringify([...k]));sync();sgMark()};b._sync=sync;setTimeout(sync);return b}
 const SGB={1:[250,2000],2:[2000,6000],3:[6000,25000]};
 const sgLvN=(g,v)=>g=="zh"?hskTx(v):LVN[v];
 const koStem=(w,d)=>{if(d.has(w))return w;const a=[...w];for(const k of[1,2,3])if(a.length>k){const s=a.slice(0,-k).join("");if(d.has(s))return s}return""};
 let SGN=0,SGL=[];
-async function sgMark(){const n=++SGN,ly=$("#ly"),pb=sgPill();if(!ly)return;ly.querySelectorAll(".w[data-sg],.w[data-kn]").forEach(w=>{if(w.classList.contains("sgp"))w.textContent=w.textContent;w.classList.remove("sug","sgp","sgc1","sgc2","sgc3","sgc4","sgc5","sgc6","sgc7","kn","svk");delete w.dataset.sg;delete w.dataset.kn});SGL=[];pb.hidden=true;
+async function sgMark(){const n=++SGN,ly=$("#ly"),pb=sgPill();if(!ly)return;ly.querySelectorAll("[data-sgr]").forEach(e=>{e.classList.remove("kn","svk","sgu");delete e.dataset.sgr});ly.querySelectorAll(".w[data-sg],.w[data-kn]").forEach(w=>{if(w.classList.contains("sgp"))w.textContent=w.textContent;w.classList.remove("sug","sgp","sgc1","sgc2","sgc3","sgc4","sgc5","sgc6","sgc7","kn","svk");delete w.dataset.sg;delete w.dataset.kn});SGL=[];pb.hidden=true;
  const g=song&&lg(song);if(!g)return;
  /* words you know (green) and words you're learning (pink) */
  const kn=new Set,sv=new Set,o0=sgO();let m=null;if(g=="zh")try{m=await hskS2T()}catch(e){}if(n!=SGN)return;
@@ -2386,14 +2387,16 @@ async function sgMark(){const n=++SGN,ly=$("#ly"),pb=sgPill();if(!ly)return;ly.q
  const kc=w=>kn.has(w)?"kn":sv.has(w)?"svk":"";
  const paint=(w,t,R)=>{if(!R.length)return;w.dataset.kn=1;
   if(R.length==1&&R[0][0]==0&&R[0][1]>=t.length){if(R[0][2]!="sgu")w.classList.add(R[0][2]);return}
-  if(!(w.childNodes.length==1&&w.firstChild.nodeType==3))return;
+  if(!(w.childNodes.length==1&&w.firstChild.nodeType==3)){if(!w.querySelector("ruby"))return;let p=0;
+   w.childNodes.forEach(n=>{const bt=n.nodeName=="RUBY"?[...n.childNodes].filter(z=>z.nodeName!="RT").map(z=>z.textContent).join(""):n.textContent,a=p,b=p+bt.length;p=b;if(n.nodeType!=1)return;
+    const r=R.find(r=>r[0]<b&&a<r[1]);if(r){n.classList.add(r[2]);n.dataset.sgr=1}});return}
   w.textContent="";let p=0;R.sort((a,b)=>a[0]-b[0]).forEach(([a,b,c])=>{w.append(t.slice(p,a));const e=document.createElement(c=="sgu"?"u":"span");e.className=c;e.textContent=t.slice(a,b);w.append(e);p=b});w.append(t.slice(p));w.classList.add("sgp")};
- if(!["zh","ja","ko"].includes(g)){if(o0.kc)ly.querySelectorAll(".l .w").forEach(w=>{const t=w.textContent.trim(),c=kc(t.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,""));if(c)paint(w,t,[[0,t.length,c]])});return}
+ if(!["zh","ja","ko"].includes(g)){if(o0.kc)ly.querySelectorAll(".l .w").forEach(w=>{const t=(w.dataset.o||w.textContent).trim(),c=kc(t.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,""));if(c)paint(w,t,[[0,t.length,c]])});return}
  let d;try{d=await lvDict(g=="zh"?"hsk":g)}catch(e){return}if(n!=SGN)return;
  const o=sgO(),lv=o[g]||1,lo=o.pre?1:lv,ok=r=>{if(!r)return false;if(g!="zh"&&r<SGB[1][0])return false;const z=sgLvOf(g,r);return z>=lo&&z<=lv&&(g=="zh"||r<SGB[lv][1])},U=new RegExp(LVU[g]);
  const isHave=w=>!!kc(w)||(m&&!!kc(s2t(m,w)));
  const seen=new Map;
- ly.querySelectorAll(".l").forEach(le=>{const li=+le.dataset.i;le.querySelectorAll(".w").forEach(w=>{const t=w.textContent.trim();if(!t||!U.test(t))return;
+ ly.querySelectorAll(".l").forEach(le=>{const li=+le.dataset.i;le.querySelectorAll(".w").forEach(w=>{const t=(w.dataset.o||w.textContent).trim();if(!t||!U.test(t))return;
   const segs=g=="ko"?[koStem(t.replace(/[^가-힣]/g,""),d)].filter(Boolean):lvSeg(t,d,g=="zh"?4:6);
   const R=[];
   for(const x of segs){if(g=="ja"&&/^[぀-ゟー]{1,2}$/.test(x))continue;const r=d.get(x);if(!ok(r)||isHave(x))continue;
