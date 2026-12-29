@@ -1891,7 +1891,7 @@ function tick(){requestAnimationFrame(tick);if(!buf&&!song)return;draw();{const 
  if(c!=cur){cur=c;document.querySelectorAll(".l").forEach(e=>e.classList.toggle("on",+e.dataset.i==c));const e=document.querySelector(".l.on");if(e&&c>=0&&!syncM&&!po)e.scrollIntoView({block:"center",behavior:"smooth"})}
  else if(popWas&&!po&&!syncM){const e=document.querySelector(".l.on");if(e)e.scrollIntoView({block:"center",behavior:"smooth"})}popWas=po;kUp(p)}
 /* Clip studio for promo videos (creator tools, "/dev" in search). Lives in studio.js so nobody else downloads it. */
-let stuP=null;function stuOpen(){stuP=stuP||new Promise((ok,no)=>{const x=document.createElement("script");x.src="studio.js?v=2";x.onload=ok;x.onerror=()=>{stuP=null;x.remove();no()};document.head.append(x)});return stuP.then(()=>stuStart()).catch(()=>wToast("Couldn’t load the clip studio. Check your connection."))}
+let stuP=null;function stuOpen(){stuP=stuP||new Promise((ok,no)=>{const x=document.createElement("script");x.src="studio.js?v=3";x.onload=ok;x.onerror=()=>{stuP=null;x.remove();no()};document.head.append(x)});return stuP.then(()=>stuStart()).catch(()=>wToast("Couldn’t load the clip studio. Check your connection."))}
 let popWas=false;
 /* Lyrics only: the top bar and player slide away. F also fills the screen (where the browser can), H only hides the controls.
    With a mouse, moving to the top or bottom edge brings them back for as long as you are there. */
