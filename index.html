@@ -1550,6 +1550,31 @@ html body #top #svb.on,html body #top #svb.on:disabled{background:var(--ac)!impo
 #pop.lng .pbx{position:static;justify-content:flex-end;margin-bottom:8px}#pop.lng .pw{padding-right:0;overflow-wrap:anywhere}
 #wdv .wdrb{white-space:nowrap}
 @media(max-width:760px){#wdv .wdadd,#wdv .wdrb{padding:0 10px;gap:6px}}
+
+/* lyrics only / full screen */
+#top,#bar{transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .25s}
+body.imm #player{padding-bottom:0!important}
+body.imm #top{position:absolute!important;left:max(24px,env(safe-area-inset-left));right:max(24px,env(safe-area-inset-right));top:0;z-index:25}
+body.imm:not(.imme) #top{transform:translateY(-130%);opacity:0;pointer-events:none;visibility:hidden}
+body.imm:not(.imme) #bar{transform:translateY(110%);opacity:0;pointer-events:none;visibility:hidden}
+body.imm #sgb{display:none!important}
+body.imm.imidle,body.imm.imidle *{cursor:none!important}
+#imx{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:39;display:none;gap:4px;padding:4px;border-radius:999px;background:rgba(16,14,28,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .3s}
+body.imm #imx{display:flex}body.imm.imme #imx{opacity:0;pointer-events:none}body.imm.imidle #imx{opacity:0}
+#imx button{border:0;background:none;color:#fff;border-radius:999px;padding:8px 13px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer}#imx button:hover{background:rgba(255,255,255,.12)}#imx button[hidden]{display:none}
+@media(hover:none){body.imm.imidle #imx{opacity:.35}}
+
+/* Gemini translation progress */
+#gpb{position:absolute;left:50%;top:84px;transform:translate(-50%,-8px);z-index:24;width:min(300px,calc(100% - 40px));box-sizing:border-box;padding:9px 14px 11px;border-radius:16px;background:rgba(16,14,28,.72);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s,top .35s}
+#gpb.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#gpb span{display:block;font-size:12.5px;font-weight:600;color:#fff;text-align:center;margin-bottom:7px;font-variant-numeric:tabular-nums}
+#gpb i{display:block;height:4px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}
+#gpb b{display:block;height:100%;width:0;border-radius:9px;background:var(--ac);transition:width .35s ease-out}
+#gpb.wait b{width:30%;transition:none;animation:gpw 1.3s ease-in-out infinite alternate}@keyframes gpw{from{transform:translateX(0)}to{transform:translateX(233%)}}
+body.imm:not(.imme) #gpb{top:16px}
+@media(max-width:760px){#gpb{top:66px}}
+@media(prefers-reduced-motion:reduce){#gpb.wait b{animation:none;width:100%;opacity:.4}}
+@media(max-width:760px){#player #top{gap:4px!important}#player #top .b.ic{width:31px!important;min-width:31px!important;height:31px!important}#player #top .tsep{display:none}}
 </style></head><body>
 <canvas id="gl"></canvas><div id="abg" aria-hidden="true"></div><canvas id="sw" aria-hidden="true"></canvas>
 
@@ -1564,7 +1589,7 @@ html body #top #svb.on,html body #top #svb.on:disabled{background:var(--ac)!impo
   <h2><span id="tt">Untitled</span><small id="ar"></small></h2><button class="b ic" id="svb" style="display:none" aria-label="Save to library"></button>
   <span class="tsep"></span><button class="b ic" id="vo" title="Original script"></button><button class="b ic on" id="vr" title="Romanization"></button><button class="b ic" id="vt" title="Translation"></button>
   <span class="row" id="ofw">Lyrics offset <button class="b" id="om">−</button><span id="ov" style="min-width:48px;text-align:center">0.0s</span><button class="b" id="op">+</button></span>
-  <span class="sub" id="st"></span><div id="skp"><span id="skg" title="Jump to first lyric">Skip intro</span><span id="skx" title="Dismiss for this song" aria-label="Dismiss">✕</span></div><button class="b" id="fm">A−</button><button class="b" id="fp">A+</button><select class="b" id="bgm" title="Lyrics background"><option value="sh">Background: Flow</option><option value="vid">Background: Video</option><option value="art">Background: Album art</option></select><button class="b" id="ntb">Notes</button><button class="b ic" id="cfb" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  <span class="sub" id="st"></span><div id="skp"><span id="skg" title="Jump to first lyric">Skip intro</span><span id="skx" title="Dismiss for this song" aria-label="Dismiss">✕</span></div><button class="b" id="fm">A−</button><button class="b" id="fp">A+</button><select class="b" id="bgm" title="Lyrics background"><option value="sh">Background: Flow</option><option value="vid">Background: Video</option><option value="art">Background: Album art</option></select><button class="b" id="ntb">Notes</button><button class="b ic" id="imb" title="Full screen, controls hidden (F)" aria-label="Full screen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><button class="b ic" id="cfb" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
  </div>
  <div id="pbn" role="status"><span class="pbt"></span><div class="pbb"></div><button class="pbx" aria-label="Close" title="Close">✕</button></div>
  <div id="ly"><div class="l on" style="filter:none">Load an .lrc file to begin.<br><small style="font-size:.4em;font-weight:400;font-family:monospace">Per timestamp, up to 3 lines: original / romanization / translation</small></div></div>
@@ -1588,7 +1613,7 @@ html body #top #svb.on,html body #top #svb.on:disabled{background:var(--ac)!impo
   <button class="ib2 pmb2" id="pmt" title="Show / hide the phrase blocks and A–B loop buttons" aria-label="Phrase blocks"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="9" width="5" height="6" rx="1.2"/><rect x="9.5" y="7" width="6" height="10" rx="1.2"/><rect x="17.5" y="10" width="4" height="4" rx="1"/></svg></button><button class="ib2" id="qb" title="Up next" aria-label="Up next"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M17 15v6l4-3z" fill="currentColor"/></svg></button><button class="ib2" id="lcb" title="Practice tools: speed, pack loops, snap, BPM" aria-label="Practice tools"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
   <button class="ib2" id="ext" title="Open / close the lyrics player" aria-label="Toggle player"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
 </div></div>
-<div id="pop" class="g"></div><div id="ytw"><div id="ytv"><div id="ytp"></div></div><div id="ytn"><b>No video for this song yet</b><span class="sub">LeYu couldn’t find one automatically. Paste its YouTube link, or add a YouTube key in Discover for more reliable matching.</span><div class="row"><button class="b on" id="ytl">Paste link</button><a class="b" id="yts" target="_blank" rel="noopener">Search YouTube ↗</a></div></div><button class="b" id="ytm" title="Shrink video">⤡</button><button class="b" id="ytc" title="Wrong video? Choose another" aria-label="Choose another video"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg></button></div>
+<div id="imx" role="group" aria-label="Full screen controls"><button id="imf"></button><button id="ims" title="Show the controls again (Esc)">Show controls</button></div><div id="pop" class="g"></div><div id="ytw"><div id="ytv"><div id="ytp"></div></div><div id="ytn"><b>No video for this song yet</b><span class="sub">LeYu couldn’t find one automatically. Paste its YouTube link, or add a YouTube key in Discover for more reliable matching.</span><div class="row"><button class="b on" id="ytl">Paste link</button><a class="b" id="yts" target="_blank" rel="noopener">Search YouTube ↗</a></div></div><button class="b" id="ytm" title="Shrink video">⤡</button><button class="b" id="ytc" title="Wrong video? Choose another" aria-label="Choose another video"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg></button></div>
 <input type="file" id="fa" multiple hidden accept="audio/*,.lyu,.lrc,.txt,image/*"><div id="nt" class="g"></div><div id="cfg" class="g"><div id="cfgx"></div><button class="b tgr" id="ckd" hidden></button><button class="b tgr" id="chd" hidden></button><button class="b tgr" id="cfv" hidden></button><button class="b" id="ce">Edit title / artist</button><button class="b" id="cle">Edit lyrics (original / romanization / translation)</button><button class="b" id="cy">Change YouTube video</button><button class="b" id="cap">Add to playlist</button><button class="b" id="ccp">Copy lyrics</button><button class="b" id="cc">Change album cover</button><button class="b" id="ca">Replace audio file</button><button class="b" id="cr">Replace lyrics (.lrc / .lyu)</button></div>
 <input type="file" id="f1" hidden accept="audio/*,.m4a,.aac,.wav,.mp3,.flac"><input type="file" id="f2" hidden accept=".lrc,.lyu,.txt"><input type="file" id="f3" hidden accept="image/*">
 <div id="tpp" class="g" role="dialog" aria-label="Transpose and speed"><div class="tph"><b>Transpose &amp; speed</b><button class="b" id="tpx" aria-label="Close">✕</button></div>
@@ -1864,8 +1889,24 @@ function tick(){requestAnimationFrame(tick);if(!buf&&!song)return;draw();{const 
  if(c!=cur){cur=c;document.querySelectorAll(".l").forEach(e=>e.classList.toggle("on",+e.dataset.i==c));const e=document.querySelector(".l.on");if(e&&c>=0&&!syncM&&!po)e.scrollIntoView({block:"center",behavior:"smooth"})}
  else if(popWas&&!po&&!syncM){const e=document.querySelector(".l.on");if(e)e.scrollIntoView({block:"center",behavior:"smooth"})}popWas=po;kUp(p)}
 let popWas=false;
+/* Lyrics only: the top bar and player slide away. F also fills the screen (where the browser can), H only hides the controls.
+   With a mouse, moving to the top or bottom edge brings them back for as long as you are there. */
+let IMM=0,imKeep=0,imT=0,imI=0;
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement,fsCan=()=>{const d=document.documentElement;return d.requestFullscreen||d.webkitRequestFullscreen};
+async function fsSet(on){try{if(on){if(!fsEl()&&fsCan())await fsCan().call(document.documentElement)}else if(fsEl())await(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}imUI()}
+function imUI(){const f=$("#imf"),on=!!fsEl();f.hidden=!fsCan();f.textContent=on?"Exit full screen":"Full screen";f.title=on?"Back to the window, controls stay hidden":"Fill the screen (F)"}
+function immSet(on,full){IMM=on?1:0;const c=document.body.classList;c.toggle("imm",!!on);c.remove("imme","imidle");if(on){imUI();imWake();if(full)fsSet(1)}else{clearTimeout(imI);if(fsEl())fsSet(0)}}
+function imWake(){const c=document.body.classList;c.remove("imidle");clearTimeout(imI);imI=setTimeout(()=>{if(IMM)c.add("imidle")},2600)}
+$("#imb").onclick=()=>IMM?immSet(0):immSet(1,1);$("#ims").onclick=()=>immSet(0);$("#imf").onclick=()=>{if(fsEl()){imKeep=1;fsSet(0)}else fsSet(1)};
+["fullscreenchange","webkitfullscreenchange"].forEach(n=>document.addEventListener(n,()=>{if(!fsEl()&&IMM&&!imKeep)immSet(0);if(!fsEl())imKeep=0;imUI()}));
+addEventListener("pointermove",e=>{if(!IMM)return;imWake();if(e.pointerType!="mouse")return;const c=document.body.classList,y=e.clientY,h=innerHeight,r=!c.contains("imme")&&$("#imx").getBoundingClientRect();
+ if(r&&e.clientX>r.left-30&&y>r.top-40)return;/* on the way to the corner buttons */
+ if(y<56||y>h-64){clearTimeout(imT);imT=0;c.add("imme")}else if(c.contains("imme")&&y>110&&y<h-150){if(!imT)imT=setTimeout(()=>{imT=0;if(!["#lsm","#cfg","#qp","#lpn"].some(q=>{const x=$(q);return x&&x.offsetHeight}))c.remove("imme")},500)}else{clearTimeout(imT);imT=0}},{passive:true});
+addEventListener("pointerdown",()=>{if(!IMM)return;imWake();setTimeout(()=>{if(IMM&&(TS||syncM))immSet(0)},350)},{passive:true});
+addEventListener("keydown",e=>{const t=e.target;if(!$("#player").classList.contains("show")||/INPUT|SELECT|TEXTAREA/.test(t.tagName)||t.isContentEditable||e.metaKey||e.ctrlKey||e.altKey||e.repeat||TS||syncM)return;const k=e.key.toLowerCase();
+ if(k=="f"){e.preventDefault();IMM&&fsEl()?immSet(0):immSet(1,1)}else if(k=="h"){e.preventDefault();immSet(!IMM)}else if(k=="escape"&&IMM&&pop.style.display!="block"&&!overlays().length){e.stopImmediatePropagation();immSet(0)}},true);
 tick();
-const go=v=>{if(v!="p"){const m=document.getElementById("lsm");if(m)m.style.display="none"}$("#home").classList.toggle("show",v=="h");$("#player").classList.toggle("show",v=="p");$("#gl").style.display=v=="p"?"block":"none";glOn=v=="p";pop.style.display="none";$("#nt").style.display="none";$("#lpn").style.display="none";$("#cfg").style.display="none";$("#bar").classList.toggle("mini",v=="h");cur=-1;v=="h"?mount():unmount();ytBox()};
+const go=v=>{if(v!="p"&&IMM)immSet(0);if(v!="p"){const m=document.getElementById("lsm");if(m)m.style.display="none"}$("#home").classList.toggle("show",v=="h");$("#player").classList.toggle("show",v=="p");$("#gl").style.display=v=="p"?"block":"none";glOn=v=="p";pop.style.display="none";$("#nt").style.display="none";$("#lpn").style.display="none";$("#cfg").style.display="none";$("#bar").classList.toggle("mini",v=="h");cur=-1;v=="h"?mount():unmount();ytBox()};
 const idb0=new Promise(r=>{try{const q=indexedDB.open("leyu",1);q.onupgradeneeded=()=>q.result.createObjectStore("s",{keyPath:"id"});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
 var fbU=null;const idbL=async(m,v)=>{if(m=="put"&&v&&v._tmp)return;const d=await idb0;if(!d)return[];return new Promise(r=>{try{const o=d.transaction("s",m=="all"?"readonly":"readwrite").objectStore("s"),q=m=="all"?o.getAll():m=="put"?o.put(v):o.delete(v);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}})};
 const idb=async(m,v)=>{const sv=m=="put"&&v&&!v._tmp;if(sv)v.mt=Date.now();const r=await idbL(m,v);if(fbU&&(sv||m=="del"))fbMark(m=="del"?v:v.id,m=="del");return r};
@@ -2139,14 +2180,17 @@ const GMK=()=>AIP(),GMM=["gemini-flash-latest","gemini-2.5-flash"],GML=["gemini-
 const LGE={zh:"Chinese",ja:"Japanese",ko:"Korean",bo:"Tibetan",hi:"Hindi",ne:"Nepali",tl:"Tagalog",vi:"Vietnamese",th:"Thai"};
 const tlName=t=>{try{return new Intl.DisplayNames(["en"],{type:"language"}).of(t)}catch(e){return t}};
 const ROM={zh:"Hanyu Pinyin with tone marks, one space between words",ja:"Hepburn romaji with spaces between words (particles は=wa, へ=e, を=o; long vowels as ou/uu, no macrons)",ko:"Revised Romanization, spaced like the Hangul",bo:"a simple phonetic reading of how it is sung in Lhasa/Amdo Tibetan, easy for English speakers (not Wylie transliteration)",th:"a simple phonetic reading easy for English speakers, spaces between words, no tone marks",hi:"a simple phonetic reading easy for English speakers (e.g. 'tum hi ho'), no diacritics",ne:"a simple phonetic reading easy for English speakers (e.g. 'timro maya'), no diacritics"};
-async function gem(prompt,MS=GMM){if(!AIP())throw new Error("off");if(Date.now()<gmStop)throw new Error("limit");if(AIP()=="claude")return cla(prompt,MS===GML);const k=ls_("leyu_gem");let last=new Error("No Gemini model available");
- for(const m of MS){let r;try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:.2,responseMimeType:"application/json"}})})}catch(e){throw new Error("offline")}
-  const j=await r.json().catch(()=>({})),msg=(j.error&&j.error.message)||"HTTP "+r.status;
+/* onP(text so far): asks Gemini to stream its answer, so progress is what has really arrived */
+async function gmRead(r,onP){const rd=r.body.getReader(),D=new TextDecoder;let b="",t="";const eat=l=>{if(!l.startsWith("data:"))return;try{const j=JSON.parse(l.slice(5));t+=((((j.candidates||[])[0]||{}).content||{}).parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");onP(t)}catch(e){}};
+ for(;;){let x;try{x=await rd.read()}catch(e){throw new Error("offline")}if(x.done)break;b+=D.decode(x.value,{stream:true});const L=b.split(/\r?\n/);b=L.pop();L.forEach(eat)}eat(b);return t}
+async function gem(prompt,MS=GMM,onP){if(!AIP())throw new Error("off");if(Date.now()<gmStop)throw new Error("limit");if(AIP()=="claude")return cla(prompt,MS===GML);const k=ls_("leyu_gem");let last=new Error("No Gemini model available");
+ for(const m of MS){let r;try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+(onP?":streamGenerateContent?alt=sse":":generateContent"),{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{temperature:.2,responseMimeType:"application/json"}})})}catch(e){throw new Error("offline")}
+  const st=r.ok&&onP&&r.body,j=st?{}:await r.json().catch(()=>({})),msg=(j.error&&j.error.message)||"HTTP "+r.status;
   if(r.status==404){last=new Error(msg);continue}
   if(r.status==429){gmStop=Date.now()+5*60e3;if(!gmSaid++)wToast("Gemini’s free limit is used up for now, so LeYu is using Google Translate.");throw new Error("limit")}
   if(r.status==400&&/key/i.test(msg)||r.status==403){throw new Error("badkey")}
   if(!r.ok)throw new Error(msg);
-  const t=((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||"").join("");
+  const t=st?await gmRead(r,onP):((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(p=>p.text||"").join("");
   try{return JSON.parse(t.replace(/^```(json)?|```$/g,""))}catch(e){throw new Error("Gemini sent an unreadable answer")}}throw last}
 /* Claude Haiku: called straight from the browser with the user's own key */
 async function cla(prompt,word){const k=ls_("leyu_cl");let r;
@@ -2159,8 +2203,13 @@ async function cla(prompt,word){const k=ls_("leyu_cl");let r;
  const t=(j.content||[]).filter(b=>b.type=="text").map(b=>b.text).join(""),a=t.indexOf("{"),b=t.lastIndexOf("}");
  try{return JSON.parse(t.slice(a,b+1))}catch(e){throw new Error("Claude sent an unreadable answer")}}
 /* Translate (and romanize) a whole song at once, so lines are read in context */
+/* Progress of the song translation: a small bar under the top bar. n=null while waiting for the first line. */
+function gpSet(n,N,s){let d=$("#gpb");if(s&&s!==song)return;if(!d){if(!N)return;d=document.createElement("div");d.id="gpb";d.innerHTML='<span></span><i><b></b></i>';d.setAttribute("role","progressbar");d.setAttribute("aria-valuemin","0");$("#player").append(d)}
+ clearTimeout(d._t);if(!N){d.classList.remove("on");return}
+ const w=n==null,x=w?0:Math.min(n,N);d.classList.add("on");d.classList.toggle("wait",w);d.setAttribute("aria-valuemax",N);if(w)d.removeAttribute("aria-valuenow");else d.setAttribute("aria-valuenow",x);
+ d.firstChild.textContent=w?AIN()+" is reading the song":x>=N?"Translated "+N+" lines":"Translating with "+AIN()+" · "+x+" of "+N+" lines";d.querySelector("b").style.width=w?"":x/N*100+"%";if(!w&&x>=N)d._t=setTimeout(()=>d.classList.remove("on"),1100)}
 async function aiSong(s,TL){const g=lg(s),lang=LGE[g]||"the song's language",rom=ROM[g],ls=(s.lines||[]).filter(l=>l.o&&l.o.trim()),U=[...new Set(ls.map(l=>l.o.trim()))];if(!U.length)return 0;
- const out={};for(let i=0;i<U.length;i+=60){const part=U.slice(i,i+60);
+ gpSet(null,U.length,s);const out={};for(let i=0;i<U.length;i+=60){const part=U.slice(i,i+60);
   const pr=`You help someone learn ${lang} through song lyrics. Song: "${s.title||""}"${s.artist?" by "+s.artist:""}.
 For each numbered lyric line give:
 - "t": a natural ${tlName(TL)} translation. Read the whole song first so the meaning flows between lines; translate idioms by meaning; keep names as they are; plain and accurate, not flowery. If a line is already in ${tlName(TL)}, repeat it.
@@ -2168,8 +2217,8 @@ ${rom?`- "r": ${rom}. If a line has no ${lang} script (e.g. English), use "".`:`
 Return only JSON: {"lines":[{"i":1,"t":"...","r":"..."}]} with exactly one entry per numbered line.
 ${i?"(This continues an earlier part of the same song.)\n":""}Lines:
 ${part.map((x,k)=>(k+1)+". "+x).join("\n")}`;
-  const j=await gem(pr);(j.lines||[]).forEach(x=>{const o=part[(+x.i||0)-1];if(o&&x.t)out[o]={t:String(x.t).trim(),r:String(x.r||"").trim()}})}
- const n=aiApply(s,TL,out);if(!n)throw new Error(AIN()+" skipped too many lines");aiShPut(s,TL,out);return n}
+  const j=await gem(pr,GMM,t=>{const n=(t.match(/"i"\s*:/g)||[]).length-1;if(i+n>0)gpSet(Math.min(i+n,U.length-1),U.length,s)});(j.lines||[]).forEach(x=>{const o=part[(+x.i||0)-1];if(o&&x.t)out[o]={t:String(x.t).trim(),r:String(x.r||"").trim()}})}
+ const n=aiApply(s,TL,out);if(!n)throw new Error(AIN()+" skipped too many lines");aiShPut(s,TL,out);gpSet(U.length,U.length,s);return n}
 /* put AI results ({original line: {t, r}}) on the song's lines; 0 if they cover too little of it */
 function aiApply(s,TL,out){const rom=ROM[lg(s)],ls=(s.lines||[]).filter(l=>l.o&&l.o.trim());let n=0;
  ls.forEach(l=>{const x=out[l.o.trim()];if(!x||!x.t)return;n++});if(!ls.length||n<ls.length*.6)return 0;
@@ -2193,10 +2242,10 @@ function aiKeySet(kind){const C=kind=="claude",K=C?"leyu_cl":"leyu_gem",N=C?"Cla
  const v=prompt(C?"Claude API key: fast, high-quality translations, romanization and word notes, using Claude Haiku (a song costs about a tenth of a cent).\n\nGet one at console.anthropic.com → API keys. Buy a small amount of credit and leave auto-reload off: when it runs out, LeYu goes back to Google Translate.\n\nThe key is saved only in this browser. Leave empty to remove.":"Gemini API key (free): better translations, romanization and word notes.\n\nGet one at aistudio.google.com → Get API key → Create API key. Leave billing off and it stays free; when the free limit runs out LeYu goes back to Google Translate.\n\nThe key is saved only in this browser. Leave empty to remove.",ls_(K));if(v==null)return;
  ls_(K,v.trim());if(v.trim())ls_("leyu_aip",kind);gmStop=0;gmSaid=0;accUI&&accUI();if(!v.trim()){wToast(N+" key removed");return}
  gem('Reply with only this JSON: {"ok":true}',GML).then(()=>{wToast(N+" is on");if(song)enrich(song)}).catch(e=>wToast(e.message=="badkey"?"That "+N+" key isn’t valid. Check it and try again.":e.message=="limit"?N+" key saved, but it can’t be used right now (limit or credit).":N+" key saved, but "+N+" didn’t answer: "+e.message))}
-async function enrich(s){if(krFill(s)&&s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y;if(!s._tmp)idb("put",s)}const id=++en,hl=HLM[lg(s)]||"auto",TL=TLG(s),tx=TL!="en"&&!tlSame(s);
+async function enrich(s){if(krFill(s)&&s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y;if(!s._tmp)idb("put",s)}gpSet();const id=++en,hl=HLM[lg(s)]||"auto",TL=TLG(s),tx=TL!="en"&&!tlSame(s);
  if((s.lines||[]).some(l=>l.o&&l.o.trim()&&!(l.ai&&l.ai[TL]))&&await aiShGet(s,TL)){if(id!=en)return;if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}if(!s._tmp)idb("put",s)}if(id!=en)return;
  const aiTodo=GMK()&&(s.lines||[]).some(l=>l.o&&l.o.trim()&&!(l.ai&&l.ai[TL]));let romOnly=GMK()&&!aiTodo?1:0;
- if(aiTodo&&Date.now()>=gmStop){await new Promise(r=>setTimeout(r,1200));if(id!=en)return;const st=$("#st");st.textContent="Translating with "+AIN()+"…";let ok=0;try{ok=await aiSong(s,TL)}catch(e){if(e.message=="badkey")wToast("Your "+AIN()+" key isn’t working, so LeYu is using Google Translate. Update it in the profile menu.");else if(e.message!="limit"&&e.message!="off")console.warn(AIN()+":",e.message)}
+ if(aiTodo&&Date.now()>=gmStop){await new Promise(r=>setTimeout(r,1200));if(id!=en)return;const st=$("#st");let ok=0;try{ok=await aiSong(s,TL)}catch(e){if(e.message=="badkey")wToast("Your "+AIN()+" key isn’t working, so LeYu is using Google Translate. Update it in the profile menu.");else if(e.message!="limit"&&e.message!="off")console.warn(AIN()+":",e.message);if(id==en)gpSet()}
   if(id!=en)return;st.textContent="";if(ok){if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}if(!s._tmp)idb("put",s);romOnly=1}}
  /* After the AI pass, lines it left without romanization still get one from Google */
  const need=(s.lines||[]).filter(l=>l.o&&(romOnly?ROM[lg(s)]&&!l.r&&nonLat(l.o)&&!l.xr&&!l.rg:(!l.x&&(!l.e||!l.r)||l.x&&!l.r&&nonLat(l.o)&&!l.xr||tx&&!(l.tx&&l.tx[TL]))));if(romOnly)need.forEach(l=>l.rg=1);if(!need.length)return;const st=$("#st"),keep=()=>{if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};let n=0;
@@ -3518,7 +3567,7 @@ async function xRender(){const my=++xRN;xbgSync();lvF=lvFG();document.querySelec
  xRow(sec,{zh:"C-pop essentials",ja:"J-pop essentials",ko:"K-pop essentials",ne:"Nepali pop & indie",bo:"Lobsang Delek",hi:"Sonu Nigam, Shaan, KK & more",tl:"OPM pop & indie",vi:"V-pop",th:"T-pop & indie"}[xl],(d.pop||[]).filter(lvOk),it=>xCard(it));
  xRow(sec,{zh:"C-Rap",ja:"J-Rap",ko:"K-Rap",ne:"Nep-hop",bo:"Tibetan rap",hi:"Desi hip-hop",tl:"Pinoy hip-hop",vi:"Vietnamese rap",th:"Thai hip-hop"}[xl],(d.rap||[]).filter(lvOk),it=>xCard(it));
  if(lvF&&!sec.querySelector(".xrow")){const p=document.createElement("p");p.className="sub xlvn";p.textContent="No "+LVN[lvF].toLowerCase()+" songs here yet. Try another level or language.";sec.append(p)}
- if(XHL[xl])return;
+ if(XHL[xl]){await fyRow(sec,my);return}
  if(all.worlds){const h=document.createElement("div");h.className="xh";h.innerHTML="<h3>Worlds</h3>";const r=document.createElement("div");r.className="wcards";
   [["anime","Anime","アニメの世界",WCI.anime],["kdrama","K-drama","드라마 속으로",WCI.kdrama]].forEach(([k,t,n,ims])=>{const b=document.createElement("button");b.className="wcard wc-"+k;b.innerHTML=ims.slice(0,1).map((u,i)=>`<i${i?"":' class="on"'} style="background-image:url('${u}');background-position:${WCP[u]||"center 30%"}"></i>`).join("")+"<span></span><b></b>";b.querySelector("span").textContent=n;b.querySelector("b").textContent=t;b.onclick=()=>tab("w:"+k);r.append(b)});
   sec.prepend(h,r)}
@@ -4181,8 +4230,8 @@ function onbLogin(D){const loc=jG("leyu_onb");
  if(D&&D.onb){if(!loc||(D.onb.t||0)>(loc.t||0)){ls_("leyu_onb",JSON.stringify(D.onb));if(!D.onb.skip&&XL[D.onb.langs[0]]){ls_("leyu_xl",D.onb.langs[0]);xl=D.onb.langs[0];if(!$("#dscv").hidden)xRender()}}return}
  if(loc){if(fbU&&FB)FB.F.setDoc(fbRef(),{onb:loc},{merge:true}).catch(()=>{});return}
  setTimeout(()=>onbShow(),600)}
-/* "For you": every chart and Worlds song, scored by your languages, artists, Worlds and answers. Songs you've opened or saved are left out; the order shifts a little each day. */
-async function fyRow(sec,my){if(!fyShow())return;const all=await xLoad();if(!all||!all.zh)return;const O=onbG(),T=jG("leyu_tst")||{},L={};
+/* "For you": the selected tab’s language only: its chart and Worlds songs, scored by your artists, Worlds and answers. Songs you've opened or saved are left out; the order shifts a little each day. */
+async function fyRow(sec,my){if(!fyShow())return;const all=await xLoad(),X=xl;if(!all||!all.zh)return;const O=onbG(),T=jG("leyu_tst")||{},L={};
  if(O)O.langs.forEach(l=>L[l]=(L[l]||0)+3);for(const[l,n]of Object.entries(T.l||{}))L[l]=(L[l]||0)+Math.min(3,Math.log2(1+n));
  const plays=Object.values(T.l||{}).reduce((x,y)=>x+y,0);
  if(!O&&!plays){const n=document.createElement("button");n.className="fyn";n.innerHTML='<span class="fyo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span class="fyx"><b>Get picks made for you</b><span>Tell LeYu what you’re learning and what you love · 20 sec</span></span><span class="fya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>';n.onclick=()=>onbShow(1);if(my==xRN)sec.prepend(n);return}
@@ -4191,17 +4240,17 @@ async function fyRow(sec,my){if(!fyShow())return;const all=await xLoad();if(!all
  const mine=new Set(libA.map(s=>s.lrclib).filter(Boolean)),seen=new Set(T.seen||[]),C=new Map();
  const add=(it,lang,tags,why,bonus)=>{if(!it.lrclib||mine.has(it.lrclib)||seen.has(it.lrclib)||LK.h[it.lrclib]||LK.l[it.lrclib]||!lvOk(it))return;let c=C.get(it.lrclib);if(!c){c={it,lang,tags:new Set(),why:[],b:0};C.set(it.lrclib,c)}tags.forEach(t=>c.tags.add(t));c.why.push(why);c.b=Math.max(c.b,bonus||0)};
  const POP={zh:"cpop",ja:"jpop",ko:"kpop"};
- for(const l of["zh","ja","ko"]){const d=all[l]||{};(d.trending||[]).forEach((it,i)=>add(it,l,["viral",POP[l]],"Trending",1.2-i/60));(d.classics||[]).forEach(it=>add(it,l,["classic","ballad",POP[l]].concat(l=="ja"?["citypop"]:[]),"Creator’s pick",lvl=="new"||lvl=="some"?.8:.3));(d.pop||[]).forEach(it=>add(it,l,[POP[l]],{zh:"C-pop",ja:"J-pop",ko:"K-pop"}[l],.6));(d.rap||[]).forEach(it=>add(it,l,[{zh:"crap",ja:"jrap",ko:"krap"}[l]],{zh:"C-Rap",ja:"J-Rap",ko:"K-Rap"}[l],.4))}
- for(const[w,ss]of Object.entries(all.worlds||{}))for(const S of ss)S.items.forEach(it=>add(it,w=="anime"?"ja":"ko",[w,"ost"].concat(w=="kdrama"?["ballad"]:[]),S.title,Math.log2(1+(SC[w+":"+S.k]||0))*1.6+Math.log2(1+(W[w]||0))*1.2));
+ if(XHL[X]){const d=all[X]||{};[["classics","Classic",.9],["pop","Pop",.6],["rap","Rap",.4]].forEach(([k,w,b])=>(d[k]||[]).forEach(it=>add(it,X,[k],w,b)))}
+ for(const l of["zh","ja","ko"].filter(l=>l==X)){const d=all[l]||{};(d.trending||[]).forEach((it,i)=>add(it,l,["viral",POP[l]],"Trending",1.2-i/60));(d.classics||[]).forEach(it=>add(it,l,["classic","ballad",POP[l]].concat(l=="ja"?["citypop"]:[]),"Creator’s pick",lvl=="new"||lvl=="some"?.8:.3));(d.pop||[]).forEach(it=>add(it,l,[POP[l]],{zh:"C-pop",ja:"J-pop",ko:"K-pop"}[l],.6));(d.rap||[]).forEach(it=>add(it,l,[{zh:"crap",ja:"jrap",ko:"krap"}[l]],{zh:"C-Rap",ja:"J-Rap",ko:"K-Rap"}[l],.4))}
+ for(const[w,ss]of Object.entries(all.worlds||{}))if((w=="anime"?"ja":"ko")==X)for(const S of ss)S.items.forEach(it=>add(it,w=="anime"?"ja":"ko",[w,"ost"].concat(w=="kdrama"?["ballad"]:[]),S.title,Math.log2(1+(SC[w+":"+S.k]||0))*1.6+Math.log2(1+(W[w]||0))*1.2));
  const day=today(),hs=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return(h>>>0)/4294967296};
- const sc=[...C.values()].map(c=>{let s=c.b+(L[c.lang]||0)*1.6-(Object.keys(L).length&&!L[c.lang]?4:0);let why=c.why[0];
+ const sc=[...C.values()].map(c=>{let s=c.b;let why=c.why[0];
   s+=Math.min(2,[...c.tags].filter(t=>lik.has(t)).length)*1.4;{const want={new:1,some:1,mid:2,adv:3}[(O&&O.lv&&O.lv[c.lang])||lvl],v=c.it.lv;if(want&&v)s+=v==want?1:v-want>=2?-1.6:v>want?-.6:0}const fv=Object.entries(FAV[c.lang]||{}).find(([k])=>nrm(c.it.artist).includes(k)),la=LA[c.lang+":"+nrm(arMain(c.it.artist))],ar=AR[nrm(c.it.artist)];if(fv){s+=4.5;why="Your favourite: "+fv[1]}else if(la){s+=2.5;why="Because you saved "+la}else if(ar){s+=2.5+Math.log2(ar[1]);why="More "+ar[0]}
-  else{const wl=c.why.find(x=>!/^(Trending|Creator|[CJK]-(pop|Rap))/.test(x));if(wl&&(lik.has("anime")||lik.has("kdrama")||W.anime||W.kdrama))why=wl}
+  else{const wl=c.why.find(x=>!/^(Trending|Creator|Classic$|Pop$|Rap$|[CJK]-(pop|Rap))/.test(x));if(wl&&(lik.has("anime")||lik.has("kdrama")||W.anime||W.kdrama))why=wl}
   return{c,s:s+hs(c.it.lrclib+day)*1.6,why}}).sort((x,y)=>y.s-x.s);
- const per={},grp={},out=[],ok=x=>{const k=nrm(x.c.it.artist),g=x.c.why[0];return(per[k]||0)<2&&(grp[g]||0)<(/^(Trending|Creator|[CJK]-(pop|Rap))/.test(g)?4:2)};
- const LS=Object.entries(L).filter(([l])=>XL[l]),tot=LS.reduce((a,[,v])=>a+v,0)||1,Q=Object.fromEntries(LS.map(([l,v])=>[l,v/tot])),got={},N=18;
- while(out.length<N){let best=null,bl=null;for(const l of Object.keys(Q)){const d=Q[l]*(out.length+1)-(got[l]||0);if(bl==null||d>bl){const x=sc.find(y=>!y.u&&y.c.lang==l&&ok(y));if(x){best=x;bl=d}}}
-  if(!best)best=sc.find(y=>!y.u&&ok(y));if(!best)break;best.u=1;out.push(best);got[best.c.lang]=(got[best.c.lang]||0)+1;const k=nrm(best.c.it.artist),g=best.c.why[0];per[k]=(per[k]||0)+1;grp[g]=(grp[g]||0)+1}
+ const per={},grp={},out=[],ok=x=>{const k=nrm(x.c.it.artist),g=x.c.why[0];return(per[k]||0)<2&&(grp[g]||0)<(/^(Trending|Creator|Classic$|Pop$|Rap$|[CJK]-(pop|Rap))/.test(g)?6:2)};
+ const N=18;
+ while(out.length<N){const best=sc.find(y=>!y.u&&ok(y));if(!best)break;best.u=1;out.push(best);const k=nrm(best.c.it.artist),g=best.c.why[0];per[k]=(per[k]||0)+1;grp[g]=(grp[g]||0)+1}
  if(!out.length||my!=xRN)return;const tmp=document.createElement("div");
  xRow(tmp,fbU&&fbU.displayName?"Made for "+fbU.displayName.split(" ")[0]:"For you",out,x=>{const c=xCard(x.c.it);const t=document.createElement("span");t.className="fyw";t.textContent=x.why;c.firstChild.append(t);
   c.onclick=()=>{track("foryou_open",{lang:x.c.lang,why:x.why.slice(0,40)});xOpen(x.c.it,c)};const hb=document.createElement("button");hb.className="fyh";hb.title="Don’t recommend this";hb.setAttribute("aria-label","Don’t recommend this");hb.textContent="✕";hb.onclick=e=>{e.stopPropagation();lkTog("h",{lrclib:x.c.it.lrclib,title:x.c.it.title,artist:x.c.it.artist,lines:[]},1);c.style.transition="opacity .2s,transform .2s";c.style.opacity="0";c.style.transform="scale(.9)";setTimeout(()=>c.remove(),200);wToast("Hidden from For you")};c.firstChild.append(hb);return c},"fyr");
