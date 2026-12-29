@@ -4,7 +4,7 @@
 const FMT={"9x16":["9:16","Reels, TikTok, Shorts",1080,1920],"4x5":["4:5","Instagram feed",1080,1350],"1x1":["1:1","Square",1080,1080],"16x9":["16:9","YouTube, X",1920,1080]};
 const URLT="kris102.github.io/LeYu",FPS=30,LOGO=new Path2D("M12 2.5c5.5 0 9.5 3.9 9.5 8.9s-4 8.9-9.5 8.9c-1.2 0-2.4-.2-3.5-.6L3.5 21.5l1.3-4.2C3.3 15.7 2.5 13.7 2.5 11.4 2.5 6.4 6.5 2.5 12 2.5zM7.2 9.9v3h1.6v-3zM9.9 8.4v6h1.6v-6zM12.6 7.4v8h1.6v-8zM15.3 8.9v5h1.6v-5z");
 /* everything you can set; kept for the next clip. dim/zoom/pan are per background, pos is per shape */
-const O0={fmt:"9x16",bg:"flow",flc:"",dim:{},blur:{},zoom:{},pan:{},vm:"start",vo:1,vr:1,vt:1,al:"left",font:"sys",size:1,rs:1,ts:1,ls:1,wt:700,oth:"blur",sh:1,co:"#ffffff",cr:"#ffc2dc",ct:"#ffc07a",song:"row",ss:1,brand:1,url:1,bs:1,pos:{},end:1,es:3.5,em:"play",ek:"icon",eb:"same",vq:"quick",kr:"",safe:1,gd:1};
+const O0={fmt:"9x16",bg:"flow",flc:"",dim:{},blur:{},zoom:{},pan:{},vm:"start",vo:1,vr:1,vt:1,al:"left",font:"sys",size:1,rs:1,ts:1,ls:1,wt:700,oth:"blur",sh:1,co:"#ffffff",cr:"#ffc2dc",ct:"#ffc07a",song:"row",ss:1,brand:1,url:1,bs:1,pos:{},end:1,es:3.5,em:"play",ek:"icon",eb:"same",vq:"quick",kr:"",safe:1,gd:1,sv:0};
 const O=JSON.parse(JSON.stringify(O0));
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 let D=null,cv,cx,a=0,b=0,t0=0,t1=0,aud=null,audName="",audShift=0,audVid=0,img=null,photo=null,pic=null,vid=null,vShift=0,own="",gl=null,FC=flPal(""),LC=new Map,SP=new Map,playT=null,job=null,sid=null,lastUrl="",HB={},guide=null,sel="";
@@ -39,12 +39,14 @@ function wrap(W,max,px,wt,rpx){const c=cx,R=[];let row={w:0,U:[]},n=0;const push
  const mu=u=>{font(c,wt,px);let w=c.measureText(u.t).width;if(u.rt){font(c,600,rpx);w=Math.max(w,c.measureText(u.rt).width+rpx*.45)}return w};
  const cut=[];W.forEach(w=>{const S=w.map(u=>({...u,w:mu(u)})),tw=S.reduce((x,u)=>x+u.w,0);if(tw>max)S.flatMap(u=>u.w>max?[...u.t].map(ch=>({t:ch,rt:"",w:mu({t:ch})})):[u]).forEach(u=>cut.push([u]));else cut.push(S)});
  cut.forEach(S=>{const tw=S.reduce((x,u)=>x+u.w,0);if(row.w+tw>max&&S.some(u=>u.t.trim())&&row.U.length)push();S.forEach(u=>{if(!u.t.trim()&&!row.U.length)return;const k=[...u.t.replace(/\s/g,"")].length;u.x=row.w;u.n0=n;n+=k;u.n1=n;row.U.push(u);row.w+=u.w})});push();return{R,n}}
-/* Vertical clips: the part no app covers. Meta's figures for Reels are 14% off the top (tabs), 35% off the bottom (account, caption, sound) and 6% off the sides;
-   the like and comment buttons run down the right, so text also stops at 940. TikTok and Shorts cover less, so this fits them too. */
-const SZ={t:272,b:1248,l:70,r:940},safeOn=()=>!!O.safe&&O.fmt=="9x16";
+/* Vertical clips: the part Instagram leaves free, measured from real Reels on an iPhone. The video fills the height, so about 47 px are cut off each side;
+   the tabs end at 215, the buttons start at x 922 / y 1184, and the account name starts at 1685 (a little more is kept free for a second row there). */
+const SZ={t:240,b:1610,l:92,r:905,R:988,y:1165},safeOn=()=>!!O.safe&&O.fmt=="9x16";
 const RW=()=>{const[,,W,H]=FMT[O.fmt],m=W>H?W*.06:W*.08;if(safeOn())return O.al=="center"?{x:W-SZ.r,w:2*SZ.r-W,m}:{x:SZ.l,w:SZ.r-SZ.l,m};return W>H&&O.song=="big"?{x:W*.44,w:W*.5,m}:{x:m,w:W-2*m,m}};
-function layout(i,room){const K=i+"/"+Math.round(room);let y=LC.get(K);if(y)return y;let k=1;do{y=layoutAt(i,k);k*=.92}while(y.h>room&&k>.3);y.K=K;LC.set(K,y);return y}
-function layoutAt(i,k){const l=L[i],[,,W,H]=FMT[O.fmt],wide=W>H,S=(wide?84:W/H<.7?100:90)*O.size*k,max=RW().w,P=[],w2=Math.min(600,O.wt);
+/* how wide the lyrics may be right now */
+let LW=0;
+function layout(i,room){const K=i+"/"+Math.round(room)+"/"+LW;let y=LC.get(K);if(y)return y;if(LC.size>400)LC.clear();let k=1;do{y=layoutAt(i,k);k*=.92}while(y.h>room&&k>.3);y.W=LW;y.K=K;LC.set(K,y);return y}
+function layoutAt(i,k){const l=L[i],[,,W,H]=FMT[O.fmt],wide=W>H,S=(wide?84:W/H<.7?100:90)*O.size*k,max=LW,P=[],w2=Math.min(600,O.wt);
  const q=lineWords(l),tr=O.vt?trOf(l):"",sp=t=>t.split(/(\s+)/).filter(Boolean).map(t=>[{t,rt:""}]);let h=0;
  const add=(x,px,wt,rpx,col,kar,gap)=>{if(!x.R.length)return;h+=h?gap:0;x.R.forEach((r,j)=>{if(j)h+=px*(O.ls-1)*.6+(rpx?px*.08:0);const rh=(rpx?rpx*1.25:0)+px*1.24;P.push({...r,y:h,h:rh,px,wt,rpx,col,kar,n:x.n});h+=rh})};
  const R=S*.4*O.rs;if(O.vo&&l.o)add(wrap(q.W,max,S,O.wt,q.ab?R:0),S,O.wt,q.ab?R:0,O.co,1,0);
@@ -53,11 +55,11 @@ function layoutAt(i,k){const l=L[i],[,,W,H]=FMT[O.fmt],wide=W>H,S=(wide?84:W/H<.
  if(!P.length)h=S*.6;return{P,h,gap:S*(wide?.5:.62)*O.ls,S}}
 /* how much of the line is sung at song time p (0..1); lines without word timing are simply lit */
 function sung(l,p){const k=l.k||KE.get(l);if(!k)return 1;const q=p-off;let s=0,n=0;for(const[x,y,i,j]of k){const m=j-i;n+=m;s+=q>=y?m:q>x&&y>x?m*(q-x)/(y-x):0}return n?s/n:1}
-function drawLine(c,y,x,top,al,f){const RG=RW();y.P.forEach(r=>{const x0=x+(O.al=="left"?0:O.al=="right"?RG.w-r.w:(RG.w-r.w)/2),base=top+r.y+(r.rpx?r.rpx*1.25:0)+r.px*.95,N=f*r.n;
+function drawLine(c,y,x,top,al,f){const RG={w:y.W};y.P.forEach(r=>{const x0=x+(O.al=="left"?0:O.al=="right"?RG.w-r.w:(RG.w-r.w)/2),base=top+r.y+(r.rpx?r.rpx*1.25:0)+r.px*.95,N=f*r.n;
   r.U.forEach(u=>{const x=x0+u.x;if(!u.t.trim())return;const fr=r.kar?clamp((N-u.n0)/Math.max(1,u.n1-u.n0),0,1):1,put=()=>{font(c,r.wt,r.px);c.fillStyle=y.ink||r.col;c.textAlign="center";c.fillText(u.t,x+u.w/2,base);if(u.rt){font(c,600,r.rpx);c.fillStyle=y.ink||O.cr;c.fillText(u.rt,x+u.w/2,base-r.px*.95-r.rpx*.02)}};
    if(fr<1){c.globalAlpha=al*.4;put()}if(fr>0){c.save();if(fr<1){c.beginPath();c.rect(x-1,top+r.y-r.px,u.w*fr+1,r.h+r.px*2);c.clip()}c.globalAlpha=al;put();c.restore()}})});c.globalAlpha=1}
 /* blurred copy of a line: the waiting lines (as on the lyrics page) and the soft shadow behind the sung one */
-function sprite(y,kind){const K=kind+y.K;let s=SP.get(K);if(s)return s;const p=70,q=document.createElement("canvas"),z=document.createElement("canvas"),px=kind=="s"?16:3.2;q.width=z.width=Math.ceil(RW().w+p*2);q.height=z.height=Math.ceil(y.h+p*2);
+function sprite(y,kind){const K=kind+y.K;let s=SP.get(K);if(s)return s;const p=70,q=document.createElement("canvas"),z=document.createElement("canvas"),px=kind=="s"?16:3.2;q.width=z.width=Math.ceil(LW+p*2);q.height=z.height=Math.ceil(y.h+p*2);
  const g=q.getContext("2d");g.textBaseline="alphabetic";drawLine(g,kind=="s"?{...y,ink:"#000"}:y,p,p,1,1);const e=z.getContext("2d");e.filter="blur("+px+"px)";e.drawImage(q,0,0);if(SP.size>60)SP.clear();s={c:z,p};SP.set(K,s);return s}
 
 /* ---------- backgrounds ---------- */
@@ -101,7 +103,7 @@ const cover2=(c,im,x,y,s)=>{const w=iw(im),h=ih(im),m=Math.min(w,h);c.drawImage(
 const spot=(k,x,y,w,h,W,H)=>{const p=(O.pos[O.fmt]||{})[k];return p?[p[0]*W-w/2,p[1]*H-h/2]:[x,y]};
 const alX=(w,R)=>O.al=="left"?R.x:O.al=="right"?R.x+R.w-w:R.x+(R.w-w)/2;
 function songBox(c,W,H,wide,tall){const big=O.song=="big",T=(song.title||"Untitled").trim(),A=(song.artist||"").trim(),z=O.ss;
- if(big){const s=(wide?H*.46:safeOn()?W*.3:tall?W*.44:H*.27)*z,px=(wide?46:50)*z,m=wide?W*.32:W*.8,ti=fit(c,T,700,px,m),w1=c.measureText(ti).width,ar=fit(c,A,500,px*.76,m),w=Math.max(s,w1,c.measureText(ar).width),h=s+px*(ar?2.65:1.6);
+ if(big){const s=(wide?H*.46:safeOn()?W*.4:tall?W*.44:H*.27)*z,px=(wide?46:50)*z,m=wide?W*.32:W*.8,ti=fit(c,T,700,px,m),w1=c.measureText(ti).width,ar=fit(c,A,500,px*.76,m),w=Math.max(s,w1,c.measureText(ar).width),h=s+px*(ar?2.65:1.6);
   return{w,h,put(x,y){const f=q=>wide||O.al=="center"?x+(w-q)/2:O.al=="left"?x:x+w-q;art(c,f(s),y,s);c.textAlign="left";c.fillStyle="#fff";font(c,700,px,"sys");c.fillText(ti,f(w1),y+s+px*1.35);if(ar){c.fillStyle="rgba(255,255,255,.7)";font(c,500,px*.76,"sys");c.fillText(ar,f(c.measureText(ar).width),y+s+px*2.4)}}}}
  const s=(wide?104:124)*z,m=wide?W*.3:W*.62,ti=fit(c,T,700,s*.36,m),w1=c.measureText(ti).width,ar=fit(c,A,500,s*.29,m),w=s*1.22+Math.max(w1,c.measureText(ar).width);
  return{w,h:s,put(x,y){art(c,x,y,s);c.textAlign="left";c.fillStyle="#fff";font(c,700,s*.36,"sys");c.fillText(ti,x+s*1.22,y+s*(ar?.44:.62));if(ar){c.fillStyle="rgba(255,255,255,.7)";font(c,500,s*.29,"sys");c.fillText(ar,x+s*1.22,y+s*.83)}}}}
@@ -118,30 +120,38 @@ function endCard(c,W,H,wide,q){const k=wide||H<=W*1.1?.84:1,s=236*k,A=(d)=>ease(
  y+=ur*1.55;{const e=A(.32);font(c,600,ur,"sys");const w=c.measureText(URLT).width+ur*2,hh=ur*2.05,oy=(1-e)*18;c.globalAlpha=e;c.fillStyle="rgba(255,255,255,.13)";c.beginPath();c.roundRect(W/2-w/2,y+oy,w,hh,hh/2);c.fill();c.fillStyle="#fff";c.fillText(URLT,W/2,y+oy+hh*.66)}}
 /* small ending for when the lyrics keep going */
 function miniEnd(c,wide){const s=(wide?120:136),px=s*.44;font(c,800,px,"sys");const w1=c.measureText("LeYu").width;font(c,600,s*.27,"sys");const w=s*1.24+Math.max(w1,c.measureText(URLT).width);return{w,h:s,put(x,y){if(O.ek=="icon")tile(c,x,y,s);else logo(c,x,y,s,"#fff");c.textAlign="left";c.fillStyle="#fff";font(c,800,px,"sys");c.fillText("LeYu",x+s*1.24,y+s*.47);c.fillStyle="rgba(255,255,255,.75)";font(c,600,s*.27,"sys");c.fillText(URLT,x+s*1.24,y+s*.84)}}}
-/* preview only: roughly what Instagram draws over a Reel */
-function appUI(c,W,H){c.save();c.setLineDash([]);c.fillStyle="rgba(243,182,207,.1)";c.beginPath();c.rect(0,0,W,H);c.rect(SZ.l,SZ.t,W-2*SZ.l,SZ.b-SZ.t);c.fill("evenodd");c.fillRect(SZ.r,720,W-SZ.l-SZ.r,SZ.b-720);
- c.strokeStyle="rgba(243,182,207,.75)";c.lineWidth=3;c.setLineDash([16,12]);c.beginPath();c.moveTo(SZ.l,SZ.t);c.lineTo(W-SZ.l,SZ.t);c.lineTo(W-SZ.l,720);c.lineTo(SZ.r,720);c.lineTo(SZ.r,SZ.b);c.lineTo(SZ.l,SZ.b);c.closePath();c.stroke();c.setLineDash([]);
- c.globalAlpha=.72;c.fillStyle=c.strokeStyle="#fff";c.textAlign="left";c.textBaseline="alphabetic";font(c,700,46,"sys");c.fillText("Reels",330,190);c.globalAlpha=.5;c.fillText("Friends",520,190);c.globalAlpha=.72;
- c.lineWidth=6;c.lineJoin=c.lineCap="round";const X=1000;let y=1120;
- c.beginPath();c.moveTo(X,y+30);c.bezierCurveTo(X-62,y-8,X-32,y-54,X,y-20);c.bezierCurveTo(X+32,y-54,X+62,y-8,X,y+30);c.stroke();
- y+=150;c.beginPath();c.arc(X,y,32,.7,6.1);c.lineTo(X+34,y+34);c.closePath();c.stroke();
- y+=150;c.beginPath();c.moveTo(X-34,y-26);c.lineTo(X+36,y-26);c.lineTo(X+4,y+34);c.lineTo(X-8,y+2);c.closePath();c.stroke();
- y+=130;[-22,0,22].forEach(d=>{c.beginPath();c.arc(X+d,y,5,0,7);c.fill()});
- c.beginPath();c.arc(86,1560,38,0,7);c.fill();font(c,700,38,"sys");c.fillText("your account",146,1573);c.globalAlpha=.45;[[48,1634,620],[48,1686,430]].forEach(([x,y,w])=>{c.beginPath();c.roundRect(x,y,w,22,11);c.fill()});c.restore()}
+/* preview only: what Instagram draws over a Reel. Positions are a phone's own (924 wide), scaled the way it scales the video */
+function appUI(c,W,H){const Z=SZ,k=.9375;c.save();c.setLineDash([]);c.fillStyle="rgba(4,4,10,.6)";c.fillRect(0,0,47,H);c.fillRect(W-47,0,47,H);
+ const P=()=>{c.moveTo(Z.l,Z.t);c.lineTo(Z.R,Z.t);c.lineTo(Z.R,Z.y);c.lineTo(Z.r,Z.y);c.lineTo(Z.r,Z.b);c.lineTo(Z.l,Z.b);c.closePath()};
+ c.fillStyle="rgba(243,182,207,.09)";c.beginPath();c.rect(47,0,W-94,H);P();c.fill("evenodd");c.strokeStyle="rgba(243,182,207,.75)";c.lineWidth=3;c.setLineDash([16,12]);c.beginPath();P();c.stroke();c.setLineDash([]);
+ c.scale(1/k,1/k);c.translate(44.25,0);c.globalAlpha=.8;c.fillStyle=c.strokeStyle="#fff";c.textAlign="left";c.textBaseline="alphabetic";c.lineWidth=5;c.lineJoin=c.lineCap="round";
+ const L=(...a)=>{c.beginPath();a.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()},T=(t,x,y,w,px,al)=>{c.globalAlpha=al;font(c,w,px,"sys");c.fillText(t,x,y)};
+ L([100,150],[78,171],[100,192]);T("Reels",218,190,700,54,.8);T("Friends",395,190,700,54,.45);[616,651,686].forEach(x=>{c.beginPath();c.arc(x,171,21,0,7);c.fill()});c.globalAlpha=.8;
+ const X=851;c.beginPath();c.moveTo(X,1163);c.bezierCurveTo(X-70,1112,X-14,1092,X,1122);c.bezierCurveTo(X+14,1092,X+70,1112,X,1163);c.stroke();
+ c.beginPath();c.arc(X,1249,25,.75,6.0);c.lineTo(X+25,1272);c.closePath();c.stroke();
+ L([X-24,1364],[X-24,1356],[X-12,1344],[X+12,1344]);L([X+2,1332],[X+14,1344],[X+2,1356]);L([X+24,1360],[X+24,1368],[X+12,1382],[X-12,1382]);L([X-2,1370],[X-14,1382],[X-2,1394]);
+ c.beginPath();c.moveTo(X-26,1456);c.lineTo(X+27,1456);c.lineTo(X+1,1502);c.lineTo(X-7,1478);c.closePath();c.stroke();
+ L([X-21,1567],[X+22,1567],[X+22,1613],[X,1594],[X-21,1613],[X-21,1567]);L([X-22,1685],[X+22,1685]);L([X-22,1703],[X+10,1703]);
+ c.beginPath();c.arc(80,1623,41,0,7);c.fill();T("your account",143,1610,600,29,.8);T("Artist · Song",181,1649,400,26,.5);T("Your caption …",39,1720,400,29,.8);
+ c.globalAlpha=.4;c.fillRect(0,1777,924,5);c.restore()}
 /* pieces you dragged to where the app would cover them */
-const under=()=>{if(O.fmt!="9x16")return[];const P=O.pos["9x16"]||{};return["song","brand","ly"].filter(k=>{const h=HB[k];if(!h||!P[k])return 0;const[x,y,w,g]=h,z=4;return y<SZ.t-z||y+g>SZ.b+z||x<SZ.l-z||x+w>1080-SZ.l+z||x+w>SZ.r+z&&y+g>720})};
+const under=()=>{if(O.fmt!="9x16")return[];const P=O.pos["9x16"]||{};return["song","brand","ly"].filter(k=>{const h=HB[k];if(!h||!P[k])return 0;const[x,y,w,g]=h,z=4;return y<SZ.t-z||y+g>SZ.b+z||x<SZ.l-z||x+w>SZ.R+z||x+w>SZ.r+z&&y+g>SZ.y+(k=="ly"?100:0)})};
 /* one frame: t seconds into the clip */
 function draw(c,t){const[,,W,H]=FMT[O.fmt],wide=W>H,tall=H/W>1.5,len=t1-t0,p=t0+(O.end&&O.em=="lyrics"?t:Math.min(t,len)),R=RW(),big=O.song=="big";bg(c,t,W,H);c.textBaseline="alphabetic";const hb={};
  const eo=O.end?ease((t-len+.15)/.45):0,go=O.end&&O.em=="lyrics";c.save();if(eo>0&&!go){c.globalAlpha=eo*(O.eb=="black"?1:O.bg=="flow"||O.bg=="move"?.35:.55);c.fillStyle="#000";c.fillRect(0,0,W,H)}
  if(eo<1||go){const lay=go?1:1-eo,zz=go?lastEnd():b;let top=tall?H*.125:H*(wide?.09:.075),bot=tall?H*.82:H*(wide?.9:.925);if(safeOn()){top=SZ.t;bot=SZ.b}
+  /* the lyrics keep clear of the song and the logo, wherever you put them: at the top, at the bottom, or (in the middle) on their own */
+  const T0=top,B0=bot,room_=(k,y,h,up)=>{const g=H*.03,m=(y+h/2-T0)/(B0-T0),mv=(O.pos[O.fmt]||{})[k];if(!mv?up:m<.33)top=Math.max(top,Math.min(y+h,T0+(B0-T0)*.4)+g);else if(!mv||m>.62)bot=Math.min(bot,Math.max(y,T0+(B0-T0)*.55)-g)};
   c.globalAlpha=lay;
-  if(O.song!="off"){const s=songBox(c,W,H,wide,tall),df=wide?[big?R.m+(W*.36-s.w)/2-W*.02:R.m,big?(H-s.h)/2:H*.93-s.h]:[alX(s.w,R),top],[x,y]=spot("song",...df,s.w,s.h,W,H);s.put(x,y);hb.song=[x,y,s.w,s.h];if(!wide)top+=s.h+H*.03}
-  if(O.brand){const s=brandBox(c,wide),df=wide?[W-R.m-s.w,H*.93-s.h]:[alX(s.w,R),bot-s.h],[x,y]=spot("brand",...df,s.w,s.h,W,H);if(!go||eo<1){c.globalAlpha=lay*(go?1-eo:1);s.put(x,y);c.globalAlpha=lay}hb.brand=[x,y,s.w,s.h];if(!wide)bot-=s.h+H*.03}
+  if(O.song!="off"){const s=songBox(c,W,H,wide,tall),df=wide?[big?R.m+(W*.36-s.w)/2-W*.02:R.m,big?(H-s.h)/2:H*.93-s.h]:[alX(s.w,R),top],[x,y]=spot("song",...df,s.w,s.h,W,H);s.put(x,y);hb.song=[x,y,s.w,s.h];if(!wide)room_("song",y,s.h,1)}
+  if(O.brand){const s=brandBox(c,wide),df=wide?[W-R.m-s.w,H*.93-s.h]:[alX(s.w,R),bot-s.h],[x,y]=spot("brand",...df,s.w,s.h,W,H);if(!go||eo<1){c.globalAlpha=lay*(go?1-eo:1);s.put(x,y);c.globalAlpha=lay}hb.brand=[x,y,s.w,s.h];if(!wide)room_("brand",y,s.h,0)}
   if(go&&eo>0){const s=miniEnd(c,wide),y=wide?H*.95-s.h:(safeOn()?SZ.b:tall?H*.84:H*.95)-s.h,x=wide?W-R.m-s.w:alX(s.w,R);c.globalAlpha=eo;s.put(x,y+(1-eo)*24);c.globalAlpha=lay;if(!wide)bot-=(bot-Math.min(bot,y-H*.025))*eo}
   if(wide&&(O.brand||O.song=="row"))bot=H*.8;
   /* lyrics: the sung line sits in the middle of the space that is left */
+  /* lyrics that end above the like button may use the full width */
+  const Q=safeOn()&&bot<=SZ.y+100?O.al=="center"?{x:W-SZ.R,w:2*SZ.R-W}:{x:SZ.l,w:SZ.R-SZ.l}:R;LW=Q.w;
   let cur=-1;for(let i=a;i<=zz;i++)if(lt(i)<=p+.02)cur=i;const room=bot-top,k=cur<a?a:cur,C=[];let y=0;for(let i=a;i<=zz;i++){const q=layout(i,room);C[i]=y+q.h/2;y+=q.h+q.gap}
-  const q0=(O.pos[O.fmt]||{}).ly,X=R.x+(q0?(q0[0]-.5)*W:0),dy=q0?(q0[1]-.5)*H:0;top+=dy;bot+=dy;const mid=(top+bot)/2;hb.ly=[X,top,R.w,room];
+  const q0=(O.pos[O.fmt]||{}).ly,X=Q.x+(q0?(q0[0]-.5)*W:0),dy=q0?(q0[1]-.5)*H:0;top+=dy;bot+=dy;const mid=(top+bot)/2;hb.ly=[X,top,Q.w,room];
   const e=k>a&&cur>=a?ease((p-lt(k)+.1)/.42):1,foc=k>a?C[k-1]+(C[k]-C[k-1])*e:C[k];
   /* the waiting lines go on their own layer that fades out towards the song and the logo */
   if(!layC)layC=document.createElement("canvas");if(layC.width!=W||layC.height!=H){layC.width=W;layC.height=H}const lx=layC.getContext("2d");lx.globalCompositeOperation="source-over";lx.globalAlpha=1;lx.clearRect(0,0,W,H);const sung_=[];
@@ -311,7 +321,7 @@ async function pwords(){const g=lg(song),out=[],seen=new Set,sv=new Set(wbG().fi
   R.forEach(w=>{const gl=pgl(w.gl);if(!gl||gl=="?"||seen.has(w.hw)||gl.toLowerCase()==w.hw.toLowerCase())return;seen.add(w.hw);if(!w.rd&&os.length==rs.length){const k=os.findIndex(x=>x.replace(/[^\p{L}\p{M}]/gu,"")==w.hw);if(k>=0&&rs[k]!=os[k])w.rd=rs[k]}
    if(g=="tl"||g=="vi")w.rd="";const n=[...w.hw].length;out.push({w:w.hw,rd:w.rd.split("  ·  ")[0],gl,v:(n>1?2:0)+(sv.has(w.hw)?1.5:0)+(/^(I|you|he|she|it|we|they|the|a|an|and|to be|not|of|in|at|is|be|this|that)\b/i.test(gl)?-1.5:0)+(n>2?.3:0)})})}
  return out.sort((x,y)=>y.v-x.v).slice(0,14)}
-function pvals(){const g=lg(song),lang=LGE[g]||"a language",l=L.slice(a,b+1).find(x=>(x.o||"").trim()&&(!PW[pw]||zcLn(x.o).includes(PW[pw].w)))||L.slice(a,b+1).find(x=>(x.o||"").trim())||{},w=PW[pw],at=(song.artist||"").split(/[,&、，\/]/)[0].toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,"");
+function pvals(){const g=lg(song),lang=LGE[g]||"a language",l=L.slice(a,b+1).find(x=>(x.o||"").trim()&&(!PW[pw]||zcLn(x.o).includes(PW[pw].w)))||L.slice(a,b+1).find(x=>(x.o||"").trim())||{},w=PW[pw],at=arMain(song.artist).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,"");
  const V={song:(song.title||"").trim(),artist:(song.artist||"").trim(),language:lang,word:w&&w.w||"",reading:w&&w.rd||"",meaning:w&&w.gl||"",words:PW.slice(0,5).map(x=>x.w+(x.rd?" ("+x.rd+")":"")+" = "+x.gl).join("\n"),line:zcLn(l.o||"").trim(),lineReading:(l.r||"").trim(),translation:trOf(l).trim(),link:"https://"+URLT+"/",
   /* five tags: Instagram and TikTok don't count more */tags:[...new Set([...(PTG[g]||[]),at,"languagelearning","leyu"])].filter(Boolean).slice(0,5).map(x=>"#"+x).join(" ")};
  V.hook=pfill(HOOK[ph%HOOK.length],V)||HOOK[1];return V}
@@ -376,7 +386,7 @@ function build(){const s=document.createElement("style");s.textContent=css;docum
  <div class="tabs" role="tablist">${[["clip","Clip"],["bg","Background"],["text","Text"],["lay","Song"],["end","Ending"],["snd","Sound"],["post","Post"]].map(([k,t])=>`<button role="tab" data-t="${k}">${t}</button>`).join("")}</div><div class="bd">
  <div class="pg" data-p="clip">
  <div><h4>Shape</h4><div class="fm">${Object.entries(FMT).map(([k,[n,d,w,h]])=>`<button data-f="${k}"><i style="width:${Math.round(26*Math.min(1,w/h))}px;height:${Math.round(26*Math.min(1,h/w))}px"></i>${n}<small>${d}</small></button>`).join("")}</div>
- <div class="szr"><div class="cs" style="margin-top:12px">${tg("safe","Keep clear of app buttons")}${tg("gd","Show what the app covers")}</div><p class="sth">Based on Instagram Reels, which covers the most. The overlay is only in the preview, never in your video.</p><p class="sth szw"><span></span> <button class="lk szf">Move back</button></p></div></div>
+ <div class="szr"><div class="cs" style="margin-top:12px">${tg("safe","Keep clear of app buttons")}${tg("gd","Show what the app covers")}</div><p class="sth">Matched to Instagram on an iPhone, which also cuts a little off both sides. The overlay is only in the preview, never in your video.</p><p class="sth szw"><span></span> <button class="lk szf">Move back</button></p></div></div>
  <div><h4>Section <em class="ln"></em></h4><div class="ll"></div><div class="tr"><div><span>Start</span><b class="ta"></b><button data-n="a-" aria-label="Start earlier">−</button><button data-n="a+" aria-label="Start later">+</button></div><div><span>End</span><b class="tz"></b><button data-n="z-" aria-label="End earlier">−</button><button data-n="z+" aria-label="End later">+</button></div></div><p class="sth">Tap the first line, then the last line.</p></div>
  </div><div class="pg" data-p="bg">
  <div class="bgs">${[["flow","Flow"],["move","Moving cover blur"],["art","Album cover"],["photo","Country photo"],["pic","Your image"],["video","Your video"]].map(([k,t])=>`<button data-b="${k}"><span>${t}</span></button>`).join("")}<button class="vyt"><span>The song’s video</span></button></div>
@@ -456,7 +466,7 @@ async function run(){if(rec)return;const g=D.querySelector(".go"),T=g.querySelec
 window.stuRender=render;window.stuState=()=>({O,a,b,t0,t1,D,total,vid:()=>vid,vload:async f=>{await vload(f);ui()},hb:()=>HB,snd:()=>({aud,audVid,audName,audShift,audRec}),set:(x,y)=>{a=x;b=y;sect();reset()},aud:(B,n)=>{aud=B;audName=n;ui()},draw,cv});
 window.stuStart=async()=>{if(!song||!L.some(l=>l.t!=null&&(l.o||"").trim())){wToast("Open a song with synced lyrics first");return}
  if(!D){try{const j=JSON.parse(ls_("leyu_stu")||"{}");Object.keys(O).forEach(k=>{if(k in j&&typeof j[k]==typeof O[k])O[k]=j[k]});if(!FMT[O.fmt])O.fmt="9x16";if(!["row","big","off"].includes(O.song))O.song="row";if(!FONTS[O.font]||O.font=="own")O.font="sys"}catch(e){}build()}
- if(typeof playing!="undefined"&&playing)pause();if(!["word","dash","above"].includes(O.kr))O.kr=KRD()?"dash":"word";/* start as the lyrics page is set */LC.clear();SP.clear();moveC=null;sel="";if(O.font=="wide")document.fonts.load('400 40px "Dela Gothic One"',L.map(l=>l.o||"").join("").slice(0,1500)+"Aa").then(reset,()=>{});
+ if(typeof playing!="undefined"&&playing)pause();if(!["word","dash","above"].includes(O.kr))O.kr=KRD()?"dash":"word";/* start as the lyrics page is set */if(O.sv!=2){O.sv=2;Object.values(O.pos).forEach(p=>delete p.ly)}LC.clear();SP.clear();moveC=null;sel="";if(O.font=="wide")document.fonts.load('400 40px "Dela Gothic One"',L.map(l=>l.o||"").join("").slice(0,1500)+"Aa").then(reset,()=>{});
  if(sid!==song.id){sid=song.id;aud=null;audVid=0;audOff=false;audShift=0;vdrop();vShift=0}
  /* start with the A–B loop if there is one, else about 15 seconds from the line being sung */
  const at=i=>{let c=0;for(let j=0;j<L.length;j++)if(L[j].t!=null&&lt(j)<=i+.05)c=j;return c};if(A!=null&&B>A){a=at(A);b=Math.max(a,at(B-.3));sect();t0=A;t1=Math.min(B,A+90)}else{a=Math.max(0,cur);while(a<L.length-1&&!(L[a].o||"").trim())a++;b=a;while(b<L.length-1&&lineEnd(b)-lt(a)<13)b++;sect()}
