@@ -4,7 +4,7 @@
 const FMT={"9x16":["9:16","Reels, TikTok, Shorts",1080,1920],"4x5":["4:5","Instagram feed",1080,1350],"1x1":["1:1","Square",1080,1080],"16x9":["16:9","YouTube, X",1920,1080]};
 const URLT="kris102.github.io/LeYu",FPS=30,LOGO=new Path2D("M12 2.5c5.5 0 9.5 3.9 9.5 8.9s-4 8.9-9.5 8.9c-1.2 0-2.4-.2-3.5-.6L3.5 21.5l1.3-4.2C3.3 15.7 2.5 13.7 2.5 11.4 2.5 6.4 6.5 2.5 12 2.5zM7.2 9.9v3h1.6v-3zM9.9 8.4v6h1.6v-6zM12.6 7.4v8h1.6v-8zM15.3 8.9v5h1.6v-5z");
 /* everything you can set; kept for the next clip. dim/zoom/pan are per background, pos is per shape */
-const O0={fmt:"9x16",bg:"flow",flc:"",dim:{},blur:{},zoom:{},pan:{},vm:"start",vo:1,vr:1,vt:1,al:"left",font:"sys",size:1,rs:1,ts:1,ls:1,wt:700,oth:"blur",sh:1,co:"#ffffff",cr:"#ffc2dc",ct:"#ffc07a",song:"row",ss:1,brand:1,url:1,bs:1,pos:{},end:1,es:3.5,em:"play",ek:"icon",eb:"same",vq:"quick"};
+const O0={fmt:"9x16",bg:"flow",flc:"",dim:{},blur:{},zoom:{},pan:{},vm:"start",vo:1,vr:1,vt:1,al:"left",font:"sys",size:1,rs:1,ts:1,ls:1,wt:700,oth:"blur",sh:1,co:"#ffffff",cr:"#ffc2dc",ct:"#ffc07a",song:"row",ss:1,brand:1,url:1,bs:1,pos:{},end:1,es:3.5,em:"play",ek:"icon",eb:"same",vq:"quick",kr:""};
 const O=JSON.parse(JSON.stringify(O0));
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 let D=null,cv,cx,a=0,b=0,t0=0,t1=0,aud=null,audName="",audShift=0,audVid=0,img=null,photo=null,vid=null,vShift=0,own="",gl=null,FC=flPal(""),LC=new Map,SP=new Map,playT=null,job=null,sid=null,lastUrl="",HB={},guide=null,sel="";
@@ -24,12 +24,15 @@ const FONTS={sys:["Clean",'-apple-system,BlinkMacSystemFont,"SF Pro Display"',{j
 const fam=k=>{const g=lg(song),q=g=="zh"&&zhTr()?"zt":g,F=FONTS[k||O.font]||FONTS.sys;return[F[1],F[2][q],FONTS.sys[1],FONTS.sys[2][q],'"Helvetica Neue",system-ui,sans-serif'].filter(Boolean).join(",")};
 const font=(c,w,px,k)=>c.font=w+" "+px+"px "+fam(k);
 /* A lyric line as words made of units {t: text, rt: reading above it} */
-function lineWords(l){const g=lg(song),o=l.o||"",r=g=="ko"&&!l.r?krRom(o,1):l.r||"";let el=wd(o,l.w),ab=false;zcEl(el,o);
+function lineWords(l){const g=lg(song),o=l.o||"",up=O.vr&&O.vo/* readings can only sit above lyrics that are shown */,ko=g=="ko"&&/[가-힣]/.test(o),r=ko&&O.kr!="word"?krRom(o,1):ko&&!l.r?krRom(o):l.r||"";let el=wd(o,l.w),ab=false;zcEl(el,o);
  /* Japanese: place each reading over its kanji, joining word pieces a reading runs across (見|上げ) */
- if(O.vr&&r&&g=="ja"&&/[\u4e00-\u9fff]/.test(o)){let A=null;try{A=fgAlign(o,r)}catch(e){}if(A&&A.length){const C=[...o],cut=new Set([0,C.length]);let n=0;[...el.childNodes].forEach(k=>{cut.add(n);n+=[...k.textContent].length});if(n==C.length){A.forEach(x=>{for(let i=x.s+1;i<x.e;i++)cut.delete(i)});
+ if(up&&r&&g=="ja"&&/[\u4e00-\u9fff]/.test(o)){let A=null;try{A=fgAlign(o,r)}catch(e){}if(A&&A.length){const C=[...o],cut=new Set([0,C.length]);let n=0;[...el.childNodes].forEach(k=>{cut.add(n);n+=[...k.textContent].length});if(n==C.length){A.forEach(x=>{for(let i=x.s+1;i<x.e;i++)cut.delete(i)});
   const B=[...cut].sort((x,y)=>x-y),W=[];for(let i=0;i+1<B.length;i++){const U=[];let p=B[i];A.filter(x=>x.s>=B[i]&&x.e<=B[i+1]).forEach(x=>{if(x.s>p)U.push({t:C.slice(p,x.s).join(""),rt:""});U.push({t:C.slice(x.s,x.e).join(""),rt:x.rd});p=x.e});if(p<B[i+1])U.push({t:C.slice(p,B[i+1]).join(""),rt:""});W.push(U)}return{W,ab:true,r:""}}}}
- if(O.vr&&r&&/[\u4e00-\u9fff]/.test(o)){try{if(g=="zh")ab=zpyRuby(el,r);else if(g=="ja")ab=fgRuby(el,o,r)}catch(e){}}
+ if(up&&r&&/[\u4e00-\u9fff]/.test(o)){try{if(g=="zh")ab=zpyRuby(el,r);else if(g=="ja")ab=fgRuby(el,o,r)}catch(e){}}
  const W=[...el.childNodes].map(n=>{if(n.nodeType==3)return[{t:n.data,rt:""}];return[...n.childNodes].flatMap(k=>k.nodeName=="RUBY"?[{t:k.firstChild.data||k.firstChild.textContent,rt:k.querySelector("rt").textContent}]:[{t:k.textContent,rt:""}])});
+ /* Korean: each syllable's sound above its own block, linking sounds across the whole word (한번의 → han beo nui) */
+ if(up&&ko&&O.kr=="above"){const Y=[];o.replace(/[가-힣]+/g,w=>{Y.push(...krRom(w,1).split("-"))});let n=0;
+  const K=W.map(U=>U.flatMap(u=>(u.t.match(/[가-힣]|[^가-힣]+/g)||[]).map(t=>({t,rt:/[가-힣]/.test(t)?Y[n++]||"":""}))));if(n==Y.length)return{W:K,ab:true,r:""}}
  return{W,ab,r:O.vr&&!ab&&r&&r.trim().toLowerCase()!=o.trim().toLowerCase()?r:""}}
 /* Wrap words into rows no wider than max; each row is {w, U:[{t,rt,x,w,n0,n1}]} where n0/n1 count the sung characters before and after it */
 function wrap(W,max,px,wt,rpx){const c=cx,R=[];let row={w:0,U:[]},n=0;const push=()=>{while(row.U.length&&!row.U[row.U.length-1].t.trim()){row.w-=row.U.pop().w}if(row.U.length)R.push(row);row={w:0,U:[]}};
@@ -325,7 +328,7 @@ function ui(){const q=s=>D.querySelector(s);D.querySelectorAll(".fm button").for
  D.querySelectorAll("[data-r]").forEach(x=>{const k=x.dataset.r,v=k=="dim"?dimOf():k=="blur"?O.blur[O.bg]||0:k=="zoom"?O.zoom[O.bg]||1:O[k];x.value=v;x.closest(".rg").querySelector("b").textContent=k=="es"?v.toFixed(1)+" s":k=="blur"?String(v):Math.round(v*100)+"%"});
  D.querySelectorAll("[data-k]").forEach(x=>x.value=O[x.dataset.k]);
  q(".fl1").hidden=O.bg!="flow";q(".vd1").hidden=O.bg!="video"||!vid;q(".pn1").hidden=!["art","photo","video"].includes(O.bg);q(".vnm").textContent=vid?vid.name:"";{const v=vShift+(vid&&vid.rc?vid.rc.from:0);q(".vsv").textContent=(v>=0?"+":"")+v.toFixed(1)+" s"}q(".rst").disabled=!Object.keys(O.pos[O.fmt]||{}).length;
- q(".ess").hidden=!O.end;q(".bss").hidden=!O.brand;q(".sss").hidden=O.song=="off";
+ q(".krs").hidden=lg(song)!="ko"||!O.vr;q(".ess").hidden=!O.end;q(".bss").hidden=!O.brand;q(".sss").hidden=O.song=="off";
  q(".ll").querySelectorAll("button").forEach(x=>{const i=+x.dataset.i;x.className=(i>=a&&i<=b?"in":"")+(i==a?" a":"")+(i==b?" z":"")});q(".ln").textContent=(t1-t0).toFixed(1)+" s";q(".ta").textContent=mmss(t0);q(".tz").textContent=mmss(t1);q(".sk").max=total();
  const S=src(),RC=aud&&audRec&&audName=="Recorded",out=RC&&(t0<audRec.from-.05||t0+sndEnd()>audRec.to+.3);q(".rcb").textContent=RC?"Record again":"Record from the song";q(".rcb").classList.toggle("on",!S);const vout=O.bg=="video"&&vid&&vid.rc&&(t0<vid.rc.from-.05||t0+(O.end&&O.eb=="black"&&O.em!="lyrics"?t1-t0:total())>vid.rc.to+.3);q(".snw").textContent=vout?"You moved the section past the recorded video. Record it again.":out?"You moved the section past what was recorded. Record again.":S?"":"No sound yet";q(".sna").hidden=!vout&&!!S&&!out;q(".sna").textContent=vout?"Record again":"Add sound";q(".sna").dataset.g=vout?"v":"";q(".an").textContent=S?(aud?audName:"Your imported file"):"No sound in the file";q(".ap").textContent=aud?"Change file":"Add audio file";q(".ax").hidden=!S;q(".as").hidden=!aud||audVid;{const v=audShift-(RC?audRec.base:0);q(".asv").textContent=(v>=0?"+":"")+v.toFixed(2)+" s"}
  q(".ah").textContent=RC?"Recorded from the song. If it’s slightly early or late, use Shift.":S?"":"Record plays this section once in LeYu and puts the sound in the clip, already lined up. In the browser’s box, choose this tab and keep “Also share tab audio” on.";
@@ -347,6 +350,7 @@ function build(){const s=document.createElement("style");s.textContent=css;docum
  <div class="vqs">${sec("Filming the song’s video",ch("vq",[["quick","Normal speed"],["slow","Slow and smooth"]])+'<p class="sth vqt"></p>')}</div><input class="vf" type="file" accept="video/*" hidden></div>
  <div class="pg" data-p="text">
  ${sec("Show",`<div class="cs">${tg("vo","Lyrics")}${tg("vr","Reading")}${tg("vt","Translation")}</div>`)}
+ ${sec("Romanization",ch("kr",[["word","Whole words"],["dash","Split by syllable"],["above","Above each syllable"]]),"krs")}
  ${sec("Alignment",ch("al",[["left","Left"],["center","Centre"],["right","Right"]]))}
  ${sec("Font",ch("font",Object.entries(FONTS).filter(([k])=>k!="own").map(([k,f])=>[k,f[0]])).replace(/<\/div>$/,'<button class="own" data-v="font=own">Your font…</button></div>')+'<input class="ff" type="file" accept=".ttf,.otf,.woff,.woff2" hidden>')}
  ${sec("Weight",ch("wt",[[500,"Regular"],[600,"Medium"],[700,"Bold"],[900,"Heavy"]]))}
@@ -409,7 +413,7 @@ async function run(){if(rec)return;const g=D.querySelector(".go"),T=g.querySelec
 window.stuRender=render;window.stuState=()=>({O,a,b,t0,t1,D,total,vid:()=>vid,vload:async f=>{await vload(f);ui()},hb:()=>HB,snd:()=>({aud,audVid,audName,audShift,audRec}),set:(x,y)=>{a=x;b=y;sect();reset()},aud:(B,n)=>{aud=B;audName=n;ui()},draw,cv});
 window.stuStart=async()=>{if(!song||!L.some(l=>l.t!=null&&(l.o||"").trim())){wToast("Open a song with synced lyrics first");return}
  if(!D){try{const j=JSON.parse(ls_("leyu_stu")||"{}");Object.keys(O).forEach(k=>{if(k in j&&typeof j[k]==typeof O[k])O[k]=j[k]});if(!FMT[O.fmt])O.fmt="9x16";if(!["row","big","off"].includes(O.song))O.song="row";if(!FONTS[O.font]||O.font=="own")O.font="sys"}catch(e){}build()}
- if(typeof playing!="undefined"&&playing)pause();LC.clear();SP.clear();moveC=null;sel="";if(O.font=="wide")document.fonts.load('400 40px "Dela Gothic One"',L.map(l=>l.o||"").join("").slice(0,1500)+"Aa").then(reset,()=>{});
+ if(typeof playing!="undefined"&&playing)pause();if(!["word","dash","above"].includes(O.kr))O.kr=KRD()?"dash":"word";/* start as the lyrics page is set */LC.clear();SP.clear();moveC=null;sel="";if(O.font=="wide")document.fonts.load('400 40px "Dela Gothic One"',L.map(l=>l.o||"").join("").slice(0,1500)+"Aa").then(reset,()=>{});
  if(sid!==song.id){sid=song.id;aud=null;audVid=0;audOff=false;audShift=0;vdrop();vShift=0}
  /* start with the A–B loop if there is one, else about 15 seconds from the line being sung */
  const at=i=>{let c=0;for(let j=0;j<L.length;j++)if(L[j].t!=null&&lt(j)<=i+.05)c=j;return c};if(A!=null&&B>A){a=at(A);b=Math.max(a,at(B-.3));sect();t0=A;t1=Math.min(B,A+90)}else{a=Math.max(0,cur);while(a<L.length-1&&!(L[a].o||"").trim())a++;b=a;while(b<L.length-1&&lineEnd(b)-lt(a)<13)b++;sect()}
