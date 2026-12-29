@@ -2044,7 +2044,7 @@ const lsOwn=s=>s.ls=="file"||(!s.ls&&!s.lrclib&&(s.lines||[]).length>0);
 function lsProbe(s,k,force){const C=lsC(s);if(C[k]&&C[k].p&&!force)return C[k].p;const d=s.dur||(s===song?dur():0);
  const pr=(k=="lp"?lpGet(C.qt||s.title,C.qa||s.artist,d):lrGet(s,C.qt,C.qa,d)).then(v=>{C[k]={st:v?(v.word?"word":"synced"):"none",v,p:pr};lsUI();return v});C[k]={st:"…",p:pr};lsUI();return pr}
 function lsUse(s,k,v){track("lyrics_source",{src:k,word_sync:v.word?1:0});const old=new Map((s.lines||[]).map(l=>[l.o,l]));
- s.lines=v.lines.map(l=>{const q=old.get(l.o);if(q)for(const f of["r","e","x","w","n"])if(q[f]!=null&&l[f]==null)l[f]=q[f];return{...l}});
+ s.lines=v.lines.map(l=>{const q=old.get(l.o);if(q)for(const f of["r","e","x","w","n","tx","ai","rg","xr","kr"])if(q[f]!=null&&l[f]==null)l[f]=q[f];return{...l}});
  s.ls=k;s.lsn=k=="lp"?"LyricsPlus"+(v.src?" · "+v.src:""):"LRCLIB";s.lsw=!!v.word;if(v.id&&!s.lrclib)s.lrclib=v.id;
  if(s===song){L=s.lines;const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y;cur=-1;enrich(s)}idb("put",s);lsUI()}
 async function lsAuto(s){if(FILE||lsOwn(s)||s.lsLock||wsE(s))return;if(!s.ls&&s.lrclib)s.ls="lr";if(!(s.lines||[]).length){s._lf=1;if(s===song)render()}try{await lsAuto2(s)}finally{if(s._lf){delete s._lf;if(s===song&&!(s.lines||[]).length)render()}}}
@@ -2215,8 +2215,24 @@ function gpSet(n,N,s){let d=$("#gpb");if(s&&s!==song)return;if(!d){if(!N)return;
  clearTimeout(d._t);if(!N){d.classList.remove("on");return}
  const w=n==null,x=w?0:Math.min(n,N);d.classList.add("on");d.classList.toggle("wait",w);d.setAttribute("aria-valuemax",N);if(w)d.removeAttribute("aria-valuenow");else d.setAttribute("aria-valuenow",x);
  d.firstChild.textContent=w?AIN()+" is reading the song":x>=N?"Translated "+N+" lines":"Translating with "+AIN()+" · "+x+" of "+N+" lines";d.querySelector("b").style.width=w?"":x/N*100+"%";if(!w&&x>=N)d._t=setTimeout(()=>d.classList.remove("on"),1100)}
-async function aiSong(s,TL){const g=lg(s),lang=LGE[g]||"the song's language",rom=ROM[g],ls=(s.lines||[]).filter(l=>l.o&&l.o.trim()),U=[...new Set(ls.map(l=>l.o.trim()))];if(!U.length)return 0;
- gpSet(null,U.length,s);const out={};for(let i=0;i<U.length;i+=60){const part=U.slice(i,i+60);
+/* Every AI translation is kept on this device, line by line, whether or not the song is in the library: {key, d:{line: {t, r} or {s:1} if the AI skipped it}}.
+   Saved after each part, so leaving the song or hitting the limit halfway loses nothing. Lines match by their letters only, so other sources of the same lyrics match too. */
+const aiD0=new Promise(r=>{try{const q=indexedDB.open("leyu_ai",1);q.onupgradeneeded=()=>q.result.createObjectStore("t",{keyPath:"k"});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const aiLK=o=>{const t=String(o||"").trim();return t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,"")||t};
+const aiKK=(s,TL)=>(s.title?nrm(s.title)+"|"+nrm(String(s.artist||"").split(/[,&、，\/]/)[0]):scKey(s))+"|"+lg(s)+"|"+TL;
+const aiDB=async(w,f)=>{const d=await aiD0;if(!d)return null;return new Promise(r=>{try{const t=d.transaction("t",w?"readwrite":"readonly"),q=f(t.objectStore("t"));if(w)t.oncomplete=()=>r(1);else q.onsuccess=()=>r(q.result);t.onerror=t.onabort=()=>r(null)}catch(e){r(null)}})};
+const aiKeepGet=async(s,TL)=>((await aiDB(0,o=>o.get(aiKK(s,TL))))||{}).d||{};
+let aiKQ=Promise.resolve();
+const aiKeep=(s,TL,out)=>{const k=aiKK(s,TL),n={};for(const o in out)n[aiLK(o)]=out[o];return aiKQ=aiKQ.then(async()=>{const c=((await aiDB(0,o=>o.get(k)))||{}).d||{};await aiDB(1,o=>o.put({k,d:Object.assign(c,n),at:Date.now()}))}).catch(()=>{})};
+/* put kept translations on the lines that don't have one yet; returns how many changed */
+async function aiKept(s,TL){const D=await aiKeepGet(s,TL),rom=ROM[lg(s)];let n=0;(s.lines||[]).forEach(l=>{if(!l.o||!l.o.trim()||l.ai&&l.ai[TL])return;const x=D[aiLK(l.o)];if(!x)return;n++;(l.ai=l.ai||{})[TL]=1;if(!x.t)return;
+ if(TL=="en")l.e=x.t;else(l.tx=l.tx||{})[TL]=x.t;if(x.r&&rom&&!(Array.isArray(l.w)&&l.w.length)&&x.r.toLowerCase()!=l.o.toLowerCase())l.r=x.r;if(x.w&&!(Array.isArray(l.w)&&l.w.length))l.w=x.w});return n}
+/* one request at a time per song: a second one waits, then finds the answer already kept */
+const aiRun=new Map;
+async function aiSong(s,TL){const k=aiKK(s,TL),b=aiRun.get(k);if(b){await b.catch(()=>{});const n=await aiKept(s,TL);if(!(s.lines||[]).some(l=>l.o&&l.o.trim()&&!(l.ai&&l.ai[TL])))return n||1}
+ const p=aiSong2(s,TL);aiRun.set(k,p);try{return await p}finally{if(aiRun.get(k)==p)aiRun.delete(k)}}
+async function aiSong2(s,TL){const g=lg(s),lang=LGE[g]||"the song's language",rom=ROM[g],ls=(s.lines||[]).filter(l=>l.o&&l.o.trim()),kept=await aiKeepGet(s,TL),A=[...new Set(ls.map(l=>l.o.trim()))],U=A.filter(o=>!kept[aiLK(o)]);if(!A.length)return 0;
+ const out={};A.forEach(o=>{const x=kept[aiLK(o)];if(x&&x.t)out[o]=x});if(U.length)gpSet(null,U.length,s);for(let i=0;i<U.length;i+=60){const part=U.slice(i,i+60);
   const pr=`You help someone learn ${lang} through song lyrics. Song: "${s.title||""}"${s.artist?" by "+s.artist:""}.
 For each numbered lyric line give:
 - "t": a natural ${tlName(TL)} translation. Read the whole song first so the meaning flows between lines; translate idioms by meaning; keep names as they are; plain and accurate, not flowery. If a line is already in ${tlName(TL)}, repeat it.
@@ -2224,8 +2240,9 @@ ${rom?`- "r": ${rom}. If a line has no ${lang} script (e.g. English), use "".`:`
 Return only JSON: {"lines":[{"i":1,"t":"...","r":"..."}]} with exactly one entry per numbered line.
 ${i?"(This continues an earlier part of the same song.)\n":""}Lines:
 ${part.map((x,k)=>(k+1)+". "+x).join("\n")}`;
-  const j=await gem(pr,GMM,t=>{const n=(t.match(/"i"\s*:/g)||[]).length-1;if(i+n>0)gpSet(Math.min(i+n,U.length-1),U.length,s)});(j.lines||[]).forEach(x=>{const o=part[(+x.i||0)-1];if(o&&x.t)out[o]={t:String(x.t).trim(),r:String(x.r||"").trim()}})}
- const n=aiApply(s,TL,out);if(!n)throw new Error(AIN()+" skipped too many lines");aiShPut(s,TL,out);gpSet(U.length,U.length,s);return n}
+  const j=await gem(pr,GMM,t=>{const n=(t.match(/"i"\s*:/g)||[]).length-1;if(i+n>0)gpSet(Math.min(i+n,U.length-1),U.length,s)});(j.lines||[]).forEach(x=>{const o=part[(+x.i||0)-1];if(o&&x.t)out[o]={t:String(x.t).trim(),r:String(x.r||"").trim()}});
+  const got=part.filter(o=>out[o]).length;aiKeep(s,TL,Object.fromEntries(part.filter(o=>out[o]||got>=part.length*.6).map(o=>[o,out[o]||{s:1}])))}
+ const n=aiApply(s,TL,out);if(!n)throw new Error(AIN()+" skipped too many lines");aiShPut(s,TL,out);if(U.length)gpSet(U.length,U.length,s);return n}
 /* put AI results ({original line: {t, r}}) on the song's lines; 0 if they cover too little of it */
 function aiApply(s,TL,out){const rom=ROM[lg(s)],ls=(s.lines||[]).filter(l=>l.o&&l.o.trim());let n=0;
  ls.forEach(l=>{const x=out[l.o.trim()];if(!x||!x.t)return;n++});if(!ls.length||n<ls.length*.6)return 0;
@@ -2234,7 +2251,7 @@ function aiApply(s,TL,out){const rom=ROM[lg(s)],ls=(s.lines||[]).filter(l=>l.o&&
    and every later visitor gets it straight away, with or without an AI key. Only songs with a public id (LRCLIB or YouTube) are shared. */
 const aiShK=(s,TL)=>{const k=scKey(s);return/^[ly]/.test(k)&&!FILE?k+"_"+TL:""};
 async function aiShGet(s,TL){const k=aiShK(s,TL);if(!k)return 0;try{const F0=FB||await Promise.race([fbInit(),new Promise(r=>setTimeout(()=>r(null),4000))]);if(!F0)return 0;
- const d=await Promise.race([F0.F.getDoc(F0.F.doc(F0.db,"aishare",k)),new Promise((_,j)=>setTimeout(()=>j(0),5000))]);if(!d.exists())return 0;return aiApply(s,TL,JSON.parse(d.data().d||"{}"))}catch(e){return 0}}
+ const d=await Promise.race([F0.F.getDoc(F0.F.doc(F0.db,"aishare",k)),new Promise((_,j)=>setTimeout(()=>j(0),5000))]);if(!d.exists())return 0;const o=JSON.parse(d.data().d||"{}"),n=aiApply(s,TL,o);if(n)aiKeep(s,TL,o);return n}catch(e){return 0}}
 async function aiShPut(s,TL,out){const k=aiShK(s,TL);if(!k||!fbU||!FB)return;try{const F=FB.F,r=F.doc(FB.db,"aishare",k);const d=JSON.stringify(out);if(d.length>250000)return;
  if((await F.getDoc(r)).exists())return;await F.setDoc(r,{d,lang:lg(s),tl:TL,title:String(s.title||"").slice(0,200),artist:String(s.artist||"").slice(0,200),by:fbU.uid,m:AIN(),at:F.serverTimestamp()})}catch(e){}}
 const aiWC=new Map;
@@ -2250,12 +2267,13 @@ function aiKeySet(kind){const C=kind=="claude",K=C?"leyu_cl":"leyu_gem",N=C?"Cla
  ls_(K,v.trim());if(v.trim())ls_("leyu_aip",kind);gmStop=0;gmSaid=0;accUI&&accUI();if(!v.trim()){wToast(N+" key removed");return}
  gem('Reply with only this JSON: {"ok":true}',GML).then(()=>{wToast(N+" is on");if(song)enrich(song)}).catch(e=>wToast(e.message=="badkey"?"That "+N+" key isn’t valid. Check it and try again.":e.message=="limit"?N+" key saved, but it can’t be used right now (limit or credit).":N+" key saved, but "+N+" didn’t answer: "+e.message))}
 async function enrich(s){if(krFill(s)&&s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y;if(!s._tmp)idb("put",s)}gpSet();const id=++en,hl=HLM[lg(s)]||"auto",TL=TLG(s),tx=TL!="en"&&!tlSame(s);
+ if((s.lines||[]).some(l=>l.o&&l.o.trim()&&!(l.ai&&l.ai[TL]))&&await aiKept(s,TL)){if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}if(!s._tmp&&id==en)idb("put",s)}if(id!=en)return;
  if((s.lines||[]).some(l=>l.o&&l.o.trim()&&!(l.ai&&l.ai[TL]))&&await aiShGet(s,TL)){if(id!=en)return;if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}if(!s._tmp)idb("put",s)}if(id!=en)return;
  const aiTodo=GMK()&&(s.lines||[]).some(l=>l.o&&l.o.trim()&&!(l.ai&&l.ai[TL]));let romOnly=GMK()&&!aiTodo?1:0;
- if(aiTodo&&Date.now()>=gmStop){await new Promise(r=>setTimeout(r,1200));if(id!=en)return;const st=$("#st");let ok=0;try{ok=await aiSong(s,TL)}catch(e){if(e.message=="badkey")wToast("Your "+AIN()+" key isn’t working, so LeYu is using Google Translate. Update it in the profile menu.");else if(e.message!="limit"&&e.message!="off")console.warn(AIN()+":",e.message);if(id==en)gpSet()}
+ if(aiTodo&&Date.now()>=gmStop){await new Promise(r=>setTimeout(r,1200));if(id!=en)return;const st=$("#st");let ok=0;try{ok=await aiSong(s,TL)}catch(e){if(e.message=="badkey")wToast("Your "+AIN()+" key isn’t working, so LeYu is using Google Translate. Update it in the profile menu.");else if(e.message!="limit"&&e.message!="off")console.warn(AIN()+":",e.message);if(id==en)gpSet();/* show the part that did arrive */await aiKQ;if(id==en&&await aiKept(s,TL)){if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}if(!s._tmp)idb("put",s)}}
   if(id!=en)return;st.textContent="";if(ok){if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}if(!s._tmp)idb("put",s);romOnly=1}}
  /* After the AI pass, lines it left without romanization still get one from Google */
- const need=(s.lines||[]).filter(l=>l.o&&(romOnly?ROM[lg(s)]&&!l.r&&nonLat(l.o)&&!l.xr&&!l.rg:(!l.x&&(!l.e||!l.r)||l.x&&!l.r&&nonLat(l.o)&&!l.xr||tx&&!(l.tx&&l.tx[TL]))));if(romOnly)need.forEach(l=>l.rg=1);if(!need.length)return;const st=$("#st"),keep=()=>{if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};let n=0;
+ const need=(s.lines||[]).filter(l=>l.o&&(romOnly?!l.rg&&(ROM[lg(s)]&&!l.r&&nonLat(l.o)&&!l.xr||!(tx?l.tx&&l.tx[TL]:l.e)&&!tlSame(s)):(!l.x&&(!l.e||!l.r)||l.x&&!l.r&&nonLat(l.o)&&!l.xr||tx&&!(l.tx&&l.tx[TL]))));if(romOnly)need.forEach(l=>l.rg=1);if(!need.length)return;const st=$("#st"),keep=()=>{if(s===song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};let n=0;
  for(const l of need){if(id!=en){if(n)idb("put",s);return}try{if(tx&&!(l.tx&&l.tx[TL])){const z=await gt(l.o,hl,TL);if(z.tr)(l.tx=l.tx||{})[TL]=z.tr}if(l.x&&l.e&&(l.r||!nonLat(l.o)||l.xr)){st.textContent=`Translating ${++n}/${need.length}…`;if(n%10==0)keep();await new Promise(r=>setTimeout(r,120));continue}if(l.x)l.xr=1;const r=await gt(l.o,hl);if(!l.e)l.e=r.tr;if(!l.r&&r.rm&&r.rm.toLowerCase()!=l.o.toLowerCase()&&hl!="tl"&&hl!="vi")l.r=r.rm;if(l.r||!nonLat(l.o)||(l.xn=(l.xn||0)+1)>=2)l.x=1}catch(e){st.textContent="Auto-translate is unavailable right now (offline or translator limit reached)";if(n){keep();await idb("put",s)}return}
   st.textContent=`Translating ${++n}/${need.length}…`;if(n%10==0)keep();await new Promise(r=>setTimeout(r,150))}
  st.textContent="";keep();await idb("put",s)}
@@ -3922,6 +3940,7 @@ function cgApply(s,TL,txt){const objs=cgParse(txt);if(!objs.length)return{err:"C
   if(rom&&x.r&&String(x.r).toLowerCase()!=o.toLowerCase())l.r=String(x.r).trim();
   if(Array.isArray(x.w)){let at=0;const W=[];x.w.forEach(y=>{if(!Array.isArray(y))return;const w=String(y[0]||"").trim();if(!w)return;const j=l.o.indexOf(w,at);if(j<0)return;at=j+w.length;W.push([w,String(y[1]||"").trim(),String(y[2]||"").trim()])});if(W.length){l.w=W;nw+=W.length}}
   l.x=1});
+ {const K={};U.forEach(o=>{const x=by[o],l=x&&x.t&&s.lines.find(l=>String(l.o||"").trim()==o);if(l)K[o]={t:String(x.t).trim(),r:l.r||"",...(l.w?{w:l.w}:{})}});aiKeep(s,TL,K)}
  return{n,nw,lines:U.length,got:Object.keys(by).length}}
 function cgOpen(){const s=song;if(!s)return;if(!(s.lines||[]).length){wToast("This song has no lyrics yet.");return}
  let d=$("#cgd");if(!d){d=document.createElement("div");d.id="cgd";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
