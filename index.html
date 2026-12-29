@@ -2624,12 +2624,12 @@ async function sgMark(){const n=++SGN,ly=$("#ly"),pb=sgPill();if(!ly)return;ly.q
  const seen=new Map;
  ly.querySelectorAll(".l").forEach(le=>{const li=+le.dataset.i;le.querySelectorAll(".w").forEach(w=>{const t=(w.dataset.o||w.textContent).trim();if(!t||!U.test(t))return;
   const segs=g=="ko"?[koStem(t.replace(/[^가-힣]/g,""),d)].filter(Boolean):lvSeg(t,d,g=="zh"?4:6);
-  const R=[];
-  for(const x of segs){if(g=="ja"&&/^[぀-ゟー]{1,2}$/.test(x))continue;const r=d.get(x);if(!ok(r)||isHave(x))continue;
-   w.dataset.sg=x;const z=sgLvOf(g,r);if(o.on){w.classList.add("sug","sgc"+z);const k=t.indexOf(x);if(k>=0)R.push([k,k+x.length,"sgu"])}if(!seen.has(x))seen.set(x,{w:x,r,z,li});break}
-  if(PH.has(w)){R.length=0;w.classList.remove("sug");R.push(...PH.get(w))}
-  else if(o.kc){if(g=="ko"){const st=koStem(t.replace(/[^가-힣]/g,""),{has:x=>!!kc(x)});if(st&&!R.length)R.push([0,t.length,kc(st)])}
-   else for(let i=0;i<t.length;){let hit=0;for(let k=Math.min(6,t.length-i);k>0;k--){const sub=t.slice(i,i+k),c=kc(sub);if(c&&!(g=="ja"&&/^[぀-ゟー]{1,2}$/.test(sub))&&!R.some(r=>r[0]<i+k&&i<r[1])){R.push([i,i+k,c]);hit=k;break}}i+=hit||1}}
+  /* words you saved or know come first; a suggestion never takes part of one (每 inside a saved 每日) */
+  const R=[];if(PH.has(w))R.push(...PH.get(w));
+  else if(o.kc){if(g=="ko"){const st=koStem(t.replace(/[^가-힣]/g,""),{has:x=>!!kc(x)});if(st)R.push([0,t.length,kc(st)])}
+   else for(let i=0;i<t.length;){let hit=0;for(let k=Math.min(6,t.length-i);k>0;k--){const sub=t.slice(i,i+k),c=kc(sub);if(c&&!(g=="ja"&&/^[぀-ゟー]{1,2}$/.test(sub))){R.push([i,i+k,c]);hit=k;break}}i+=hit||1}}
+  let at=0;for(const x of segs){const k=t.indexOf(x,at);if(k>=0)at=k+x.length;if(g=="ja"&&/^[぀-ゟー]{1,2}$/.test(x))continue;const r=d.get(x);if(!ok(r)||isHave(x)||(k>=0?R.some(q=>q[0]<k+x.length&&k<q[1]):R.length))continue;
+   w.dataset.sg=x;const z=sgLvOf(g,r);if(o.on&&k>=0){w.classList.add("sug","sgc"+z);R.push([k,k+x.length,"sgu"])}if(!seen.has(x))seen.set(x,{w:x,r,z,li});break}
   paint(w,t,R)})});
  SGL=[...seen.values()].sort((a,b)=>b.z-a.z);if(SGL.length){pb.hidden=false;pb.innerHTML='<i></i>'+SGL.length+(SGL.length==1?" word":" words")+" to learn";pb.title="Words up to "+sgLvN(g,lv)+" that aren't in your word book yet"}
  const D=$("#sgd");if(D&&D.classList.contains("o"))sgList()}
