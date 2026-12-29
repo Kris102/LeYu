@@ -4,7 +4,7 @@
 const FMT={"9x16":["9:16","Reels, TikTok, Shorts",1080,1920],"4x5":["4:5","Instagram feed",1080,1350],"1x1":["1:1","Square",1080,1080],"16x9":["16:9","YouTube, X",1920,1080]};
 const URLT="kris102.github.io/LeYu",FPS=30,LOGO=new Path2D("M12 2.5c5.5 0 9.5 3.9 9.5 8.9s-4 8.9-9.5 8.9c-1.2 0-2.4-.2-3.5-.6L3.5 21.5l1.3-4.2C3.3 15.7 2.5 13.7 2.5 11.4 2.5 6.4 6.5 2.5 12 2.5zM7.2 9.9v3h1.6v-3zM9.9 8.4v6h1.6v-6zM12.6 7.4v8h1.6v-8zM15.3 8.9v5h1.6v-5z");
 /* everything you can set; kept for the next clip. dim/zoom/pan are per background, pos is per shape */
-const O0={fmt:"9x16",bg:"flow",flc:"",dim:{},blur:{},zoom:{},pan:{},vm:"start",vo:1,vr:1,vt:1,al:"left",font:"sys",size:1,rs:1,ts:1,ls:1,wt:700,oth:"blur",sh:1,co:"#ffffff",cr:"#ffc2dc",ct:"#ffc07a",song:"row",ss:1,brand:1,url:1,bs:1,pos:{},end:1,es:3.5,em:"play",ek:"icon",eb:"same",vq:"quick",kr:""};
+const O0={fmt:"9x16",bg:"flow",flc:"",dim:{},blur:{},zoom:{},pan:{},vm:"start",vo:1,vr:1,vt:1,al:"left",font:"sys",size:1,rs:1,ts:1,ls:1,wt:700,oth:"blur",sh:1,co:"#ffffff",cr:"#ffc2dc",ct:"#ffc07a",song:"row",ss:1,brand:1,url:1,bs:1,pos:{},end:1,es:3.5,em:"play",ek:"icon",eb:"same",vq:"quick",kr:"",safe:1,gd:1};
 const O=JSON.parse(JSON.stringify(O0));
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 let D=null,cv,cx,a=0,b=0,t0=0,t1=0,aud=null,audName="",audShift=0,audVid=0,img=null,photo=null,vid=null,vShift=0,own="",gl=null,FC=flPal(""),LC=new Map,SP=new Map,playT=null,job=null,sid=null,lastUrl="",HB={},guide=null,sel="";
@@ -39,7 +39,10 @@ function wrap(W,max,px,wt,rpx){const c=cx,R=[];let row={w:0,U:[]},n=0;const push
  const mu=u=>{font(c,wt,px);let w=c.measureText(u.t).width;if(u.rt){font(c,600,rpx);w=Math.max(w,c.measureText(u.rt).width+rpx*.45)}return w};
  const cut=[];W.forEach(w=>{const S=w.map(u=>({...u,w:mu(u)})),tw=S.reduce((x,u)=>x+u.w,0);if(tw>max)S.flatMap(u=>u.w>max?[...u.t].map(ch=>({t:ch,rt:"",w:mu({t:ch})})):[u]).forEach(u=>cut.push([u]));else cut.push(S)});
  cut.forEach(S=>{const tw=S.reduce((x,u)=>x+u.w,0);if(row.w+tw>max&&S.some(u=>u.t.trim())&&row.U.length)push();S.forEach(u=>{if(!u.t.trim()&&!row.U.length)return;const k=[...u.t.replace(/\s/g,"")].length;u.x=row.w;u.n0=n;n+=k;u.n1=n;row.U.push(u);row.w+=u.w})});push();return{R,n}}
-const RW=()=>{const[,,W,H]=FMT[O.fmt],m=W>H?W*.06:W*.08;return W>H&&O.song=="big"?{x:W*.44,w:W*.5,m}:{x:m,w:W-2*m,m}};
+/* Vertical clips: the part no app covers. Meta's figures for Reels are 14% off the top (tabs), 35% off the bottom (account, caption, sound) and 6% off the sides;
+   the like and comment buttons run down the right, so text also stops at 940. TikTok and Shorts cover less, so this fits them too. */
+const SZ={t:272,b:1248,l:70,r:940},safeOn=()=>!!O.safe&&O.fmt=="9x16";
+const RW=()=>{const[,,W,H]=FMT[O.fmt],m=W>H?W*.06:W*.08;if(safeOn())return O.al=="center"?{x:W-SZ.r,w:2*SZ.r-W,m}:{x:SZ.l,w:SZ.r-SZ.l,m};return W>H&&O.song=="big"?{x:W*.44,w:W*.5,m}:{x:m,w:W-2*m,m}};
 function layout(i,room){const K=i+"/"+Math.round(room);let y=LC.get(K);if(y)return y;let k=1;do{y=layoutAt(i,k);k*=.92}while(y.h>room&&k>.3);y.K=K;LC.set(K,y);return y}
 function layoutAt(i,k){const l=L[i],[,,W,H]=FMT[O.fmt],wide=W>H,S=(wide?84:W/H<.7?100:90)*O.size*k,max=RW().w,P=[],w2=Math.min(600,O.wt);
  const q=lineWords(l),tr=O.vt?trOf(l):"",sp=t=>t.split(/(\s+)/).filter(Boolean).map(t=>[{t,rt:""}]);let h=0;
@@ -98,7 +101,7 @@ const cover2=(c,im,x,y,s)=>{const w=iw(im),h=ih(im),m=Math.min(w,h);c.drawImage(
 const spot=(k,x,y,w,h,W,H)=>{const p=(O.pos[O.fmt]||{})[k];return p?[p[0]*W-w/2,p[1]*H-h/2]:[x,y]};
 const alX=(w,R)=>O.al=="left"?R.x:O.al=="right"?R.x+R.w-w:R.x+(R.w-w)/2;
 function songBox(c,W,H,wide,tall){const big=O.song=="big",T=(song.title||"Untitled").trim(),A=(song.artist||"").trim(),z=O.ss;
- if(big){const s=(wide?H*.46:tall?W*.44:H*.27)*z,px=(wide?46:50)*z,m=wide?W*.32:W*.8,ti=fit(c,T,700,px,m),w1=c.measureText(ti).width,ar=fit(c,A,500,px*.76,m),w=Math.max(s,w1,c.measureText(ar).width),h=s+px*(ar?2.65:1.6);
+ if(big){const s=(wide?H*.46:safeOn()?W*.3:tall?W*.44:H*.27)*z,px=(wide?46:50)*z,m=wide?W*.32:W*.8,ti=fit(c,T,700,px,m),w1=c.measureText(ti).width,ar=fit(c,A,500,px*.76,m),w=Math.max(s,w1,c.measureText(ar).width),h=s+px*(ar?2.65:1.6);
   return{w,h,put(x,y){const f=q=>wide||O.al=="center"?x+(w-q)/2:O.al=="left"?x:x+w-q;art(c,f(s),y,s);c.textAlign="left";c.fillStyle="#fff";font(c,700,px,"sys");c.fillText(ti,f(w1),y+s+px*1.35);if(ar){c.fillStyle="rgba(255,255,255,.7)";font(c,500,px*.76,"sys");c.fillText(ar,f(c.measureText(ar).width),y+s+px*2.4)}}}}
  const s=(wide?104:124)*z,m=wide?W*.3:W*.62,ti=fit(c,T,700,s*.36,m),w1=c.measureText(ti).width,ar=fit(c,A,500,s*.29,m),w=s*1.22+Math.max(w1,c.measureText(ar).width);
  return{w,h:s,put(x,y){art(c,x,y,s);c.textAlign="left";c.fillStyle="#fff";font(c,700,s*.36,"sys");c.fillText(ti,x+s*1.22,y+s*(ar?.44:.62));if(ar){c.fillStyle="rgba(255,255,255,.7)";font(c,500,s*.29,"sys");c.fillText(ar,x+s*1.22,y+s*.83)}}}}
@@ -108,21 +111,33 @@ let layC=null;
 const lastEnd=()=>{let i=b;while(i+1<L.length&&lt(i+1)<t1+O.es-.3)i++;return i};
 /* the app icon: white logo on a black rounded tile, as in the browser tab */
 function tile(c,x,y,s){c.save();c.shadowColor="rgba(0,0,0,.5)";c.shadowBlur=s*.22;c.shadowOffsetY=s*.07;c.fillStyle="#000";c.beginPath();c.roundRect(x,y,s,s,s*.22);c.fill();c.restore();c.save();c.strokeStyle="rgba(255,255,255,.16)";c.lineWidth=Math.max(1.5,s*.008);c.beginPath();c.roundRect(x,y,s,s,s*.22);c.stroke();c.restore();logo(c,x+s*.125,y+s*.125,s*.75,"#fff")}
-function endCard(c,W,H,wide,q){const k=wide||H<=W*1.1?.84:1,s=236*k,A=(d)=>ease((q-d)/.5),icon=O.ek=="icon",gap=icon?s*.3:s*.12,nm=124*k,tg=44*k,ur=36*k,h=s+gap+nm*.8+tg*1.75+ur*3.1;let y=(H-h)/2;c.textAlign="center";
+function endCard(c,W,H,wide,q){const k=wide||H<=W*1.1?.84:1,s=236*k,A=(d)=>ease((q-d)/.5),icon=O.ek=="icon",gap=icon?s*.3:s*.12,nm=124*k,tg=44*k,ur=36*k,h=s+gap+nm*.8+tg*1.75+ur*3.1;let y=(safeOn()?SZ.t+SZ.b:H)/2-h/2;c.textAlign="center";
  {const e=A(0),z=.86+.14*e;c.save();c.globalAlpha=e;c.translate(W/2,y+s/2);c.scale(z,z);if(icon)tile(c,-s/2,-s/2,s);else logo(c,-s/2,-s/2,s,"#fff");c.restore();c.textAlign="center"}
  y+=s+gap+nm*.76;{const e=A(.1);c.globalAlpha=e;c.fillStyle="#fff";font(c,800,nm,"sys");try{c.letterSpacing=-nm*.025+"px"}catch(z){}c.fillText("LeYu",W/2,y+(1-e)*26);try{c.letterSpacing="0px"}catch(z){}}
  y+=tg*1.75;{const e=A(.2);c.globalAlpha=e*.78;font(c,500,tg,"sys");c.fillText("Learn languages through songs",W/2,y+(1-e)*22)}
  y+=ur*1.55;{const e=A(.32);font(c,600,ur,"sys");const w=c.measureText(URLT).width+ur*2,hh=ur*2.05,oy=(1-e)*18;c.globalAlpha=e;c.fillStyle="rgba(255,255,255,.13)";c.beginPath();c.roundRect(W/2-w/2,y+oy,w,hh,hh/2);c.fill();c.fillStyle="#fff";c.fillText(URLT,W/2,y+oy+hh*.66)}}
 /* small ending for when the lyrics keep going */
 function miniEnd(c,wide){const s=(wide?120:136),px=s*.44;font(c,800,px,"sys");const w1=c.measureText("LeYu").width;font(c,600,s*.27,"sys");const w=s*1.24+Math.max(w1,c.measureText(URLT).width);return{w,h:s,put(x,y){if(O.ek=="icon")tile(c,x,y,s);else logo(c,x,y,s,"#fff");c.textAlign="left";c.fillStyle="#fff";font(c,800,px,"sys");c.fillText("LeYu",x+s*1.24,y+s*.47);c.fillStyle="rgba(255,255,255,.75)";font(c,600,s*.27,"sys");c.fillText(URLT,x+s*1.24,y+s*.84)}}}
+/* preview only: roughly what Instagram draws over a Reel */
+function appUI(c,W,H){c.save();c.setLineDash([]);c.fillStyle="rgba(243,182,207,.1)";c.beginPath();c.rect(0,0,W,H);c.rect(SZ.l,SZ.t,W-2*SZ.l,SZ.b-SZ.t);c.fill("evenodd");c.fillRect(SZ.r,720,W-SZ.l-SZ.r,SZ.b-720);
+ c.strokeStyle="rgba(243,182,207,.75)";c.lineWidth=3;c.setLineDash([16,12]);c.beginPath();c.moveTo(SZ.l,SZ.t);c.lineTo(W-SZ.l,SZ.t);c.lineTo(W-SZ.l,720);c.lineTo(SZ.r,720);c.lineTo(SZ.r,SZ.b);c.lineTo(SZ.l,SZ.b);c.closePath();c.stroke();c.setLineDash([]);
+ c.globalAlpha=.72;c.fillStyle=c.strokeStyle="#fff";c.textAlign="left";c.textBaseline="alphabetic";font(c,700,46,"sys");c.fillText("Reels",330,190);c.globalAlpha=.5;c.fillText("Friends",520,190);c.globalAlpha=.72;
+ c.lineWidth=6;c.lineJoin=c.lineCap="round";const X=1000;let y=1120;
+ c.beginPath();c.moveTo(X,y+30);c.bezierCurveTo(X-62,y-8,X-32,y-54,X,y-20);c.bezierCurveTo(X+32,y-54,X+62,y-8,X,y+30);c.stroke();
+ y+=150;c.beginPath();c.arc(X,y,32,.7,6.1);c.lineTo(X+34,y+34);c.closePath();c.stroke();
+ y+=150;c.beginPath();c.moveTo(X-34,y-26);c.lineTo(X+36,y-26);c.lineTo(X+4,y+34);c.lineTo(X-8,y+2);c.closePath();c.stroke();
+ y+=130;[-22,0,22].forEach(d=>{c.beginPath();c.arc(X+d,y,5,0,7);c.fill()});
+ c.beginPath();c.arc(86,1560,38,0,7);c.fill();font(c,700,38,"sys");c.fillText("your account",146,1573);c.globalAlpha=.45;[[48,1634,620],[48,1686,430]].forEach(([x,y,w])=>{c.beginPath();c.roundRect(x,y,w,22,11);c.fill()});c.restore()}
+/* pieces you dragged to where the app would cover them */
+const under=()=>{if(O.fmt!="9x16")return[];const P=O.pos["9x16"]||{};return["song","brand","ly"].filter(k=>{const h=HB[k];if(!h||!P[k])return 0;const[x,y,w,g]=h,z=4;return y<SZ.t-z||y+g>SZ.b+z||x<SZ.l-z||x+w>1080-SZ.l+z||x+w>SZ.r+z&&y+g>720})};
 /* one frame: t seconds into the clip */
 function draw(c,t){const[,,W,H]=FMT[O.fmt],wide=W>H,tall=H/W>1.5,len=t1-t0,p=t0+(O.end&&O.em=="lyrics"?t:Math.min(t,len)),R=RW(),big=O.song=="big";bg(c,t,W,H);c.textBaseline="alphabetic";const hb={};
  const eo=O.end?ease((t-len+.15)/.45):0,go=O.end&&O.em=="lyrics";c.save();if(eo>0&&!go){c.globalAlpha=eo*(O.eb=="black"?1:O.bg=="flow"||O.bg=="move"?.35:.55);c.fillStyle="#000";c.fillRect(0,0,W,H)}
- if(eo<1||go){const lay=go?1:1-eo,zz=go?lastEnd():b;let top=tall?H*.125:H*(wide?.09:.075),bot=tall?H*.82:H*(wide?.9:.925);
+ if(eo<1||go){const lay=go?1:1-eo,zz=go?lastEnd():b;let top=tall?H*.125:H*(wide?.09:.075),bot=tall?H*.82:H*(wide?.9:.925);if(safeOn()){top=SZ.t;bot=SZ.b}
   c.globalAlpha=lay;
   if(O.song!="off"){const s=songBox(c,W,H,wide,tall),df=wide?[big?R.m+(W*.36-s.w)/2-W*.02:R.m,big?(H-s.h)/2:H*.93-s.h]:[alX(s.w,R),top],[x,y]=spot("song",...df,s.w,s.h,W,H);s.put(x,y);hb.song=[x,y,s.w,s.h];if(!wide)top+=s.h+H*.03}
   if(O.brand){const s=brandBox(c,wide),df=wide?[W-R.m-s.w,H*.93-s.h]:[alX(s.w,R),bot-s.h],[x,y]=spot("brand",...df,s.w,s.h,W,H);if(!go||eo<1){c.globalAlpha=lay*(go?1-eo:1);s.put(x,y);c.globalAlpha=lay}hb.brand=[x,y,s.w,s.h];if(!wide)bot-=s.h+H*.03}
-  if(go&&eo>0){const s=miniEnd(c,wide),y=wide?H*.95-s.h:(tall?H*.84:H*.95)-s.h,x=wide?W-R.m-s.w:alX(s.w,R);c.globalAlpha=eo;s.put(x,y+(1-eo)*24);c.globalAlpha=lay;if(!wide)bot-=(bot-Math.min(bot,y-H*.025))*eo}
+  if(go&&eo>0){const s=miniEnd(c,wide),y=wide?H*.95-s.h:(safeOn()?SZ.b:tall?H*.84:H*.95)-s.h,x=wide?W-R.m-s.w:alX(s.w,R);c.globalAlpha=eo;s.put(x,y+(1-eo)*24);c.globalAlpha=lay;if(!wide)bot-=(bot-Math.min(bot,y-H*.025))*eo}
   if(wide&&(O.brand||O.song=="row"))bot=H*.8;
   /* lyrics: the sung line sits in the middle of the space that is left */
   let cur=-1;for(let i=a;i<=zz;i++)if(lt(i)<=p+.02)cur=i;const room=bot-top,k=cur<a?a:cur,C=[];let y=0;for(let i=a;i<=zz;i++){const q=layout(i,room);C[i]=y+q.h/2;y+=q.h+q.gap}
@@ -137,7 +152,7 @@ function draw(c,t){const[,,W,H]=FMT[O.fmt],wide=W>H,tall=H/W>1.5,len=t1-t0,p=t0+
  if(eo>0&&!go)endCard(c,W,H,wide,t-len+.15);
  c.restore();
  /* on the preview only: what is selected, and the lines it snaps to */
- if(c===cx){HB=eo<.5?hb:{};if(!playT&&sel&&HB[sel]){const[x,y,w,h]=HB[sel];c.save();c.strokeStyle="rgba(255,255,255,.75)";c.lineWidth=3;c.setLineDash([14,10]);c.beginPath();c.roundRect(x-14,y-14,w+28,h+28,16);c.stroke();c.restore()}
+ if(c===cx){HB=eo<.5?hb:{};if(O.gd&&O.fmt=="9x16"&&!job&&!rec)appUI(c,W,H);if(!playT&&sel&&HB[sel]){const[x,y,w,h]=HB[sel];c.save();c.strokeStyle="rgba(255,255,255,.75)";c.lineWidth=3;c.setLineDash([14,10]);c.beginPath();c.roundRect(x-14,y-14,w+28,h+28,16);c.stroke();c.restore()}
   if(guide){c.save();c.strokeStyle="#f3b6cf";c.lineWidth=3;guide.forEach(([k,v])=>{c.beginPath();if(k=="x"){c.moveTo(v,0);c.lineTo(v,H)}else{c.moveTo(0,v);c.lineTo(W,v)}c.stroke()});c.restore()}}}
 
 /* ---------- your own video behind the lyrics ---------- */
@@ -328,11 +343,11 @@ function ui(){const q=s=>D.querySelector(s);D.querySelectorAll(".fm button").for
  D.querySelectorAll("[data-r]").forEach(x=>{const k=x.dataset.r,v=k=="dim"?dimOf():k=="blur"?O.blur[O.bg]||0:k=="zoom"?O.zoom[O.bg]||1:O[k];x.value=v;x.closest(".rg").querySelector("b").textContent=k=="es"?v.toFixed(1)+" s":k=="blur"?String(v):Math.round(v*100)+"%"});
  D.querySelectorAll("[data-k]").forEach(x=>x.value=O[x.dataset.k]);
  q(".fl1").hidden=O.bg!="flow";q(".vd1").hidden=O.bg!="video"||!vid;q(".pn1").hidden=!["art","photo","video"].includes(O.bg);q(".vnm").textContent=vid?vid.name:"";{const v=vShift+(vid&&vid.rc?vid.rc.from:0);q(".vsv").textContent=(v>=0?"+":"")+v.toFixed(1)+" s"}q(".rst").disabled=!Object.keys(O.pos[O.fmt]||{}).length;
- q(".krs").hidden=lg(song)!="ko"||!O.vr;q(".ess").hidden=!O.end;q(".bss").hidden=!O.brand;q(".sss").hidden=O.song=="off";
+ q(".szr").hidden=O.fmt!="9x16";q(".krs").hidden=lg(song)!="ko"||!O.vr;q(".ess").hidden=!O.end;q(".bss").hidden=!O.brand;q(".sss").hidden=O.song=="off";
  q(".ll").querySelectorAll("button").forEach(x=>{const i=+x.dataset.i;x.className=(i>=a&&i<=b?"in":"")+(i==a?" a":"")+(i==b?" z":"")});q(".ln").textContent=(t1-t0).toFixed(1)+" s";q(".ta").textContent=mmss(t0);q(".tz").textContent=mmss(t1);q(".sk").max=total();
  const S=src(),RC=aud&&audRec&&audName=="Recorded",out=RC&&(t0<audRec.from-.05||t0+sndEnd()>audRec.to+.3);q(".rcb").textContent=RC?"Record again":"Record from the song";q(".rcb").classList.toggle("on",!S);const vout=O.bg=="video"&&vid&&vid.rc&&(t0<vid.rc.from-.05||t0+(O.end&&O.eb=="black"&&O.em!="lyrics"?t1-t0:total())>vid.rc.to+.3);q(".snw").textContent=vout?"You moved the section past the recorded video. Record it again.":out?"You moved the section past what was recorded. Record again.":S?"":"No sound yet";q(".sna").hidden=!vout&&!!S&&!out;q(".sna").textContent=vout?"Record again":"Add sound";q(".sna").dataset.g=vout?"v":"";q(".an").textContent=S?(aud?audName:"Your imported file"):"No sound in the file";q(".ap").textContent=aud?"Change file":"Add audio file";q(".ax").hidden=!S;q(".as").hidden=!aud||audVid;{const v=audShift-(RC?audRec.base:0);q(".asv").textContent=(v>=0?"+":"")+v.toFixed(2)+" s"}
  q(".ah").textContent=RC?"Recorded from the song. If it’s slightly early or late, use Shift.":S?"":"Record plays this section once in LeYu and puts the sound in the clip, already lined up. In the browser’s box, choose this tab and keep “Also share tab audio” on.";
- const[,,W,H]=FMT[O.fmt];if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}ls_("leyu_stu",JSON.stringify(O));q(".vyt").classList.toggle("on",O.bg=="video"&&!!(vid&&vid.rc));q('[data-b="video"]').classList.toggle("on",O.bg=="video"&&!!vid&&!vid.rc);q(".vyt").disabled=!song.yt;q(".vqs").hidden=!song.yt;q(".vqt").textContent=(O.vq=="slow"?"Films at half speed, then plays once more for the sound. Takes about three times as long, but a busy Mac won’t make it stutter.":"Plays the section once and films it with its sound. If it stutters, close other apps or use Slow and smooth.")+" In the browser’s box, choose this tab and keep “Also share tab audio” on.";q(".vmr").hidden=!vid||!!vid.rc;q(".vch").textContent=vid&&vid.rc?"Record again":"Change video";paint()}
+ const[,,W,H]=FMT[O.fmt];if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}ls_("leyu_stu",JSON.stringify(O));q(".vyt").classList.toggle("on",O.bg=="video"&&!!(vid&&vid.rc));q('[data-b="video"]').classList.toggle("on",O.bg=="video"&&!!vid&&!vid.rc);q(".vyt").disabled=!song.yt;q(".vqs").hidden=!song.yt;q(".vqt").textContent=(O.vq=="slow"?"Films at half speed, then plays once more for the sound. Takes about three times as long, but a busy Mac won’t make it stutter.":"Plays the section once and films it with its sound. If it stutters, close other apps or use Slow and smooth.")+" In the browser’s box, choose this tab and keep “Also share tab audio” on.";q(".vmr").hidden=!vid||!!vid.rc;q(".vch").textContent=vid&&vid.rc?"Record again":"Change video";paint();{const u=under();q(".szw").hidden=!u.length;q(".szw span").textContent="You moved "+u.map(k=>({song:"the song",brand:"the LeYu link",ly:"the lyrics"})[k]).join(" and ")+" to where the app may cover "+(u.length>1?"them.":u[0]=="ly"?"them.":"it.")}}
 const reset=()=>{LC.clear();SP.clear();ui()};
 function build(){const s=document.createElement("style");s.textContent=css;document.head.append(s);D=document.createElement("div");D.id="stu";D.setAttribute("role","dialog");D.setAttribute("aria-modal","true");D.setAttribute("aria-label","Make a clip");
  const tg=(k,t)=>`<button data-o="${k}">${t}</button>`,ch=(k,A)=>'<div class="cs">'+A.map(([v,t])=>`<button data-v="${k}=${v}">${t}</button>`).join("")+"</div>",rg=(k,t,lo,hi,st)=>`<label class="rg"><span>${t}</span><input type="range" data-r="${k}" min="${lo}" max="${hi}" step="${st}"><b></b></label>`,sec=(t,h,c)=>`<div class="${c||""}"><h4>${t}</h4>${h}</div>`;
@@ -340,7 +355,8 @@ function build(){const s=document.createElement("style");s.textContent=css;docum
  <div class="sp2"><div class="hd"><b>Make a clip</b><button class="x" aria-label="Close">✕</button></div>
  <div class="tabs" role="tablist">${[["clip","Clip"],["bg","Background"],["text","Text"],["lay","Song"],["end","Ending"],["snd","Sound"],["post","Post"]].map(([k,t])=>`<button role="tab" data-t="${k}">${t}</button>`).join("")}</div><div class="bd">
  <div class="pg" data-p="clip">
- <div><h4>Shape</h4><div class="fm">${Object.entries(FMT).map(([k,[n,d,w,h]])=>`<button data-f="${k}"><i style="width:${Math.round(26*Math.min(1,w/h))}px;height:${Math.round(26*Math.min(1,h/w))}px"></i>${n}<small>${d}</small></button>`).join("")}</div></div>
+ <div><h4>Shape</h4><div class="fm">${Object.entries(FMT).map(([k,[n,d,w,h]])=>`<button data-f="${k}"><i style="width:${Math.round(26*Math.min(1,w/h))}px;height:${Math.round(26*Math.min(1,h/w))}px"></i>${n}<small>${d}</small></button>`).join("")}</div>
+ <div class="szr"><div class="cs" style="margin-top:12px">${tg("safe","Keep clear of app buttons")}${tg("gd","Show what the app covers")}</div><p class="sth">Based on Instagram Reels, which covers the most. The overlay is only in the preview, never in your video.</p><p class="sth szw"><span></span> <button class="lk szf">Move back</button></p></div></div>
  <div><h4>Section <em class="ln"></em></h4><div class="ll"></div><div class="tr"><div><span>Start</span><b class="ta"></b><button data-n="a-" aria-label="Start earlier">−</button><button data-n="a+" aria-label="Start later">+</button></div><div><span>End</span><b class="tz"></b><button data-n="z-" aria-label="End earlier">−</button><button data-n="z+" aria-label="End later">+</button></div></div><p class="sth">Tap the first line, then the last line.</p></div>
  </div><div class="pg" data-p="bg">
  <div class="bgs">${[["flow","Flow"],["move","Moving cover blur"],["art","Album cover"],["photo","Country photo"],["video","Your video"]].map(([k,t])=>`<button data-b="${k}"><span>${t}</span></button>`).join("")}<button class="vyt"><span>The song’s video</span></button></div>
@@ -383,7 +399,7 @@ function build(){const s=document.createElement("style");s.textContent=css;docum
  D.querySelectorAll("[data-k]").forEach(x=>x.oninput=()=>{O[x.dataset.k]=x.value;reset()});
  const flw=async v=>{O.flc=v;await flowCol();ui()};D.querySelectorAll(".sw [data-c]").forEach(x=>x.onclick=()=>flw(x.dataset.c));q(".sw .cu input").oninput=e=>flw(e.target.value);
  q(".cma").onclick=async()=>{const p=song.cover&&await palette(song.cover,0);if(!p){wToast("This song has no cover to read colours from");return}const h=(c,d,l)=>{const[a,s]=rgb2hsl(c);return"#"+hsl2rgb((a+d+360)%360,Math.min(.9,Math.max(.12,s)),l).map(v=>Math.round(v).toString(16).padStart(2,"0")).join("")};O.co="#ffffff";O.cr=h(p.acc||p.avg,0,.8);O.ct=h(p.acc2||p.acc||p.avg,p.acc2?0:35,.74);reset()};
- q(".cmr").onclick=()=>{O.co=O0.co;O.cr=O0.cr;O.ct=O0.ct;reset()};q(".rst").onclick=()=>{delete O.pos[O.fmt];sel="";ui()};
+ q(".cmr").onclick=()=>{O.co=O0.co;O.cr=O0.cr;O.ct=O0.ct;reset()};q(".szf").onclick=()=>{const P=O.pos["9x16"]||{};under().forEach(k=>delete P[k]);O.safe=1;sel="";reset()};q(".rst").onclick=()=>{delete O.pos[O.fmt];sel="";ui()};
  q(".ff").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const F=new FontFace("LeYu clip font",await f.arrayBuffer());await F.load();document.fonts.forEach(x=>{if(x.family.includes("LeYu clip font"))document.fonts.delete(x)});document.fonts.add(F);own=f.name;O.font="own";reset()}catch(e){wToast("Couldn’t read that font. Try a TTF, OTF or WOFF file.")}};
  D.querySelectorAll("[data-pl]").forEach(x=>x.onclick=()=>{PS.pl=x.dataset.pl;ptS();pshow()});q(".pwl").onclick=e=>{const x=e.target.closest("[data-w]");if(x){pw=+x.dataset.w;pshow()}};q(".phn").onclick=()=>{ph++;pshow()};
  q(".pc1").onclick=e=>pcopy(e.target,q(".pyh").value);q(".pc2").onclick=e=>pcopy(e.target,q(".pcap").value);q(".pcap").oninput=pcount;q(".ptp").oninput=e=>{const v=e.target.value;if(v==PT0[PS.pl])delete PS.tpl[PS.pl];else PS.tpl[PS.pl]=v;ptS();q(".pcap").value=pfill(v,pvals());pcount()};q(".ptr").onclick=()=>{delete PS.tpl[PS.pl];ptS();pshow()};
@@ -391,7 +407,7 @@ function build(){const s=document.createElement("style");s.textContent=css;docum
  /* drag: the piece under the pointer, or the picture itself on an empty spot */
  {let g=null;const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]},hit=([x,y])=>["brand","song","ly"].find(k=>{const h=HB[k];return h&&x>h[0]-24&&x<h[0]+h[2]+24&&y>h[1]-24&&y<h[1]+h[3]+24})||(["art","photo","video"].includes(O.bg)?"bg":"");
   const put=(k,X,Y,snap)=>{const[W,H]=[cv.width,cv.height],h=HB[k],R=RW();guide=[];if(k=="bg"){const im=srcOf(),z=O.zoom[O.bg]||1,s=Math.max(W/iw(im),H/ih(im))*z,ox=iw(im)*s-W,oy=ih(im)*s-H;O.pan[O.bg]=[ox>1?clamp(g.p0[0]-X/ox,0,1):.5,oy>1?clamp(g.p0[1]-Y/oy,0,1):.5];return}
-   let x=X,y=Y;const w=h[2],hh=h[3];if(snap){const S=[[W/2,W/2,0],[R.m+w/2,R.m,0],[W-R.m-w/2,W-R.m,0]];for(const[c,l]of S)if(Math.abs(x-c)<22){x=c;guide.push(["x",l]);break}if(Math.abs(y-H/2)<22){y=H/2;guide.push(["y",H/2])}}
+   let x=X,y=Y;const w=h[2],hh=h[3];if(snap){const S=[[W/2,W/2,0],[R.m+w/2,R.m,0],[W-R.m-w/2,W-R.m,0]];if(safeOn())S.splice(1,2,[SZ.l+w/2,SZ.l,0],[SZ.r-w/2,SZ.r,0]);for(const[c,l]of S)if(Math.abs(x-c)<22){x=c;guide.push(["x",l]);break}const T=[[H/2,H/2]];if(safeOn())T.unshift([SZ.t+hh/2,SZ.t],[SZ.b-hh/2,SZ.b]);for(const[c,l]of T)if(Math.abs(y-c)<22){y=c;guide.push(["y",l]);break}}
    x=clamp(x,0,W);y=clamp(y,0,H);const P=O.pos[O.fmt]=O.pos[O.fmt]||{};P[k]=k=="ly"?[.5+(x-g.d0[0])/W,.5+(y-g.d0[1])/H]:[x/W,y/H]};
   /* the lyrics' own spot is measured from where they sit by default */
   const grab=k=>{const h=HB[k],p=(O.pos[O.fmt]||{})[k]||[.5,.5];if(k=="bg")return{p0:O.pan[O.bg]||[.5,.5]};const c=[h[0]+h[2]/2,h[1]+h[3]/2];return{c,d0:k=="ly"?[c[0]-(p[0]-.5)*cv.width,c[1]-(p[1]-.5)*cv.height]:null}};
