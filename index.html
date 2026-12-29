@@ -4194,7 +4194,7 @@ const favHas=(lang,name)=>!!((lkG().f[lang]||{})[nrm(name)]);
 function lkUI(){const g=song&&lg(song),id=song&&song.lrclib,o=lkG(),an=song&&arMain(song.artist);
  const set=(sel,lab,on,show)=>{const b=$(sel);if(!b)return;b.hidden=!show;b.innerHTML=`<span></span><i class="tg"></i>`;b.firstChild.textContent=lab;b.setAttribute("role","switch");b.setAttribute("aria-checked",on);b.classList.toggle("on",!!on)};
  set("#chd","Don’t recommend this song",id&&o.h[id],!!id);set("#cfv","Favourite artist: "+(an||""),an&&favHas(g,an),!!an&&!!XL[g])}
-function fyReset(){if(!confirm("Reset For you? LeYu forgets which songs, artists and languages you’ve opened. Your saved songs and favourite artists stay."))return;localStorage.removeItem("leyu_tst");ls_("leyu_tst","{}");wToast("For you has been reset");if(!$("#dscv").hidden)xRender()}
+function fyReset(){if(!confirm("Reset For you? LeYu forgets which songs, artists and languages you’ve opened, finished and skipped. Your saved songs and favourite artists stay."))return;localStorage.removeItem("leyu_tst");localStorage.removeItem("leyu_fyx");ls_("leyu_tst","{}");wToast("For you has been reset");if(!$("#dscv").hidden)xRender()}
 function tstAdd(s){if(!s||!fyLearn())return;const T=jG("leyu_tst")||{},l=lg(s);T.l=T.l||{};T.a=T.a||{};T.w=T.w||{};T.s=T.s||{};T.seen=T.seen||[];
  if(XL[l])T.l[l]=(T.l[l]||0)+1;const an=nrm(s.artist);if(an){T.a[an]=[s.artist,((T.a[an]||[])[1]||0)+1]}
  const A=Object.entries(T.a);if(A.length>80){A.sort((x,y)=>y[1][1]-x[1][1]);T.a=Object.fromEntries(A.slice(0,60))}
@@ -4234,32 +4234,103 @@ function onbLogin(D){const loc=jG("leyu_onb");
  if(D&&D.onb){if(!loc||(D.onb.t||0)>(loc.t||0)){ls_("leyu_onb",JSON.stringify(D.onb));if(!D.onb.skip&&XL[D.onb.langs[0]]){ls_("leyu_xl",D.onb.langs[0]);xl=D.onb.langs[0];if(!$("#dscv").hidden)xRender()}}return}
  if(loc){if(fbU&&FB)FB.F.setDoc(fbRef(),{onb:loc},{merge:true}).catch(()=>{});return}
  setTimeout(()=>onbShow(),600)}
-/* "For you": the selected tab’s language only: its chart and Worlds songs, scored by your artists, Worlds and answers. Songs you've opened or saved are left out; the order shifts a little each day. */
-async function fyRow(sec,my){if(!fyShow())return;const all=await xLoad(),X=xl;if(!all||!all.zh)return;const O=onbG(),T=jG("leyu_tst")||{},L={};
+/* ===== Discovery: what "For you" learns from and where it finds songs outside the charts.
+   Listening (leyu_tst.r, synced): {song: [title, artist, lang, score, time]}. Hearing most of a song adds 1 (more for repeats), leaving within 30 s takes 1 away.
+   Finding (leyu_fyx, this device): a few of your artists at a time → similar artists (Deezer, then ListenBrainz) → their popular songs (iTunes) → only those with synced
+   lyrics in the tab's language (LRCLIB), with their level and how many of your words they use. Runs quietly after Explore has loaded. ===== */
+const LSN={s:null,sec:0,d:0,at:0};
+function lnEnd(skip){const s=LSN.s,x=LSN.sec,d=LSN.d||(s&&s.dur)||210;LSN.sec=0;if(!s||x<3||!fyLearn())return;const r=x/d,v=r>=.75?Math.min(3,Math.max(1,Math.round(r))):r>=.35?.3:skip&&x<30?-1:0;if(!v)return;
+ const T=jG("leyu_tst")||{},k=String(s.lrclib||nrm(s.title)+"|"+nrm(s.artist));T.r=T.r||{};const o=T.r[k];T.r[k]=[s.title||"",s.artist||"",lg(s),Math.max(-3,Math.min(8,Math.round(((o?o[3]:0)+v)*10)/10)),Date.now()];
+ const E=Object.entries(T.r);if(E.length>200)T.r=Object.fromEntries(E.sort((a,b)=>b[1][4]-a[1][4]).slice(0,170));ls_("leyu_tst",JSON.stringify(T))}
+setInterval(()=>{const n=Date.now();if(song!==LSN.s){lnEnd(!!song);LSN.s=song;LSN.d=0}if(song&&playing){LSN.sec+=Math.min(65,(n-(LSN.at||n))/1000);LSN.d=dur()||LSN.d}LSN.at=n},1000);
+addEventListener("pagehide",()=>lnEnd());
+/* Deezer only answers web pages with JSONP, i.e. by running its script. It runs in a sandboxed frame with no access to LeYu, its storage or your keys; only the data comes back. */
+let DZF=null,dzN=0;const DZW=new Map;
+function dz(path){return new Promise((ok,no)=>{const id=++dzN,t=setTimeout(()=>{DZW.delete(id);no(new Error("deezer"))},12000);DZW.set(id,d=>{clearTimeout(t);d&&!d.error?ok(d):no(new Error("deezer"))});
+ const go=()=>DZF.f.contentWindow.postMessage({id,path},"*");if(!DZF){const f=document.createElement("iframe");f.hidden=true;f.setAttribute("sandbox","allow-scripts");f.setAttribute("aria-hidden","true");f.title="";DZF={f,r:new Promise(r=>f.onload=r)};
+  f.srcdoc='<script>onmessage=function(e){var i=+e.data.id,p=String(e.data.path),s=document.createElement("script"),k="c"+i,z=function(d){parent.postMessage({dz:i,d:d},"*");delete window[k];s.remove()};window[k]=z;s.onerror=function(){z(null)};s.src="https://api.deezer.com/"+p+(p.indexOf("?")<0?"?":"&")+"output=jsonp&callback="+k;document.head.append(s)}<\/script>';document.body.append(f)}DZF.r.then(go)})}
+addEventListener("message",e=>{if(!DZF||e.source!==DZF.f.contentWindow||!e.data||!e.data.dz)return;const f=DZW.get(e.data.dz);DZW.delete(e.data.dz);if(f)f(e.data.d)});
+/* Similar artists for a name: [name, …], closest first */
+async function simArt(name){const n=nrm(name);try{const L=(await dz("search/artist?limit=8&q="+encodeURIComponent(name))).data||[];
+  /* the same name can have several profiles: the one people follow wins, an exact name counts more */
+  const a=L.slice(0,8).map((x,i)=>({x,v:(x.nb_fan||0)*(nrm(x.name)==n?6:i<2?1:0)})).sort((p,q)=>q.v-p.v)[0];
+  if(a&&a.v>0){const r=((await dz("artist/"+a.x.id+"/related?limit=20")).data||[]).map(x=>x.name);if(r.length>3)return r}}catch(e){}
+ try{const j=await mbJ("https://musicbrainz.org/ws/2/artist?fmt=json&limit=1&query="+encodeURIComponent('artist:"'+name.replace(/"/g,"")+'"')),m=(j.artists||[])[0];if(!m||m.score<90)return[];
+  const r=await(await tmo("https://labs.api.listenbrainz.org/similar-artists/json?artist_mbids="+m.id+"&algorithm=session_based_days_7500_session_300_contribution_5_threshold_10_limit_100_filter_True_skip_30")).json();return(Array.isArray(r)?r:[]).slice(0,20).map(x=>x.name).filter(Boolean)}catch(e){return[]}}
+/* Up to `max` songs by an artist that have synced lyrics in language X, most popular first */
+async function simSongs(name,X,max){const lr=async q=>{try{return((await(await tmo("https://lrclib.net/api/search?"+q)).json())||[]).filter(y=>y.syncedLyrics&&!y.instrumental)}catch(e){return[]}},e=encodeURIComponent,bad=/inst|karaoke|vocal|伴奏|\blive\b|現場|现场|remix|ver\.|version|acoustic|cover/i;
+ let it=[];try{it=await itSearch(name,XL[X].c)}catch(z){}
+ /* stores list artists under their local name (JJ Lin → 林俊傑): the name most of the results share is the same person */
+ const N=new Set([nrm(name)]),ct={};it.slice(0,12).forEach(x=>{const k=arMain(x.artistName);ct[k]=(ct[k]||0)+1});const top=Object.entries(ct).sort((a,b)=>b[1]-a[1])[0],loc=top&&(top[1]>=5||nrm(top[0])==nrm(name))?top[0]:"";if(loc)N.add(nrm(loc));N.delete("");
+ const by=a=>{const k=nrm(arMain(a));return k&&[...N].some(n=>k==n||n.length>2&&k.includes(n)||k.length>2&&n.includes(k))},S=[],seen=new Set;
+ it.filter(x=>by(x.artistName)&&!bad.test(x.trackName)).forEach(x=>{const k=nrm(ctl(x.trackName));if(k&&!seen.has(k)){seen.add(k);S.push({t:ctl(x.trackName),k,d:(x.trackTimeMillis||0)/1000,c:art(x.artworkUrl100),a:x.artistName})}});
+ const pool=(await lr("q="+e(loc||name))).filter(y=>by(y.artistName)&&!bad.test(y.trackName)),out=[],got=new Set,use=(y,c)=>{const k=nrm(ctl(y.trackName));if(got.has(k)||out.length>=max)return;const lines=parse(y.syncedLyrics);if(lines.length<8||lg({lines})!=X)return;got.add(k);out.push({y,c,lines})},near=(y,d)=>!d||!y.duration||Math.abs(y.duration-d)<6;
+ for(const x of S.slice(0,25)){const y=pool.find(y=>nrm(ctl(y.trackName))==x.k&&near(y,x.d));if(y)use(y,x.c)}
+ for(const x of S.slice(0,4)){if(out.length>=max)break;if(got.has(x.k))continue;const y=(await lr("track_name="+e(x.t)+"&artist_name="+e(loc||name))).find(y=>nrm(ctl(y.trackName)).includes(x.k)&&by(y.artistName)&&!bad.test(y.trackName)&&near(y,x.d));if(y)use(y,x.c)}
+ if(!S.length)pool.forEach(y=>use(y,""));
+ const mine=[...new Set([...wbG().filter(w=>w.lang==X).map(w=>w.w),...[...knG()].filter(w=>w.startsWith(X+":")).map(w=>w.slice(X.length+1))])].filter(w=>w&&([...w].length>1));
+ return Promise.all(out.map(async({y,c,lines})=>{let v=null;try{v=await lvScore(X,lines)}catch(z){}const tx=lines.map(l=>l.o).join("\n").toLowerCase(),alt=X=="zh"&&ZCM?zcTx(tx,"s"):tx;
+  return{title:ctl(y.trackName),artist:loc||name,cover:c,lrclib:y.id,dur:y.duration||0,...(v?{lv:v.lv,...(v.hsk?{hsk:v.hsk}:{})}:{}),w:mine.filter(w=>tx.includes(w.toLowerCase())||alt.includes(w)).length}}))}
+/* Your artists in language X with a weight each: favourites, saved songs, and what you listen to or skip */
+function fySeeds(X,lib){const T=jG("leyu_tst")||{},LK=lkG(),M=new Map,add=(a,v)=>{const n=arMain(a),k=nrm(n);if(!k)return;const o=M.get(k)||{n,w:0};o.w+=v;M.set(k,o)};
+ Object.values(LK.f[X]||{}).forEach(a=>add(a,4));const cn={};lib.filter(s=>lg(s)==X).forEach(s=>{const k=nrm(arMain(s.artist));cn[k]=(cn[k]||0)+1;if(cn[k]<4)add(s.artist,1)});Object.values(LK.l).forEach(([,a,l])=>{if(l==X)add(a,1)});
+ if(fyLearn()){Object.values(T.r||{}).forEach(([,a,l,v])=>{if(l==X)add(a,v)});
+  /* a song you saved words from is one you worked on */
+  const ws={};wbG().filter(y=>y.lang==X).forEach(y=>wbCtx(y).forEach(c=>{if(c.artist&&c.song){const k=nrm(c.song)+"|"+nrm(c.artist);ws[k]=ws[k]||[c.artist,0];ws[k][1]++}}));Object.values(ws).forEach(([a,n])=>add(a,Math.min(2,n*.4)))}
+ return M}
+const FXG=()=>jG("leyu_fyx")||{};let fyBusy=0,fyNodes=null;
+async function fyGrow(X,my){if(fyBusy||FILE||!navigator.onLine||(navigator.connection||{}).saveData||!XL[X])return;fyBusy=1;try{
+  const now=Date.now(),all=FXG(),F=all[X]||{};F.a=F.a||{};F.items=(F.items||[]).filter(x=>now-x.t<45*864e5);if(now-(F.last||0)<6*36e5&&F.items.length>=10&&!F.more)return;
+  if(X=="zh")try{await zcLoad()}catch(e){}
+  const lib=(await idb("all"))||[],M=fySeeds(X,lib),old=k=>now-(F.a[k]||0)>20*864e5;let Q=[...M].filter(([k,v])=>v.w>0&&old(k)).sort((a,b)=>b[1].w-a[1].w).map(([,v])=>v.n);
+  /* nothing to go on yet: start from two artists in the charts, different ones each day */
+  if(M.size<2||!Q.length&&F.items.length<8){const d=(await xLoad())[X]||{},A=[...new Set([...(d.pop||[]),...(d.classics||[])].map(x=>arMain(x.artist)).filter(Boolean))].filter(a=>old(nrm(a)));for(let i=0;i<2&&A.length;i++)Q.push(A.splice((new Date().getDate()*7+i*5)%A.length,1)[0])}
+  F.more=Q.length>3;const few=F.items.length<8;let shown=0;
+  const save=()=>{const z=FXG();if(F.items.length>80)F.items=F.items.sort((a,b)=>b.t-a.t).slice(0,80);z[X]=F;ls_("leyu_fyx",JSON.stringify(z))};
+  for(const seed of Q.slice(0,3)){F.a[nrm(seed)]=now;const rel=await simArt(seed),have=new Map(F.items.map(x=>[nrm(x.artist),1]));let n=0;
+   rel.forEach((r,i)=>F.items.forEach(x=>{if(nrm(x.artist)==nrm(r)&&!x.s.some(q=>q[0]==seed))x.s.push([seed,i])}));
+   for(const[name,i]of[[seed,-1],...rel.map((r,i)=>[r,i])]){if(n>=6)break;if(have.has(nrm(name))||i>=0&&!old("~"+nrm(name)))continue;F.a["~"+nrm(name)]=now;const t0=Date.now();
+    for(const y of await simSongs(name,X,i<0?3:2)){if(!F.items.some(x=>x.lrclib==y.lrclib)){F.items.push({...y,s:[[seed,i]],t:now});n+=.5}}
+    n+=.25;const w=3200-(Date.now()-t0);if(w>0)await new Promise(r=>setTimeout(r,w));/* iTunes allows about 20 searches a minute */
+    if(few&&!shown&&F.items.length>=8){shown=1;save();fySwap(X,my)}}
+   save()}
+  F.last=now;const K=Object.entries(F.a);if(K.length>400)F.a=Object.fromEntries(K.sort((a,b)=>b[1]-a[1]).slice(0,300));save();if(few&&!shown&&F.items.length)fySwap(X,my)}catch(e){console.warn("for you:",e)}finally{fyBusy=0}}
+/* first finds go straight into the row, unless it's being used */
+function fySwap(X,my){const r=fyNodes&&fyNodes.find(x=>x.classList.contains("xrow"));if(xl!=X||my!=xRN||$("#dscv").hidden||r&&(r.scrollLeft>4||r.matches(":hover")))return;fyRow($("#xsec"),my,1)}
+/* "For you": the selected tab’s language only: its chart and Worlds songs, plus songs found by fyGrow, scored by your artists, listening, words, Worlds and answers. Songs you've opened or saved are left out; the order shifts a little each day. */
+async function fyRow(sec,my,swap){if(!fyShow())return;const all=await xLoad(),X=xl;if(!all||!all.zh)return;const O=onbG(),T=jG("leyu_tst")||{},L={};
  if(O)O.langs.forEach(l=>L[l]=(L[l]||0)+3);for(const[l,n]of Object.entries(T.l||{}))L[l]=(L[l]||0)+Math.min(3,Math.log2(1+n));
  const plays=Object.values(T.l||{}).reduce((x,y)=>x+y,0);
  if(!O&&!plays){const n=document.createElement("button");n.className="fyn";n.innerHTML='<span class="fyo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><span class="fyx"><b>Get picks made for you</b><span>Tell LeYu what you’re learning and what you love · 20 sec</span></span><span class="fya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>';n.onclick=()=>onbShow(1);if(my==xRN)sec.prepend(n);return}
  const lik=new Set(O?O.likes:[]),lvl=O&&O.level,W=T.w||{},SC=T.s||{},AR=T.a||{},LK=lkG(),FAV=LK.f,LA={};Object.values(LK.l).forEach(([,a,l])=>{const k=nrm(arMain(a));if(k)LA[l+":"+k]=arMain(a)});
  const libA=(await idb("all"))||[];libA.forEach(s=>{const k=nrm(arMain(s.artist));if(k)LA[lg(s)+":"+k]=arMain(s.artist)});
+ const SD=fySeeds(X,libA),PL=((FXG()[X]||{}).items)||[],ky=(t,a)=>nrm(ctl(t))+"|"+nrm(arMain(a)),TK=new Set([...libA.map(s=>ky(s.title,s.artist)),...Object.values(T.r||{}).map(r=>ky(r[0],r[1]))]);
  const mine=new Set(libA.map(s=>s.lrclib).filter(Boolean)),seen=new Set(T.seen||[]),C=new Map();
- const add=(it,lang,tags,why,bonus)=>{if(!it.lrclib||mine.has(it.lrclib)||seen.has(it.lrclib)||LK.h[it.lrclib]||LK.l[it.lrclib]||!lvOk(it))return;let c=C.get(it.lrclib);if(!c){c={it,lang,tags:new Set(),why:[],b:0};C.set(it.lrclib,c)}tags.forEach(t=>c.tags.add(t));c.why.push(why);c.b=Math.max(c.b,bonus||0)};
+ const add=(it,lang,tags,why,bonus)=>{if(!it.lrclib||mine.has(it.lrclib)||seen.has(it.lrclib)||LK.h[it.lrclib]||LK.l[it.lrclib]||!lvOk(it)||TK.has(ky(it.title,it.artist)))return;let c=C.get(it.lrclib);if(!c){c={it,lang,tags:new Set(),why:[],b:0};C.set(it.lrclib,c)}tags.forEach(t=>c.tags.add(t));c.why.push(why);c.b=Math.max(c.b,bonus||0)};
  const POP={zh:"cpop",ja:"jpop",ko:"kpop"};
  if(XHL[X]){const d=all[X]||{};[["classics","Classic",.9],["pop","Pop",.6],["rap","Rap",.4]].forEach(([k,w,b])=>(d[k]||[]).forEach(it=>add(it,X,[k],w,b)))}
  for(const l of["zh","ja","ko"].filter(l=>l==X)){const d=all[l]||{};(d.trending||[]).forEach((it,i)=>add(it,l,["viral",POP[l]],"Trending",1.2-i/60));(d.classics||[]).forEach(it=>add(it,l,["classic","ballad",POP[l]].concat(l=="ja"?["citypop"]:[]),"Creator’s pick",lvl=="new"||lvl=="some"?.8:.3));(d.pop||[]).forEach(it=>add(it,l,[POP[l]],{zh:"C-pop",ja:"J-pop",ko:"K-pop"}[l],.6));(d.rap||[]).forEach(it=>add(it,l,[{zh:"crap",ja:"jrap",ko:"krap"}[l]],{zh:"C-Rap",ja:"J-Rap",ko:"K-Rap"}[l],.4))}
  for(const[w,ss]of Object.entries(all.worlds||{}))if((w=="anime"?"ja":"ko")==X)for(const S of ss)S.items.forEach(it=>add(it,w=="anime"?"ja":"ko",[w,"ost"].concat(w=="kdrama"?["ballad"]:[]),S.title,Math.log2(1+(SC[w+":"+S.k]||0))*1.6+Math.log2(1+(W[w]||0))*1.2));
+ {const T0=new Set([...C.values()].map(c=>ky(c.it.title,c.it.artist)));PL.forEach(it=>{if(T0.has(ky(it.title,it.artist)))return;
+  /* the more of your artists point to this one, and the closer they are, the better */
+  let r=0,b=it.s[0],bv=-1;it.s.forEach(q=>{const w=Math.max(0,Math.min(5,(SD.get(nrm(q[0]))||{w:.4}).w)),v=w*(q[1]<0?1:1-q[1]/28);r+=v;if(v>bv){bv=v;b=q}});
+  add(it,X,["found"],b[1]<0?"More "+b[0]:"Similar to "+b[0],1+Math.min(3.5,r*.8)+Math.min(1.5,(it.w||0)*.25));const c=C.get(it.lrclib);if(c)c.p=it})}
  const day=today(),hs=s=>{let h=2166136261;for(const ch of s)h=Math.imul(h^ch.charCodeAt(0),16777619);return(h>>>0)/4294967296};
  const sc=[...C.values()].map(c=>{let s=c.b;let why=c.why[0];
-  s+=Math.min(2,[...c.tags].filter(t=>lik.has(t)).length)*1.4;{const want={new:1,some:1,mid:2,adv:3}[(O&&O.lv&&O.lv[c.lang])||lvl],v=c.it.lv;if(want&&v)s+=v==want?1:v-want>=2?-1.6:v>want?-.6:0}const fv=Object.entries(FAV[c.lang]||{}).find(([k])=>nrm(c.it.artist).includes(k)),la=LA[c.lang+":"+nrm(arMain(c.it.artist))],ar=AR[nrm(c.it.artist)];if(fv){s+=4.5;why="Your favourite: "+fv[1]}else if(la){s+=2.5;why="Because you saved "+la}else if(ar){s+=2.5+Math.log2(ar[1]);why="More "+ar[0]}
+  s+=Math.min(2,[...c.tags].filter(t=>lik.has(t)).length)*1.4;{const want={new:1,some:1,mid:2,adv:3}[(O&&O.lv&&O.lv[c.lang])||lvl],v=c.it.lv;if(want&&v)s+=v==want?1:v-want>=2?-1.6:v>want?-.6:0}const fv=Object.entries(FAV[c.lang]||{}).find(([k])=>nrm(c.it.artist).includes(k)),la=LA[c.lang+":"+nrm(arMain(c.it.artist))],ar=AR[nrm(c.it.artist)];if(fv){s+=4.5;why="Your favourite: "+fv[1]}else if(c.p){if((c.p.w||0)>=4)why="Uses "+c.p.w+" of your words"}else if(la){s+=2.5;why="Because you saved "+la}else if(ar){s+=2.5+Math.log2(ar[1]);why="More "+ar[0]}
   else{const wl=c.why.find(x=>!/^(Trending|Creator|Classic$|Pop$|Rap$|[CJK]-(pop|Rap))/.test(x));if(wl&&(lik.has("anime")||lik.has("kdrama")||W.anime||W.kdrama))why=wl}
-  return{c,s:s+hs(c.it.lrclib+day)*1.6,why}}).sort((x,y)=>y.s-x.s);
- const per={},grp={},out=[],ok=x=>{const k=nrm(x.c.it.artist),g=x.c.why[0];return(per[k]||0)<2&&(grp[g]||0)<(/^(Trending|Creator|Classic$|Pop$|Rap$|[CJK]-(pop|Rap))/.test(g)?6:2)};
- const N=18;
- while(out.length<N){const best=sc.find(y=>!y.u&&ok(y));if(!best)break;best.u=1;out.push(best);const k=nrm(best.c.it.artist),g=best.c.why[0];per[k]=(per[k]||0)+1;grp[g]=(grp[g]||0)+1}
+  {const q=SD.get(nrm(arMain(c.it.artist)));if(q&&q.w<0)s+=Math.max(-5,q.w*1.5)}
+  return{c,h:hs(day+c.it.lrclib),s:s+hs(c.it.lrclib+day)*1.6,why}}).sort((x,y)=>y.s-x.s);
+ const per={},grp={},out=[],ok=x=>{const k=nrm(x.c.it.artist),g=x.c.why[0];return(per[k]||0)<2&&(grp[g]||0)<(/^(Trending|Creator|Classic$|Pop$|Rap$|[CJK]-(pop|Rap))/.test(g)?PL.length>9?4:6:/^(Similar to|More) /.test(g)?4:2)};
+ const N=PL.length>9?24:18,wild=[...sc].filter(y=>y.s>0&&!SD.has(nrm(arMain(y.c.it.artist)))).sort((x,y)=>y.h-x.h);
+ /* every sixth pick is a surprise from outside your usual artists */
+ while(out.length<N){const best=out.length%6==5&&wild.find(y=>!y.u&&ok(y))||sc.find(y=>!y.u&&ok(y));if(!best)break;best.u=1;out.push(best);const k=nrm(best.c.it.artist),g=best.c.why[0];per[k]=(per[k]||0)+1;grp[g]=(grp[g]||0)+1}
+ if(!swap){fyNodes=null;if(my==xRN)setTimeout(()=>{if(my==xRN)fyGrow(X,my)},2500)}
  if(!out.length||my!=xRN)return;const tmp=document.createElement("div");
  xRow(tmp,fbU&&fbU.displayName?"Made for "+fbU.displayName.split(" ")[0]:"For you",out,x=>{const c=xCard(x.c.it);const t=document.createElement("span");t.className="fyw";t.textContent=x.why;c.firstChild.append(t);
   c.onclick=()=>{track("foryou_open",{lang:x.c.lang,why:x.why.slice(0,40)});xOpen(x.c.it,c)};const hb=document.createElement("button");hb.className="fyh";hb.title="Don’t recommend this";hb.setAttribute("aria-label","Don’t recommend this");hb.textContent="✕";hb.onclick=e=>{e.stopPropagation();lkTog("h",{lrclib:x.c.it.lrclib,title:x.c.it.title,artist:x.c.it.artist,lines:[]},1);c.style.transition="opacity .2s,transform .2s";c.style.opacity="0";c.style.transform="scale(.9)";setTimeout(()=>c.remove(),200);wToast("Hidden from For you")};c.firstChild.append(hb);return c},"fyr");
  const h=tmp.firstChild;if(h){const e=document.createElement("button");e.className="fye";e.textContent="Tune";e.title="Change what you’re learning and what you love";e.onclick=()=>onbShow(1);h.querySelector(".sp").after(e)}
- sec.prepend(...tmp.childNodes)}
+ const nw=[...tmp.childNodes];if(swap&&fyNodes&&fyNodes[0].isConnected){fyNodes[0].before(...nw);fyNodes.forEach(x=>x.remove())}else if(swap){const f=sec.querySelector(".xlvf");f?f.after(...nw):sec.prepend(...nw)}else sec.prepend(...nw);fyNodes=nw}
 
 /* ===== Credits and feedback. Messages go to Firestore "feedback" (falls back to users/{uid}/feedback, then to an Instagram DM with the text copied). ===== */
 const ME={ig:"toshinnnn",url:"https://instagram.com/toshinnnn",dm:"https://ig.me/m/toshinnnn"};
@@ -4290,9 +4361,10 @@ function privacy(){let d=$("#pvm");if(!d){d=document.createElement("div");d.id="
 <p><b>Usage stats (only if you say OK).</b> LeYu uses Google Analytics for Firebase to count things like which pages are used, songs opened, words looked up, and searches (not what you type). It helps decide what to improve. You can turn it off any time in the account menu.</p>
 <p><b>If you sign in with Google.</b> Your name, email and photo, your synced library and playlists, the songs you open (history) and the words you look up are saved to your account so they follow you across devices and can power things like streaks, “For you” suggestions and flashcards. Only you can read them.</p>
 <p><b>Importing playlists.</b> Spotify, YouTube and NetEase don’t let web pages read playlists or NetEase lyrics directly, so those links and NetEase searches go through r.jina.ai, a public page reader. Only the link or search words are sent, not your account.</p>
+<p><b>Finding songs for you.</b> “For you” learns from what you save, finish and skip. To find similar songs, the names of a few artists you listen to are sent to Deezer, ListenBrainz, Apple iTunes and LRCLIB, without your account. You can turn the learning off in the account menu.</p>
 <p><b>Not collected.</b> Audio files you import stay on your device. LeYu doesn’t sell your data or show ads.</p>
 <p><b>Delete.</b> Account menu → “Delete my cloud data” removes everything saved to your account.</p>
-<p class="sub">Services used: Google Firebase (sign-in, database, analytics). Song info: Apple iTunes, LRCLIB, LyricsPlus. Videos: YouTube.</p>
+<p class="sub">Services used: Google Firebase (sign-in, database, analytics). Song info: Apple iTunes, Deezer, ListenBrainz, MusicBrainz, LRCLIB, LyricsPlus. Videos: YouTube.</p>
 <button class="b on" id="pvx">Close</button></div>`;document.body.append(d);d.onclick=e=>{if(e.target==d||e.target.id=="pvx")d.remove()}}}
 function anBanner(){if(ls_("leyu_an")||FILE||$("#anb"))return;const b=document.createElement("div");b.id="anb";b.innerHTML='<p>LeYu counts how it’s used (songs opened, words looked up) to get better. Signed-in accounts also keep your history and words. <button class="lnk">Privacy</button></p><div><button class="b" data-a="0">No thanks</button><button class="b on" data-a="1">OK</button></div>';
  b.querySelector(".lnk").onclick=privacy;b.querySelectorAll("[data-a]").forEach(x=>x.onclick=()=>anSet(x.dataset.a=="1"));document.body.append(b)}
