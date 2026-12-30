@@ -322,7 +322,7 @@ async function pwords(){const g=lg(song),out=[],seen=new Set,sv=new Set(wbG().fi
    if(g=="tl"||g=="vi")w.rd="";const n=[...w.hw].length;out.push({w:w.hw,rd:w.rd.split("  ·  ")[0],gl,v:(n>1?2:0)+(sv.has(w.hw)?1.5:0)+(/^(I|you|he|she|it|we|they|the|a|an|and|to be|not|of|in|at|is|be|this|that)\b/i.test(gl)?-1.5:0)+(n>2?.3:0)})})}
  return out.sort((x,y)=>y.v-x.v).slice(0,14)}
 function pvals(){const g=lg(song),lang=LGE[g]||"a language",l=L.slice(a,b+1).find(x=>(x.o||"").trim()&&(!PW[pw]||zcLn(x.o).includes(PW[pw].w)))||L.slice(a,b+1).find(x=>(x.o||"").trim())||{},w=PW[pw],at=arMain(song.artist).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu,"");
- const V={song:(song.title||"").trim(),artist:(song.artist||"").trim(),language:lang,word:w&&w.w||"",reading:w&&w.rd||"",meaning:w&&w.gl||"",words:PW.slice(0,5).map(x=>x.w+(x.rd?" ("+x.rd+")":"")+" = "+x.gl).join("\n"),line:zcLn(l.o||"").trim(),lineReading:(l.r||"").trim(),translation:trOf(l).trim(),link:"https://"+URLT+"/",
+ const V={song:(song.title||"").trim(),artist:(song.artist||"").trim(),language:lang,word:w&&w.w||"",reading:w&&w.rd||"",meaning:w&&w.gl||"",words:PW.slice(0,5).map(x=>x.w+(x.rd?" ("+x.rd+")":"")+" = "+x.gl).join("\n"),line:zcLn(l.o||"").trim(),lineReading:(l.r||"").trim(),translation:trOf(l).trim(),/* opens this very song */link:shLink(song),
   /* five tags: Instagram and TikTok don't count more */tags:[...new Set([...(PTG[g]||[]),at,"languagelearning","leyu"])].filter(Boolean).slice(0,5).map(x=>"#"+x).join(" ")};
  V.hook=pfill(HOOK[ph%HOOK.length],V)||HOOK[1];return V}
 function pshow(){const q=s=>D.querySelector(s),k=PS.pl,V=pvals();D.querySelectorAll("[data-pl]").forEach(x=>x.classList.toggle("on",x.dataset.pl==k));
