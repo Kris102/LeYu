@@ -1582,9 +1582,10 @@ body.nol #ytw.bg #ytv{width:min(100vw,177.78vh);height:min(100vh,56.25vw)}
 #lpn{background:rgba(22,20,34,.94)!important}#cfg{max-height:calc(100vh - 76px - var(--barh,70px));overflow-y:auto}@supports(height:1dvh){#cfg{max-height:calc(100dvh - 76px - var(--barh,70px))}}
 @media(max-width:760px){.hint{margin-bottom:14px}}
 
-/* side-by-side translation: each column grows from its own left edge, so the translation stays in line, and it lights up with the lyric */
-.m.two>div{transform-origin:left center;transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .3s,color .3s}
-#ly .l.on:has(.m.two){transform:none}#ly .l.on .m.two>div{transform:scale(1.03)}
+/* the translation sits under its lyric line, smaller, and lights up with it */
+#ly .m.two{display:block!important}
+#ly .m.two>div:last-child{font-size:clamp(16px,.5em,30px);line-height:1.35;margin-top:.3em;max-width:min(34em,96%);font-weight:500;transition:opacity .3s,color .3s}
+#ly .m.two>.zpy+.c-t{margin-top:-.45em}#ly .l:has(.m.two){margin-bottom:.35em}
 #ly .l.on .m.two>.c-t{opacity:1;font-weight:600;color:color-mix(in srgb,var(--ly-t,#ffc07a) 45%,#fff)}
 
 /* repeat; on phones the less used buttons move into the ••• panel so the song title has room */
