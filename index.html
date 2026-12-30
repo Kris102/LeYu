@@ -1798,6 +1798,26 @@ function wd(txt,w){const f=document.createElement("div"),plain=t=>words(t).forEa
 const toSec=v=>{if(typeof v=="number")return v;const m=String(v??"").trim().match(/^(?:(\d+):)?(\d+(?:\.\d+)?)$/);return m?(+(m[1]||0))*60+ +m[2]:NaN};
 function normLines(a){return(Array.isArray(a)?a:[]).map(x=>{if(Array.isArray(x))x={t:x[0],o:x[1],r:x[2],e:x[3]};if(!x||typeof x!="object")return null;const y={...x,t:toSec(x.t??x.time)};
  if(y.o==null){y.o=String(x.l??x.text??x.orig??x.original??"");delete y.l}return y}).filter(x=>x&&isFinite(x.t)).sort((a,b)=>a.t-b.t)}
+/* Tibetan lyrics often carry a Chinese translation: on every other line, at the same timestamp, or after the Tibetan on the same line.
+   Only the Tibetan is shown. Whole Chinese verses are sung, so they stay. What's taken out is kept (s.boR, l.zt) and the gear menu can bring it back (s.boZ). */
+const BOT=/[\u0f40-\u0fbc]/,BOH=/[\u3400-\u9fff]/,BOM=/^([^\u3400-\u9fff]*[\u0f00-\u0fff][^\u3400-\u9fff\u0f00-\u0fff]*?)(\s*[(（《「【\[]?\s*[\u3400-\u9fff][^\u0f00-\u0fff]*)$/;
+function boOnly(s){const a=s.lines||[];if(s.boZ||a.filter(l=>BOT.test(l.o||"")||BOT.test(l.r||"")).length<4||wsE(s))return 0;
+ const out=[];let n=0;
+ {const P=a.filter(l=>BOT.test(l.o||"")&&BOH.test(l.r||"")||BOH.test(l.o||"")&&!BOT.test(l.o)&&BOT.test(l.r||""));
+  P.forEach(l=>{const z=BOT.test(l.o)?l.r:l.o;if(z==l.o)l.o=l.r;delete l.r;delete l.x;out.push({t:l.t+.01,o:z});n++})}
+ {const M=a.filter(l=>!(Array.isArray(l.w)&&l.w.length)&&BOM.test(l.o||""));
+  if(M.length>=4&&M.length>=.4*a.filter(l=>BOT.test(l.o||"")).length)M.forEach(l=>{const m=l.o.match(BOM);l.o=m[1].trim();l.zt=m[2];for(const f of["r","x","e","tx","ai","kr","rg","xr"])delete l[f];n++})}
+ {const k=a.map(l=>BOT.test(l.o||"")?"T":BOH.test(l.o||"")?"C":(l.o||"").trim()?"o":""),ix=k.map((_,i)=>i).filter(i=>k[i]),runs=[];
+  ix.forEach((i,j)=>{if(k[i]!="C")return;const q=runs.at(-1);if(q&&q.e==j-1){q.i.push(i);q.e=j}else runs.push({i:[i],b:j,e:j})});
+  /* lone Chinese lines count as a translation when three or more alternate back to back; a refrain between Tibetan verses doesn't. Singer tags ("男：") go too. */
+  const by=q=>k[ix[q.b-1]]=="T"||k[ix[q.e+1]]=="T",one=runs.filter(q=>q.i.length==1&&by(q)),ch=new Set,T=k.filter(x=>x=="T").length;
+  for(let i=0;i<one.length;){let j=i;while(one[j+1]&&one[j+1].b-one[j].b==2)j++;if(j-i>=2)for(let q=i;q<=j;q++)ch.add(one[q]);i=j+1}
+  const all=n>=4||ch.size&&one.length>=.4*T,rm=new Set([...(all?runs.filter(q=>q.i.length<3&&by(q)):ch),...runs.filter(q=>q.i.length==1&&/^\S{1,8}\s*[:：]$/.test(a[q.i[0]].o.trim()))].flatMap(q=>q.i));
+  if(rm.size){rm.forEach(i=>out.push(a[i]));s.lines=a.filter((_,i)=>!rm.has(i));n+=rm.size}}
+ if(n)s.boR=[...(s.boR||[]),...out].filter(l=>l.t<9000);return n}
+function boBack(s){(s.lines||[]).forEach(l=>{if(l.zt){l.o+=l.zt;delete l.zt;for(const f of["r","x","e","tx","ai","kr"])delete l[f]}});s.lines=[...(s.lines||[]),...(s.boR||[])].sort((a,b)=>a.t-b.t);delete s.boR}
+const boHas=s=>!!(s&&(s.boZ||(s.boR||[]).length||(s.lines||[]).some(l=>l.zt)));
+function boTgl(){const s=song;if(!s)return;if(s.boZ){delete s.boZ;boOnly(s)}else{boBack(s);s.boZ=1}krFill(s);L=s.lines;cur=-1;render();if(!s._tmp)idb("put",s);enrich(s)}
 const normLoops=a=>(Array.isArray(a)?a:[]).map(l=>({name:l&&l.name,start:toSec(l&&l.start),end:toSec(l&&l.end)})).filter(l=>isFinite(l.start)&&isFinite(l.end)&&l.end>l.start);
 function parse(t){const m=new Map,JA=/[\u3040-\u30ff]/.test(t);for(const ln of t.split(/\r?\n/)){const r=[...ln.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)];if(!r.length)continue;const x=ln.replace(/\[[^\]]*\]/g,"").trim();if(!x||/^(作词|作曲|编曲|制作人|作詞|編曲|词|曲|歌手|专辑|Lyrics|Lyricist|Composer|Arranger|Producer|Written by|Music)\s*[:：]/i.test(x))continue;for(const q of r){const k=(+q[1]*60+ +q[2]).toFixed(2);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}}
  return[...m].map(([k,p])=>({t:+k,o:p[0],r:p[1],e:p[2]})).sort((a,b)=>a.t-b.t).map(l=>{if(!l.r&&!JA&&/[\u4e00-\u9fff]/.test(l.o)&&window.pinyinPro)try{l.r=pinyinPro.pinyin(l.o)}catch(e){}return l})}
@@ -2091,7 +2111,7 @@ let lvBusy=0;async function lvFill(a){if(lvBusy)return;const todo=a.filter(s=>s.
 let apSong=null;
 function apGo(s){if(apSong!==s||song!==s)return;apSong=null;play(0);if(isYT())setTimeout(()=>{if(song!==s||!yp)return;let st=-1;try{st=yp.getPlayerState()}catch(e){}if(playing&&st!=1&&st!=3){playing=0;off0=0;ui()}},2500)}
 async function openSong(s,quiet){if(SHL&&!quiet&&s.id!=SHL)shClean();{const a=s.artist;arFix(s);if(a!==s.artist&&!s._tmp)idb("put",s)}ens();try{quiet?(qLast=s):qSeen(s)}catch(e){}song=s;apSong=quiet?null:s;pgDrag=0;if(!quiet){trackSong(s);rcA("s:"+s.id);go("p");hint2()}
- {const bad=(s.lines||[]).some((x,i,a)=>!x||Array.isArray(x)||x.o==null||typeof x.t!="number"||(i&&a[i-1]&&x.t<a[i-1].t))||(s.loops||[]).some(x=>typeof x.start!="number"||typeof x.end!="number");s.lines=normLines(s.lines);s.loops=normLoops(s.loops);if(bad)idb("put",s)}
+ {const bad=(s.lines||[]).some((x,i,a)=>!x||Array.isArray(x)||x.o==null||typeof x.t!="number"||(i&&a[i-1]&&x.t<a[i-1].t))||(s.loops||[]).some(x=>typeof x.start!="number"||typeof x.end!="number");s.lines=normLines(s.lines);s.loops=normLoops(s.loops);if(bad)idb("put",s);if(boOnly(s)&&!s._tmp)idb("put",s)}
  {const PY=/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;if(lg(s)=="ja"&&s.lines.some(l=>l.r&&PY.test(l.r)&&/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.r))){s.lines.forEach(l=>{if(l.r&&(PY.test(l.r)&&/[\u3040-\u30ff\u4e00-\u9fff]/.test(l.r)||/[\u4e00-\u9fff]/.test(l.o)&&PY.test(l.r)&&/[ǎěǐǒǔàèìòùáéíú]/.test(l.r))){delete l.r;delete l.x}});if(!s._tmp)idb("put",s)}}
  krFill(s);L=s.lines;off=s.off||0;scApply(s);showOff();kill();playing=0;off0=0;A=B=null;loopOn=0;buf=null;peaks=[];if(!mxTake(s))ytStop();AU.pause();auOn=0;svbSync();
  {const pk=vpG()[vpKey(s)]||(!s.yt&&(FX.vp||{})[vpKey(s)]);if(pk&&!s.audio&&s.yt!=pk){s.yt=pk;s.ytAlt=[...new Set([pk,...(s.ytAlt||[])])]}fxOff(s)}
@@ -2123,6 +2143,7 @@ function lsProbe(s,k,force){const C=lsC(s);if(C[k]&&C[k].p&&!force)return C[k].p
  const pr=(k=="lp"?lpGet(C.qt||s.title,C.qa||s.artist,d):lrGet(s,C.qt,C.qa,d)).then(v=>{C[k]={st:v?(v.word?"word":"synced"):"none",v,p:pr};lsUI();return v});C[k]={st:"…",p:pr};lsUI();return pr}
 function lsUse(s,k,v){track("lyrics_source",{src:k,word_sync:v.word?1:0});const old=new Map((s.lines||[]).map(l=>[l.o,l]));
  s.lines=v.lines.map(l=>{const q=old.get(l.o);if(q)for(const f of["r","e","x","w","n","tx","ai","rg","xr","kr"])if(q[f]!=null&&l[f]==null)l[f]=q[f];return{...l}});
+ delete s.boR;if(s.boZ)delete s.boZ;boOnly(s);
  s.ls=k;s.lsn=k=="lp"?"LyricsPlus"+(v.src?" · "+v.src:""):"LRCLIB";s.lsw=!!v.word;if(v.id&&!s.lrclib)s.lrclib=v.id;
  if(s===song){L=s.lines;const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y;cur=-1;enrich(s)}idb("put",s);lsUI()}
 async function lsAuto(s){if(FILE||lsOwn(s)||s.lsLock||wsE(s))return;if(!s.ls&&s.lrclib)s.ls="lr";if(!(s.lines||[]).length){s._lf=1;if(s===song)render()}try{await lsAuto2(s)}finally{if(s._lf){delete s._lf;if(s===song&&!(s.lines||[]).length)render()}}}
@@ -2186,7 +2207,7 @@ function krRom(text,dash){return String(text).replace(/[가-힣]+/g,w=>{const S=
   out.push(ini+KR_V[x.v]+fin)}return out.join(dash?"-":"")})}
 /* Korean: optional dashes between syllables (han-beon-ui), as they are sung. ⚙ menu, Korean songs only. */
 const KRD=()=>ls_("leyu_krd")=="1";
-function krdUI(){const b=$("#ckd");if(!b)return;const g=song&&lg(song);b.hidden=g!="ko"&&g!="zh"&&g!="ja";const on=g=="zh"?ZPY():g=="ja"?JFG():KRD();b.innerHTML=`<span>${g=="zh"?"Pinyin":g=="ja"?"Furigana":"Split romanization by syllable"}</span><i class="tg"></i>`;b.setAttribute("role","switch");b.setAttribute("aria-checked",on);b.classList.toggle("on",on)}
+function krdUI(){const b=$("#ckd");if(!b)return;const g=song&&lg(song);b.hidden=g!="ko"&&g!="zh"&&g!="ja"&&!(g=="bo"&&boHas(song));const on=g=="bo"?!!(song&&song.boZ):g=="zh"?ZPY():g=="ja"?JFG():KRD();b.innerHTML=`<span>${g=="bo"?"Show Chinese lines":g=="zh"?"Pinyin":g=="ja"?"Furigana":"Split romanization by syllable"}</span><i class="tg"></i>`;b.setAttribute("role","switch");b.setAttribute("aria-checked",on);b.classList.toggle("on",on)}
 /* Japanese furigana: line the line's romaji up against the original (kana and Latin are anchors, each kanji run is a gap), then show each gap's reading in hiragana above the kanji. Lines that don't line up stay as they were. */
 const JFG=()=>ls_("leyu_jfg")=="1";
 const FGK=(()=>{const R={};const add=(row,cons)=>[...row].forEach((k,i)=>R[k]=cons+"aiueo"[i]);
@@ -3267,7 +3288,7 @@ let pgDrag=0;{const pg=$("#pg"),fr=e=>{const r=pg.getBoundingClientRect();return
  pg.onpointerup=e=>{if(!pgDrag)return;pgDrag=0;seek(fr(e)*dur())};pg.onpointercancel=pg.onlostpointercapture=()=>{pgDrag=0}}
 $("#bk").onclick=()=>has()&&seek(pos()-5);$("#fw").onclick=()=>has()&&seek(pos()+5);
 $("#spr").oninput=e=>spSet(e.target.value);$("#kyr").oninput=e=>keySet(e.target.value);$("#kym").onclick=()=>keySet(KEY-1);$("#kyp").onclick=()=>keySet(KEY+1);$("#kyz").onclick=()=>keySet(0);$("#chd").onclick=()=>{const on=!lkG().h[song.lrclib];lkTog("h",song,on);lkUI();wToast(on?"You won’t see this in For you":"Can show in For you again")};$("#cfv").onclick=()=>{const a=arMain(song.artist),g=lg(song),on=!favHas(g,a);favTog(g,a,on);lkUI();wToast(on?a+" is a favourite":a+" removed from favourites")};
-$("#ckd").onclick=()=>{if(song&&lg(song)=="zh")ls_("leyu_zpy",ZPY()?"":"1");else if(song&&lg(song)=="ja")ls_("leyu_jfg",JFG()?"":"1");else ls_("leyu_krd",KRD()?"":"1");krdUI();if(song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};$("#spz").onclick=()=>spSet(1);$("#tpx").onclick=()=>$("#tpp").classList.remove("o");$("#tpb").onclick=e=>{e.stopPropagation();$("#tpp").classList.toggle("o");keyUI();spUI()};addEventListener("pointerdown",e=>{if(!e.target.closest("#tpp,#tpb"))$("#tpp").classList.remove("o")});$("#spm").onclick=()=>spSet(rate-.05);$("#spp").onclick=()=>spSet(rate+.05);
+$("#ckd").onclick=()=>{if(song&&lg(song)=="bo"){boTgl();krdUI();return}if(song&&lg(song)=="zh")ls_("leyu_zpy",ZPY()?"":"1");else if(song&&lg(song)=="ja")ls_("leyu_jfg",JFG()?"":"1");else ls_("leyu_krd",KRD()?"":"1");krdUI();if(song){const y=$("#ly").scrollTop;render();$("#ly").scrollTop=y}};$("#spz").onclick=()=>spSet(1);$("#tpx").onclick=()=>$("#tpp").classList.remove("o");$("#tpb").onclick=e=>{e.stopPropagation();$("#tpp").classList.toggle("o");keyUI();spUI()};addEventListener("pointerdown",e=>{if(!e.target.closest("#tpp,#tpb"))$("#tpp").classList.remove("o")});$("#spm").onclick=()=>spSet(rate-.05);$("#spp").onclick=()=>spSet(rate+.05);
 
 /* phones: tuck the less-used top-bar controls into the ⋯ menu */
 /* Flow colours: "" = the original blue, "cover" = taken from the album cover, or any #hex. Each shade keeps the brightness of the blue one, so lyrics stay as readable. */
