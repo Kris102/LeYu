@@ -1217,7 +1217,7 @@ body.sync #ly .l{cursor:pointer}body.sync #ly .l:hover{outline:2px solid var(--a
 .plrw{height:60px;border-radius:10px;cursor:pointer;font-size:13px;color:var(--dim)}
 .plrw:hover{background:rgba(255,255,255,.07)}.plrw.act{background:rgba(243,182,207,.1)}.plrw.act b,.plrw.act .pln i{color:var(--ac)}
 .pln{position:relative;font-variant-numeric:tabular-nums}.pln svg{display:none;color:#fff}.plrw:hover .pln i{display:none}.plrw:hover .pln svg{display:inline}
-.plti{display:flex;align-items:center;gap:12px;min-width:0}.plti .cv{flex:none;width:42px;height:42px;border-radius:6px;background-size:cover;background-position:center;display:grid;place-items:center;font-weight:700;color:#fff}
+.plti{display:flex;align-items:center;gap:12px;min-width:0}.plti .cv{flex:none;width:42px;height:42px;border-radius:6px;background-size:cover;background-position:center;display:grid;place-items:center;font-weight:700;color:#fff;font-size:18px;line-height:1;overflow:hidden}
 .pltt{position:relative;display:flex;flex-direction:column;min-width:0}.pltt b{color:#fff;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pltt small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pltt .xlv{position:static;align-self:flex-start;margin-top:3px;transform:scale(.85);transform-origin:left}
 .plc3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2019,7 +2019,7 @@ function plPage(g,k,a,PL){const isP=k.startsWith("p:"),P=isP&&PL.find(p=>"p:"+p.
   if(!m.length){const x=document.createElement("div");x.className="sub plempty";x.textContent=plQ?"No matches in this playlist.":isP?"No songs yet. Tap ⋯ → Select songs, or inside a song use ⚙ → Add to playlist.":"No songs in this language yet.";body.append(x);return}
   m.forEach((s,i)=>{const r=document.createElement("div");r.className="plrw"+(song&&song.id==s.id?" act":"");
    r.innerHTML='<span class="pln"><i></i><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><span class="plti"><span class="cv"></span><span class="pltt"><b></b><small></small></span></span><span class="plc3"></span><span class="plc4"></span><span class="plc5"></span>';
-   r.querySelector("i").textContent=i+1;const cv=r.querySelector(".cv");if(s.cover)bgSet(cv,s.cover,120);else{cv.textContent=(s.title||"♪")[0];cv.style.background=`linear-gradient(135deg,hsl(${(s.id*37)%360} 60% 45%),#0b1f66)`}
+   r.querySelector("i").textContent=i+1;const cv=r.querySelector(".cv");if(s.cover)bgSet(cv,s.cover,120);else{cv.textContent=(s.title||"♪")[0];cv.style.background=`linear-gradient(135deg,hsl(${(s.id*37)%360} 60% 45%),#0b1f66)`;cvFind1(s,cv)}
    r.querySelector("b").textContent=s.title||"";r.querySelector("small").textContent=[lvTxt(s),s.artist].filter(Boolean).join(" · ");
    r.querySelector(".plc3").textContent=s.album||"";r.querySelector(".plc4").textContent=dt(s.at);r.querySelector(".plc5").textContent=s.dur?fmt(s.dur):"";
    r.onclick=()=>plPlay(m,i,nm(k));qHold(r,()=>qS(s));body.append(r)})}
@@ -3277,9 +3277,13 @@ setInterval(()=>{if(document.body.classList.contains("bgv"))adapt()},1500);
 const nrm=s=>String(s||"").toLowerCase().replace(/\(.*?\)|\[.*?\]|（.*?）/g,"").replace(/[\s\p{P}\p{S}]/gu,"");
 const ctry=t=>/[가-힯]/.test(t)?"KR":/[぀-ヿ]/.test(t)?"JP":/[一-鿿]/.test(t)?"TW":"US";
 const art=u=>u?u.replace(/\/\d+x\d+bb\./,"/600x600bb."):"";
+/* a library song without a cover: look for one, once per visit, one song at a time */
+const cvMiss=new Map;let cvMissQ=Promise.resolve();
+function cvFind1(s,el){const show=c=>{if(c&&el.isConnected){el.textContent="";el.style.background="";bgSet(el,c,120)}};if(!cvMiss.has(s.id))cvMiss.set(s.id,cvMissQ=cvMissQ.then(async()=>{const c=await itCover(s).catch(()=>"")||"";const n=c&&((await idb("all"))||[]).find(y=>y.id==s.id);/* the saved copy, and only if it is still there */if(n&&!n.cover){s.cover=n.cover=c;if(song&&song.id==s.id)song.cover=c;await idb("put",n)}await new Promise(r=>setTimeout(r,400));return c}));cvMiss.get(s.id).then(show)}
 async function itSearch(term,c){const r=await(await fetch("https://itunes.apple.com/search?entity=song&limit=50&country="+c+"&term="+encodeURIComponent(term))).json();return r.results||[]}
 const itMatch=(res,t,a)=>{const T=nrm(t),A=nrm(a);return res.find(x=>{const xt=nrm(x.trackName),xa=nrm(x.artistName);return xt&&(xt==T||xt.includes(T)||T.includes(xt))&&(!A||xa.includes(A)||A.includes(xa))})};
-async function itCover(s){const q=(s.artist+" "+s.title).trim();for(const c of [...new Set([ctry(s.title+s.artist),"US"])]){const m=itMatch(await itSearch(q,c),s.title,s.artist);if(m)return art(m.artworkUrl100)}return""}
+/* simplified and traditional count as the same name (许嵩 = 許嵩) */
+async function itCover(s){let S=t=>t||"";if(/[\u4e00-\u9fff]/.test(s.title+s.artist))try{await zcLoad();if(ZCM)S=t=>zcTx(String(t||""),"s")}catch(e){}const q=(s.artist+" "+s.title).trim();for(const c of [...new Set([ctry(s.title+s.artist),"US"])]){const m=itMatch((await itSearch(q,c)).map(x=>({trackName:S(x.trackName),artistName:S(x.artistName),artworkUrl100:x.artworkUrl100})),S(s.title),S(s.artist));if(m)return art(m.artworkUrl100)}return""}
 let dN=0;
 
 /* Paste a YouTube link in search: read the video title, then look for its lyrics */
