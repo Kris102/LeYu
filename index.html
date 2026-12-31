@@ -1724,6 +1724,16 @@ body.hb #home #sb{margin-bottom:var(--barh,70px)!important}
 .prvb{display:flex;justify-content:center;gap:8px;margin-top:10px}.prv.bad .prvb{display:none}#prx .prv:not([hidden])~.prm{justify-content:flex-start;padding-top:20px}
 #prx .prin{display:flex;gap:10px}#prx .prin input{flex:1;min-width:0;height:54px;padding:0 18px;border-radius:16px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;font:inherit;font-size:20px;outline:0}#prx .prin input:focus{border-color:var(--ac)}#prx .prin .b{height:54px;padding:0 22px;border-radius:16px}#prx .prsk{align-self:flex-start;border:0;background:none;color:rgba(255,255,255,.7);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:4px 0;cursor:pointer}
 #prx .prf .row{flex-wrap:wrap}#prx .prf .prgo{min-width:150px}#prx .prf .row .b:not(.prgo):not(.ic){height:44px}
+/* no rubber-band bounce: it dragged the top bar (which lives inside the scroller) down with the page */
+html,body,#hm{overscroll-behavior-y:none!important}
+/* readable sizes: pinyin, furigana and romanization never drop under 13px */
+#prx .prk{font-size:16px;color:rgba(255,255,255,.72)}#prx .prt{font-size:19px;color:rgba(255,255,255,.85)}
+#prx .prl{font-size:clamp(27px,5.4vw,36px)}#prx .prl rt{font-size:max(.44em,14px)}
+#prx .pra{font-size:23px;line-height:1.35;padding:14px 18px;min-height:64px}#prx .pra rt{font-size:14.5px;padding:0 .22em}#prx .pra:has(rt){padding-top:21px;padding-bottom:9px;line-height:1.5}#prx .pra small{font-size:16px}
+#prx .prw button{font-size:23px}#prx .prw rt{font-size:14.5px}#prx .prw button:has(rt){padding:20px 15px 8px;line-height:1.5}
+#prx .prf .prr{font-size:17px}#prx .prf .prr b{font-size:20px}#prx .prgo{font-size:18px}#prx .prf .row .b:not(.prgo){font-size:15px}
+@media(max-width:760px){#prx .pra{font-size:21px;padding-left:15px;padding-right:15px;min-height:58px}#prx .pra rt,#prx .prw rt{font-size:13.5px}#prx .prw button{font-size:21px}#prx .prt{font-size:17px}
+#prx .prv{width:min(230px,100%);margin-top:14px}#prx .prv:not([hidden])~.prm{padding-top:14px;gap:14px}#prx .prf{min-height:0;position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));z-index:2;background:#121018;padding:10px 0 calc(18px + env(safe-area-inset-bottom));margin-bottom:calc(-18px - env(safe-area-inset-bottom))}}
 /* AI teacher */
 #tch{position:fixed;inset:0;z-index:460;background:rgba(0,0,0,.5);display:flex;justify-content:flex-end;animation:onIn .2s ease}.tchb{width:min(440px,100%);height:100%;box-sizing:border-box;background:#121018;color:#fff;display:flex;flex-direction:column;border-left:1px solid rgba(255,255,255,.08)}
 .tchh{display:flex;align-items:center;gap:10px;padding:14px 16px;flex:none}.tchh b{font-size:17px}.tchh span{flex:1;font-size:13px;color:rgba(255,255,255,.6)}.tchm{flex:1;overflow-y:auto;padding:4px 20px 20px;display:flex;flex-direction:column;gap:8px}.tchl{font-size:25px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}.tcht{font-size:15px;color:rgba(255,255,255,.7);line-height:1.5}.tchk{margin-top:14px;font-size:13px;font-weight:600;color:var(--ac)}.tchp{font-size:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
