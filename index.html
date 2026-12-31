@@ -532,7 +532,7 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .onc{background:linear-gradient(160deg,#1d1f2b,#141416 60%);border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:26px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.6);color:#fff}
 .ondots{display:flex;gap:6px;margin-bottom:18px}.ondots i{height:4px;flex:1;border-radius:4px;background:rgba(255,255,255,.12);transition:background .3s}.ondots i.on{background:linear-gradient(90deg,#f3b6cf,#ffe0ec)}
 .onb h2{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}.onb>.sub{margin:0 0 18px;font-size:14px}
-.ong{display:grid;gap:10px}.onl{grid-template-columns:repeat(3,1fr)}.onk{display:flex;flex-wrap:wrap;gap:8px}
+.ong{display:grid;gap:10px}.onl{grid-template-columns:repeat(3,minmax(0,1fr))}.onl .ont b{white-space:nowrap;line-height:1.45}.onk{display:flex;flex-wrap:wrap;gap:8px}
 .ont{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:16px;border-radius:16px;border:1.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#fff;cursor:pointer;text-align:left;font:inherit;transition:border-color .15s,background .15s,transform .15s}
 .ont:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.25)}.ont.on{border-color:#f3b6cf;background:rgba(243,182,207,.16)}
 .ont b{font-size:17px}.onl .ont b{font-size:24px}.ont span{font-size:12.5px;opacity:.7}
@@ -546,7 +546,7 @@ body.adp.dk #skp{box-shadow:0 6px 30px rgba(0,0,0,.25)}
 .fye{background:rgba(255,255,255,.08);border:0;color:inherit;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;margin-right:6px}.fye:hover{background:rgba(255,255,255,.16)}
 .fyn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;border:0;border-radius:20px;padding:18px 20px;margin:4px 0 18px;cursor:pointer;color:#fff;font:inherit;background:linear-gradient(120deg,#d9789f,#7c3aed 60%,#db2777)}
 .fyn b{font-size:17px}.fyn span{font-size:13.5px;opacity:.85}
-@media(max-width:760px){.onc{padding:20px;border-radius:22px}.onl{grid-template-columns:1fr}.onl .ont{flex-direction:row;align-items:center;gap:12px}.onl .ont b{font-size:20px}.onb h2{font-size:21px}}
+@media(max-width:760px){.onc{padding:20px;border-radius:22px}.ong.onl{gap:8px}.onl .ont{padding:13px 10px;border-radius:14px}.onl .ont b{font-size:clamp(13.5px,4.1vw,17px)}.onb h2{font-size:21px}}
 #hm .top{transition:background .3s,backdrop-filter .3s,box-shadow .3s,border-color .3s}
 #hm:not(.gls) .top{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-bottom-color:transparent!important}
 #hm.gls .top{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 70%),rgba(10,10,12,.14)!important;backdrop-filter:blur(5px) saturate(180%) brightness(1.04)!important;-webkit-backdrop-filter:blur(5px) saturate(180%) brightness(1.04)!important;border-bottom:1px solid rgba(255,255,255,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 24px -16px rgba(0,0,0,.6)}
@@ -1577,14 +1577,24 @@ body.nol #ytw.bg #ytv{width:min(100vw,177.78vh);height:min(100vh,56.25vw)}
 #shp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:26;display:flex;align-items:center;gap:9px;height:54px;padding:0 26px 0 20px;border:0;border-radius:999px;background:var(--ac,#f3b6cf);color:#2a1420;font-size:16px;font-weight:700;line-height:1;font-family:inherit;cursor:pointer;box-shadow:0 12px 36px rgba(0,0,0,.45)}#shp[hidden]{display:none}
 
 /* first visit, daily practice, song progress, Surprise me */
-#xgo{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:14px 0 20px}#xgo[hidden]{display:none}
-#xgo .fyn{margin:0}#xgo .fyx{flex-direction:column;align-items:flex-start;gap:3px}#xgo .fyx>span{font-size:13px!important}
+#xgo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;margin:14px 0 22px}#xgo[hidden]{display:none}#xgo.one{grid-template-columns:minmax(0,1fr)}
+.xgc{display:flex;align-items:center;gap:20px;min-width:0;min-height:96px;padding:16px 20px 16px 24px;border-radius:24px;box-sizing:border-box;color:#fff;font:inherit;text-align:left;cursor:pointer;background:#0e0d12;border:1px solid rgba(255,255,255,.08);transition:background-color .2s}
+.xgc:hover{background-color:#17161d}
+.xgt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.xgt b{font-size:19px;font-weight:700;letter-spacing:-.01em}.xgt>span{font-size:14px;color:rgba(255,255,255,.68);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.xgb{flex:none;height:42px;padding:0 22px;border-radius:999px;display:grid;place-items:center;background:var(--ac);color:#2a1420;font-size:15px;font-weight:700}.xgb.dn{background:rgba(255,255,255,.13);color:#fff}
+.xgpl{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#111}
+.xgv{flex:none;display:flex;padding-left:2px}.xgv img{width:60px;height:60px;border-radius:12px;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,.4)}.xgv img+img{margin-left:-34px}.xgv img:nth-child(1){z-index:3}.xgv img:nth-child(2){z-index:2;scale:.88}.xgv img:nth-child(3){z-index:1;scale:.76}.xgv img{position:relative}.xgr{padding-left:18px}
+.wk7.wkb{gap:9px;margin:0;flex:none}.wkd{display:flex;flex-direction:column;align-items:center;gap:5px}.wkd small{font-size:11px;font-weight:600;color:rgba(255,255,255,.6)}.wkb i{width:24px!important;height:24px!important;display:grid;place-items:center;color:#2a1420}.wkb i svg{width:15px;height:15px}
+#qp .qpm{flex:none;border-top:1px solid rgba(255,255,255,.09);padding:4px 8px 8px}#qp .qpmb{width:100%;display:flex;align-items:center;gap:8px;padding:10px;border:0;border-radius:12px;background:none;color:#fff;font:inherit;font-size:14px;cursor:pointer;text-align:left}#qp .qpmb:hover{background:rgba(255,255,255,.06)}#qp .qpmb small{flex:1;min-width:0;font-size:12.5px;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#qp .qpmb svg{transition:transform .2s}#qp .qpmb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.lpmo{margin-top:14px;border-top:1px solid rgba(255,255,255,.09);padding-top:4px}.lpmo summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:10px 0;font-size:14px;font-weight:700}.lpmo summary::-webkit-details-marker{display:none}.lpmo summary small{flex:1;font-size:12.5px;font-weight:400;color:rgba(255,255,255,.55)}.lpmo summary::after{content:"";width:8px;height:8px;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.lpmo[open] summary::after{transform:rotate(225deg)}
+.prpy.on .tg{background:var(--ac)}.prpy.on .tg::after{transform:translateX(16px);background:#2a1420}.prpy{display:inline-flex;align-items:center;gap:9px;flex:none}.prpy.on{background:rgba(255,255,255,.12)!important;color:#fff!important}
+#prx rt{font-size:.42em;font-weight:500;color:#fff;letter-spacing:0;line-height:1.3;padding:0 .18em}#prx .prw rt{font-size:.62em}#prx .prl:has(rt){line-height:1.9}#prx .prl u{line-height:1.25}#prx .prw{align-items:center}#prx .prw button:has(rt){padding:17px 14px 7px;line-height:1.25}#wdv .wdrh .b{white-space:nowrap}@media(max-width:760px){#wdv .wdrh{gap:7px}#wdv .wdrh .b{padding:8px 11px}.prpy{gap:7px}}#prx .pra small{display:block;margin-top:2px;font-size:13.5px;color:rgba(255,255,255,.75)}
 .wk7{display:flex;gap:6px;margin-top:3px}.wk7 i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.16)}.wk7 i.on{background:var(--ac)}.wk7 i.td:not(.on){background:none;box-shadow:inset 0 0 0 1.5px var(--ac)}
 .xpg{position:absolute;left:0;right:0;bottom:0;height:4px;display:flex;background:rgba(0,0,0,.55)}.xpg i{background:#86efac}.xpg i+i{background:var(--ac)}
 #sgpr{padding:2px 18px 14px}#sgpr:empty{display:none}#sgpr .spt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14.5px;color:rgba(255,255,255,.8)}#sgpr .spt b{color:#fff}#sgpr .spb{display:flex;height:8px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.12);margin:0 0 10px}#sgpr .spb i{background:#86efac;transition:width .4s}#sgpr .spb i+i{background:var(--ac)}#sgpr .b{margin-left:auto}
 #qp .qsm{margin:4px 12px 14px}
 .wsg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px}.wsg button{border:0;background:none;color:#fff;font:inherit;text-align:left;padding:0;cursor:pointer;min-width:0}.wsg i{display:block;aspect-ratio:1;border-radius:14px;background:#26242f center/cover;margin-bottom:7px;transition:transform .15s}.wsg button:hover i{transform:translateY(-2px)}.wsg button.ld i{opacity:.45}.wsg b,.wsg span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}.wsg span{font-size:12px;color:rgba(255,255,255,.6)}
-.wlt{display:block;margin-top:14px;border:0;background:none;color:rgba(255,255,255,.65);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
+
 #cch{position:fixed;left:50%;bottom:calc(var(--barh,70px) + 18px);transform:translateX(-50%);z-index:82;width:max-content;max-width:min(460px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px 12px 12px 18px;border-radius:18px;background:rgba(24,22,34,.96);border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(0,0,0,.45);color:#fff;font-size:15px;line-height:1.35}
 #cch b{display:block}#cch span{color:rgba(255,255,255,.7);font-size:13.5px}#cch button{flex:none}
 body:has(#ytw.tapme) #cch,#player:not(.show)~#cch{display:none}
@@ -1602,7 +1612,8 @@ body.cch2 #pop .psv:not(.pcp){outline:2.5px solid var(--ac);outline-offset:2px}
 #prx .prf{flex:none;min-height:128px;display:flex;flex-direction:column;gap:12px;justify-content:flex-end}#prx .prf .prr{font-size:15px;color:rgba(255,255,255,.8);line-height:1.45}#prx .prf .prr b{color:#fff;font-size:17px}#prx .prf .row{display:flex;gap:10px;align-items:center}#prx .prgo{flex:1;height:52px;font-size:16px;justify-content:center}
 #prx h2{margin:0;font-size:28px}#prx .pre{display:flex;flex-direction:column;gap:8px}#prx .pre>div{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;border-radius:14px;background:rgba(255,255,255,.05)}#prx .pre p{flex:1;min-width:0;margin:0;font-size:14px;color:rgba(255,255,255,.7)}#prx .pre p b{color:#fff;font-size:18px;margin-right:8px}#prx .pre .b{font-size:13px;padding:7px 12px}
 #prx .wk7 i{width:14px;height:14px}
-@media(max-width:760px){#cch{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 66px);width:calc(100vw - 24px);justify-content:space-between}#prx .prm{justify-content:flex-start;padding-top:28px}#xgo{gap:10px}}
+@media(max-width:760px){#cch{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 66px);width:calc(100vw - 24px);justify-content:space-between}#prx .prm{justify-content:flex-start;padding-top:28px}#xgo{gap:10px;grid-template-columns:minmax(0,1fr)}.xgc{min-height:0;padding:16px;gap:14px;border-radius:22px}.xgp{flex-wrap:wrap}.xgp .xgt{flex:1 1 0}.xgp .xgb{order:1}.xgp .wkb{order:2;width:100%;justify-content:space-between}.xgt b{font-size:17px}.xgt>span{font-size:13.5px}.xgv img{width:52px;height:52px}}
+@media(min-width:761px) and (max-width:1180px){#xgo{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#ly .w.cw{animation:none}}
 @media(max-width:760px){#player>#skp{position:fixed!important;left:14px!important;right:auto!important;top:auto!important;bottom:calc(var(--barh,70px) + 14px)!important;transform:none!important;z-index:32;margin:0!important;padding:3px 4px 3px 8px;border-radius:999px;background:rgba(20,18,30,.9)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)!important;font-size:14px}#player:has(>#skp[style*="flex"]) #sgb{display:none}}
 /* controls slip away while a song plays and nothing is being touched */
@@ -1675,7 +1686,7 @@ body.imm:not(.imme) #gpb{top:16px}
  </div>
  <div id="pgw"><span class="t" id="tm0">0:00</span><div id="pg"><div id="pgl"></div><div id="pgf"></div></div><span class="t" id="tm1">0:00</span></div></div>
  <div id="br"><button class="ib2" id="tpb" title="Transpose &amp; speed" aria-label="Transpose and speed"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><small id="tpbv"></small></button><button class="ib2" id="mu" title="Mute"></button><input type="range" id="vol" min="0" max="1" step=".01" value="1">
-  <button class="ib2 pmb2" id="pmt" title="Show / hide the phrase blocks and A–B loop buttons" aria-label="Phrase blocks"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="9" width="5" height="6" rx="1.2"/><rect x="9.5" y="7" width="6" height="10" rx="1.2"/><rect x="17.5" y="10" width="4" height="4" rx="1"/></svg></button><button class="ib2" id="qb" title="Up next" aria-label="Up next"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M17 15v6l4-3z" fill="currentColor"/></svg></button><button class="ib2" id="lcb" title="Practice tools: speed, pack loops, snap, BPM" aria-label="Practice tools"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+  <button class="ib2 pmb2" id="pmt" title="Show / hide the phrase blocks and A–B loop buttons" aria-label="Phrase blocks"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="9" width="5" height="6" rx="1.2"/><rect x="9.5" y="7" width="6" height="10" rx="1.2"/><rect x="17.5" y="10" width="4" height="4" rx="1"/></svg></button><button class="ib2" id="qb" title="Up next" aria-label="Up next"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h11M4 12h11M4 18h7"/><path d="M17 15v6l4-3z" fill="currentColor"/></svg></button><button class="ib2" id="lcb" title="Practice tools" aria-label="Practice tools"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
   <button class="ib2" id="ext" title="Open / close the lyrics player" aria-label="Toggle player"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button></div>
 </div></div>
 <div id="imx" role="group" aria-label="Full screen controls"><button id="imv" title="Hide or show the lyrics (V)">Hide lyrics</button><button id="imf"></button><button id="ims" title="Show the controls again (Esc)">Show controls</button></div><div id="pop" class="g"></div><div id="ytw"><div id="ytv"><div id="ytp"></div></div><div id="ytn"><b>No video for this song yet</b><span class="sub">LeYu couldn’t find one automatically. Paste its YouTube link, or add a YouTube key in Discover for more reliable matching.</span><div class="row"><button class="b on" id="ytl">Paste link</button><a class="b" id="yts" target="_blank" rel="noopener">Search YouTube ↗</a></div></div><button class="b" id="ytm" title="Shrink video">⤡</button><button class="b" id="ytc" title="Wrong video? Choose another" aria-label="Choose another video"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"/><path d="M3 11V9a2 2 0 0 1 2-2h16"/><path d="M7 21l-4-4 4-4"/><path d="M21 13v2a2 2 0 0 1-2 2H3"/></svg></button></div>
@@ -1687,8 +1698,8 @@ body.imm:not(.imme) #gpb{top:16px}
 <div id="lpn" class="g"><div class="hd" style="margin:0 0 6px"><h3 style="margin:0">Practice tools</h3><button class="b" id="lpx">✕</button></div>
 <div class="hd">A–B loop buttons and waveform in the player bar</div><div class="seg2" id="pmg"><button data-v="0">Hidden</button><button data-v="1">Shown</button></div>
 <div class="hd">A–B loop <span class="pill" id="ab"></span></div><div class="row"><button class="b" id="lt2">Loop on/off</button><button class="b" id="cl2">Clear A–B</button><select class="b" id="pl"><option value="">Pack loops</option></select></div>
-<div class="hd">Snap markers to</div><div class="seg2" id="sg"><button data-s="0" class="on">Off</button><button data-s="1">Beat</button><button data-s=".5">1/2</button><button data-s="4">Bar</button><button data-s="16">4 bars</button></div><select id="sn" hidden><option value="0" selected></option><option value=".5"></option><option value="1"></option><option value="4"></option><option value="16"></option></select>
-<div class="hd">Tempo</div><div class="row">BPM <input class="b" id="bpm" type="number" step=".1"><button class="b" id="db" title="Mark current position as bar 1">Set downbeat</button></div>
+<details class="lpmo"><summary>More <small>BPM and snapping</small></summary><div class="hd">Snap markers to</div><div class="seg2" id="sg"><button data-s="0" class="on">Off</button><button data-s="1">Beat</button><button data-s=".5">1/2</button><button data-s="4">Bar</button><button data-s="16">4 bars</button></div><select id="sn" hidden><option value="0" selected></option><option value=".5"></option><option value="1"></option><option value="4"></option><option value="16"></option></select>
+<div class="hd">Tempo</div><div class="row">BPM <input class="b" id="bpm" type="number" step=".1"><button class="b" id="db" title="Mark current position as bar 1">Set downbeat</button></div></details>
 <div class="sub keys" style="margin-top:12px;font-size:12px">Keys: Space play · ←/→ 5 s · − / = speed · [ and ] set A/B · L loop · Esc clear</div></div>
 <div id="ipd" role="dialog" aria-modal="true" aria-labelledby="iph"><div class="g box ipbx"><div class="row"><h3 id="iph" style="margin-right:auto">Import a playlist</h3><button class="b" id="ipx" aria-label="Close">✕</button></div>
 <p class="sub">Paste a Spotify or YouTube playlist link. Or paste a list of songs, one per line, like “IU - Blueming”. Songs with synced lyrics go into your library as a new playlist.</p>
@@ -2922,7 +2933,7 @@ function wdCard(){const V=$("#wdv");V.innerHTML="";V.className="rv";const o=wdO(
  const fl=wdAll().filter(x=>WD.lg=="all"||wdLg(x)==WD.lg),cn=wdCount(fl,o);
  const hd=mkE("div","wdrh"),bk=mkE("button","b","← Words");bk.onclick=wdQuit;hd.append(bk,mkE("span","sp"));
  const c3=mkE("span","wdc big");c3.innerHTML='<i class="cn" title="New">'+cn.n+'</i><i class="cl" title="Learning">'+cn.l+'</i><i class="cr" title="To review">'+cn.r+"</i>";hd.append(c3);
- const ub=mkE("button","b","Undo");ub.disabled=!WD.hist.length;ub.title="Undo last answer (Z)";ub.onclick=wdUndo;hd.append(ub);V.append(hd);
+ const ub=mkE("button","b","Undo");ub.disabled=!WD.hist.length;ub.title="Undo last answer (Z)";ub.onclick=wdUndo;hd.append(ub);V.append(hd);let pyb=null;
  const p=WD.cur&&WD.shown?WD.cur:wdPick();WD.cur=p;
  if(!p){WD.shown=0;const e=mkE("div","wde");const nx=fl.flatMap(x=>wdCards([x],o).map(({k})=>x.c[k])).filter(c=>c.st!=0).map(c=>c.due).filter(d=>d>Date.now()).sort((a,b)=>a-b)[0];
   e.innerHTML="<b>Congratulations! You’ve finished for now.</b>";e.append(mkE("span","",nx?"Next card is due in "+fmtI(nx-Date.now())+".":"Save more words from the lyrics to keep going."));
@@ -2931,7 +2942,8 @@ function wdCard(){const V=$("#wdv");V.innerHTML="";V.className="rv";const o=wdO(
  const {x:x0,k}=p,c=x0.c[k],rev=k=="r",CX=wbCtx(x0),ci=CX.length>1?(x0.seen||0)%CX.length:0,x=CX.length>1?{...x0,...CX[ci]}:x0;
  const card=mkE("div","fc2"+(rev?" rv2":""));const ty=mkE("div","fcty",(rev?"Meaning → word":"Word → meaning")+" · "+wdStatus(c)[0]);card.append(ty);
  const front=mkE("div","fcf");
- if(!rev){front.append(mkE("div","fcw",x.w),zAltEl(x.w,x.lang));if(x.line){const l=mkE("div","fcl");wbMark(l,x.line,x.w);front.append(l)}}
+ if(!rev&&PRN[x.lang]){pyb=prTgl(x.lang,wdCard);hd.insertBefore(pyb,ub)}
+ if(!rev){front.append(mkE("div","fcw",x.w));if(prP()&&PRN[x.lang]&&!WD.shown){const e=mkE("div","fcr"),h=cxRd(x,x.w,x.lang);front.append(e);if(h)e.textContent=h;else prWR(x.lang,x.w,x.rd).then(v=>e.textContent=v)}front.append(zAltEl(x.w,x.lang));if(x.line){const l=mkE("div","fcl");wbMark(l,x.line,x.w);front.append(l)}}
  else{front.append(mkE("div","fcq",x.gl||"(no meaning saved)"));if(x.line){const l=mkE("div","fcl");const i=x.line.indexOf(x.w);if(i>=0){l.append(x.line.slice(0,i));const m=mkE("mark","","＿".repeat(Math.min(6,[...x.w].length)));l.append(m,x.line.slice(i+x.w.length))}else l.textContent=x.line;front.append(l)}}
  card.append(front);
  const back=mkE("div","fca2");back.hidden=!WD.shown;
@@ -3018,7 +3030,7 @@ function qDraw(){const P=$("#qp"),qb=$("#qb");if(qb){qb.classList.toggle("on",!!
  const L=P.querySelector(".qpl"),st=L.scrollTop;L.innerHTML="";const row=(x,sub,on,cls)=>{const r=document.createElement("div");r.className="qpi"+(cls?" "+cls:"");r.innerHTML='<i></i><span><b></b><small></small></span>';const im=r.querySelector("i");if(x.cover)im.style.backgroundImage=`url("${cvU(x.cover,100)}")`;r.querySelector("b").textContent=x.title||"Untitled";r.querySelector("small").textContent=sub||x.artist||"";if(on)r.querySelector("span").onclick=on;return r};
  const sec=(t,btn)=>{const h=document.createElement("div");h.className="qph";h.append(t);if(btn)h.append(btn);L.append(h)};
  if(song){sec("Now playing");L.append(row({title:song.title,artist:song.artist,cover:song.cover},null,null,"qnow"))}
- try{L.append(mxUI())}catch(e){}
+ {const F=P.querySelector(".qpm"),op=ls_("leyu_mxm")=="1";F.innerHTML="";const b=mkE("button","qpmb");b.innerHTML='<b>More</b><small></small><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>';b.querySelector("small").textContent=MIX&&MIX.on?"Mixing into "+MIX.x.title:"DJ mixing";b.setAttribute("aria-expanded",op);b.onclick=()=>{ls_("leyu_mxm",op?"0":"1");qDraw()};F.append(b);if(op)try{F.append(mxUI())}catch(e){}}
  if(Q.length){const c=document.createElement("button");c.className="qpc";c.textContent="Clear";c.onclick=()=>{Q=[];qSave();qDraw()};sec("Your queue · "+Q.length,c);
   Q.forEach((x,i)=>{const r=row(x,null,()=>{Q.splice(i,1);qFlag(1);qSave();qPlay(x);qDraw()},"qq");
    const d=document.createElement("button");d.className="qpd";d.setAttribute("aria-label","Remove");d.textContent="✕";d.onclick=()=>{Q.splice(i,1);qSave();qDraw()};
@@ -3033,7 +3045,7 @@ function qDraw(){const P=$("#qp"),qb=$("#qb");if(qb){qb.classList.toggle("on",!!
  if(!Q.length&&!(apOn()&&rest.length)){const e=document.createElement("p");e.className="qpe";e.textContent=apOn()?"Nothing up next. Long-press or right-click any song, or tap its +, to add it here. Playing a song from a list plays the rest of that list after it.":"Autoplay is off. Songs stop at the end unless you queue something.";L.append(e);const b=document.createElement("button");b.className="b on qsm";b.textContent="Surprise me";b.onclick=()=>smStart();L.append(b)}
  if(H.length){sec("Played before");H.slice(-5).reverse().forEach(x=>L.append(row(x,null,()=>{qFlag("h");qPlay(x)},"qold")))}
  L.scrollTop=st;P.querySelector(".qpa input").checked=apOn()}
-function qPanel(){let P=$("#qp");if(!P){P=document.createElement("div");P.id="qp";P.innerHTML='<div class="qpt"><b>Up next</b><label class="qpa"><span>Autoplay</span><input type="checkbox"><i></i></label><button class="vpx" aria-label="Close">✕</button></div><div class="qpl"></div>';document.body.append(P);
+function qPanel(){let P=$("#qp");if(!P){P=document.createElement("div");P.id="qp";P.innerHTML='<div class="qpt"><b>Up next</b><label class="qpa"><span>Autoplay</span><input type="checkbox"><i></i></label><button class="vpx" aria-label="Close">✕</button></div><div class="qpl"></div><div class="qpm"></div>';document.body.append(P);
   P.querySelector(".vpx").onclick=()=>P.style.display="none";P.querySelector(".qpa input").onchange=e=>{ls_("leyu_ap",e.target.checked?"1":"0");qDraw()};
   addEventListener("pointerdown",e=>{if(P.style.display=="flex"&&!e.target.closest("#qp,#qb,#qmn"))P.style.display="none"},true)}
  P.style.display=P.style.display=="flex"?"none":"flex";qDraw()}
@@ -3794,7 +3806,7 @@ addEventListener("pointerdown",e=>{const m=$("#lsm");if(m&&e.target.closest&&!e.
    Songs → users/{uid}/songs/{id} as JSON (audio files stay on each device, small covers go along);
    playlists, recent searches and view settings → users/{uid}/meta/prefs. Newest change wins. ===== */
 const FBC={apiKey:"AIzaSyCP5Su1rSJ6aUpIuSW776W34YGEoLmjDI8",authDomain:"leyu-ff702.firebaseapp.com",projectId:"leyu-ff702",storageBucket:"leyu-ff702.firebasestorage.app",messagingSenderId:"352853395098",appId:"1:352853395098:web:7c06467bf9d077b4390123",measurementId:"G-EK5XWSYPNV"}; /* Firebase web config (public by design; access is limited by the Firestore rules) */
-const FBV="12.0.0",SYK=["leyu_pl","leyu_rs","leyu_rc","leyu_vf","leyu_xl","leyu_bg","leyu_onb","leyu_tst","leyu_sc","leyu_fs","leyu_ws","leyu_est","leyu_vp","leyu_wb","leyu_wbo","leyu_pm","leyu_lvf","leyu_xh","leyu_xhoff","leyu_xhon","leyu_name","leyu_tl","leyu_h1","leyu_h2","leyu_krd","leyu_zpy","leyu_zsc","leyu_jfg","leyu_wbx","leyu_led","leyu_fyl","leyu_fyo","leyu_lk","leyu_thm","leyu_mfx","leyu_flc","leyu_pr"];
+const FBV="12.0.0",SYK=["leyu_pl","leyu_rs","leyu_rc","leyu_vf","leyu_xl","leyu_bg","leyu_onb","leyu_tst","leyu_sc","leyu_fs","leyu_ws","leyu_est","leyu_vp","leyu_wb","leyu_wbo","leyu_pm","leyu_lvf","leyu_xh","leyu_xhoff","leyu_xhon","leyu_name","leyu_tl","leyu_h1","leyu_h2","leyu_krd","leyu_zpy","leyu_zsc","leyu_jfg","leyu_wbx","leyu_led","leyu_fyl","leyu_fyo","leyu_lk","leyu_thm","leyu_mfx","leyu_flc","leyu_pr","leyu_prp"];
 let FB=null,fbQ=new Map,fbT=0,fbPull=0,fbSeen=0,fbLast=0,fbBusy=0,fbErr="",fbOff=[];
 async function fbInit(){if(FB||!FBC||FILE)return FB;const u=m=>import("https://www.gstatic.com/firebasejs/"+FBV+"/firebase-"+m+".js");
  const[A,Au,F]=await Promise.all([u("app"),u("auth"),u("firestore")]);const app=A.initializeApp(FBC);
@@ -4252,22 +4264,21 @@ async function wTheme(){const p=$("#player");p.querySelectorAll(".pwfx").forEach
 
 /* ===== First visit: pick a language, how much you know, then a song. Shown once to someone who has never opened a song; "Show me around" in the account menu brings it back. ===== */
 let CCH=null;
-function wlShow(){if($("#onb"))return;const d=mkE("div");d.id="onb";let st=0,lang="",lv="";
+function wlShow(){if($("#onb"))return;const d=mkE("div");d.id="onb";let st=0,lang="",lv="";const p0=onbG()||{},x0=ls_("leyu_xhon")||"";
  d.innerHTML='<div class="onc" role="dialog" aria-modal="true" aria-label="Welcome to LeYu"><div class="ondots"><i></i><i></i><i></i></div><div class="onb"></div><div class="onf"><button class="onsk">Skip</button><span class="sp"></span><button class="b onbk">Back</button></div></div>';
  document.body.append(d);const B=d.querySelector(".onb"),bk=d.querySelector(".onbk"),close=()=>{ls_("leyu_h1","1");d.classList.add("out");setTimeout(()=>d.remove(),250)};
  const tile=(t,x,on)=>{const b=mkE("button","ont");b.append(mkE("b","",t),mkE("span","",x));b.onclick=on;return b};
  const draw=async()=>{d.querySelectorAll(".ondots i").forEach((x,i)=>x.classList.toggle("on",i<=st));bk.style.visibility=st?"visible":"hidden";B.innerHTML="";const g=mkE("div","ong"),hd=(a,b)=>B.append(mkE("h2","",a),mkE("p","sub",b),g);
-  if(!st){hd("Learn a language with songs you love","Which one are you learning?");g.classList.add("onl");OL.forEach(([k,n,e])=>g.append(tile(n,e,()=>{lang=k;st=1;draw()})));
-   const o=mkE("button","wlt","Another language");o.onclick=()=>{close();setTimeout(()=>{const a=$("#xl .xadd");if(a)a.click()},300)};B.append(o)}
+  if(!st){hd("Learn a language with songs you love","Which one are you learning?");g.classList.add("onl");OLA.forEach(([k,n,e])=>g.append(tile(n,e,()=>{lang=k;if(XHL[k]){lv="";st=2;save()}else st=1;draw()})))}
   else if(st==1){hd("How much "+OL.find(x=>x[0]==lang)[2]+" do you know?","So the first songs suit you.");OLV.forEach(([k,t,x])=>g.append(tile(t,x,()=>{lv=k;st=2;save();draw()})))}
-  else{hd("Pick a song to start","You can search for any other song later.");g.className="wsg";const D=(await xLoad())[lang]||{},want={new:1,some:1,mid:2,adv:3}[lv],seen=new Set,L=[...(D.classics||[]),...(D.trending||[]),...(D.pop||[])].filter(x=>x.lrclib&&x.cover);
+  else{hd("Pick a song to start","You can search for any other song later.");g.className="wsg";const D=(await xLoad())[lang]||{},want={new:1,some:1,mid:2,adv:3}[lv],seen=new Set,L=[...(D.classics||[]),...(D.trending||[]),...(D.pop||[])].filter(x=>x.lrclib&&x.cover);if(lang=="bo")L.unshift(...((D.nm||[])[0]||{items:[]}).items.filter(x=>x.nm&&x.cover));
    const pick=[];[x=>x.lv==want,x=>x.lv,x=>1].forEach(f=>L.filter(f).forEach(x=>{const k=nrm(arMain(x.artist));if(pick.length<6&&!seen.has(k)){seen.add(k);pick.push(x)}}));
    if(!pick.length){g.className="";g.append(mkE("p","sub","Songs couldn’t load. Close this and search for one you know."));return}
-   pick.forEach(x=>{const b=mkE("button"),i=mkE("i");i.style.backgroundImage=`url("${cvU(x.cover,300)}")`;b.append(i,mkE("b","",ctl(x.title)),mkE("span","",x.artist));b.onclick=async()=>{if(d.querySelector(".ld"))return;localStorage.removeItem("leyu_h2");await xOpen(x,b);if(song&&song.lrclib==x.lrclib)close()};g.append(b)})}};
- const save=()=>{const p=onbG()||{},o={langs:[lang,...(p.langs||[]).filter(l=>l!=lang)],lv:{...(p.lv||{}),[lang]:lv},level:lv,likes:p.likes||[],t:Date.now()};ls_("leyu_onb",JSON.stringify(o));ls_("leyu_xl",lang);xl=lang;
-  if(!ls_(SGK)){const z=sgO();z[lang]=(lang=="zh"?{new:1,some:2,mid:4,adv:6}:{new:1,some:1,mid:2,adv:3})[lv];ls_(SGK,JSON.stringify(z))}
+   pick.forEach(x=>{const b=mkE("button"),i=mkE("i");i.style.backgroundImage=`url("${cvU(x.cover,300)}")`;b.append(i,mkE("b","",ctl(x.title)),mkE("span","",x.artist));b.onclick=async()=>{if(d.querySelector(".ld"))return;localStorage.removeItem("leyu_h2");if(x.nm){await neOpen(x,b);if(song&&song.nm==x.nm)close();return}await xOpen(x,b);if(song&&song.lrclib==x.lrclib)close()};g.append(b)})}};
+ const save=()=>{const p=p0;ls_("leyu_xhon",x0);/* going back and choosing another language doesn’t keep the first one */const o={langs:[lang,...(p.langs||[]).filter(l=>l!=lang)],lv:lv?{...(p.lv||{}),[lang]:lv}:{...(p.lv||{})},level:lv,likes:p.likes||[],t:Date.now()};ls_("leyu_onb",JSON.stringify(o));ls_("leyu_xl",lang);xl=lang;xhAdd([lang]);sbnSync();
+  if(lv&&!ls_(SGK)){const z=sgO();z[lang]=(lang=="zh"?{new:1,some:2,mid:4,adv:6}:{new:1,some:1,mid:2,adv:3})[lv];ls_(SGK,JSON.stringify(z))}
   track("onboarding",{main:lang,langs:lang,level:lang+":"+lv,likes:""});if(fbU&&FB)FB.F.setDoc(fbRef(),{onb:o,target:lang},{merge:true}).catch(()=>{});xRender()};
- bk.onclick=()=>{if(st){st--;draw()}};d.querySelector(".onsk").onclick=close;draw()}
+ bk.onclick=()=>{if(st){st=XHL[lang]?0:st-1;draw()}};d.querySelector(".onsk").onclick=close;draw()}
 const WLC=!FILE&&!ls_("leyu_h1")&&!ls_("leyu_h2")&&!jG("leyu_onb")&&!(stG().plays)&&!/[?&]t=/.test(location.search);
 if(WLC)setTimeout(()=>{if(!$("#player").classList.contains("show")&&!fbU&&!song&&!ls_("leyu_h1"))wlShow()},500);
 /* The first song: tap a word, save it. Watches what happens instead of blocking anything. */
@@ -4301,7 +4312,7 @@ function spBar(D){const H=D.querySelector("#sgpr"),v=SPV;if(!H)return;H.innerHTM
 let PRX=null;
 const prG=()=>{const o=jG("leyu_pr");return o&&o.d?o:{d:{}}};
 const prK=t=>{const d=new Date(t-4*36e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
-function wk7(){const e=mkE("div","wk7"),P=prG().d;let n=0;for(let i=6;i>=0;i--){const x=mkE("i"),on=!!P[prK(Date.now()-i*DAY)];if(on)n++;x.classList.toggle("on",on);x.classList.toggle("td",!i);e.append(x)}e.title="Practised "+n+" of the last 7 days";e.setAttribute("role","img");e.setAttribute("aria-label",e.title);return e}
+function wk7(big){const e=mkE(big?"span":"div",big?"wk7 wkb":"wk7"),P=prG().d;let n=0;for(let i=6;i>=0;i--){const x=mkE("i"),on=!!P[prK(Date.now()-i*DAY)];if(on)n++;x.classList.toggle("on",on);x.classList.toggle("td",!i);if(big){const c=mkE("span","wkd");if(on)x.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12.5l4 4 8-9"/></svg>';c.append(x,mkE("small","","SMTWTFS"[new Date(Date.now()-4*36e5-i*DAY).getDay()]));e.append(c)}else e.append(x)}e.title="Practised "+n+" of the last 7 days";e.setAttribute("role","img");e.setAttribute("aria-label",e.title);return e}
 const prTx=t=>ZSC()&&ZCM?zcTx(t,ZSC()):t,shf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* songs to draw from: the last one opened, saved ones (newest used first), then ones you listened to */
 async function prSongs(g,net){const out=[],has=x=>out.some(y=>x.lrclib&&y.lrclib==x.lrclib||y.id==x.id),add=x=>{if(x&&(x.lines||[]).length>4&&lg(x)==g&&!has(x))out.push(x)};
@@ -4328,12 +4339,32 @@ async function prBuild(one){const g=one?lg(one):xl,now=Date.now(),sv=wdAll().fil
  /* one or two lines to put back in order */
  const T=[];S.forEach(s=>s.lines.forEach((l,i)=>{if(!l.o||LVCR.test(l.o)||T.some(t=>t.l.o==l.o))return;const o=prTx(l.o).trim(),t=(g=="ko"?o.split(/\s+/):words(o).filter(x=>x.trim()));if(!new RegExp(LVU[g]||"\\p{L}","u").test(o)||t.length<3||t.length>7||new Set(t).size<3||/[a-z]/i.test(o))return;T.push({l,t,s})}));
  shf(T).slice(0,Qs.length<6?2:1).forEach(x=>Qs.push({k:"order",t:x.t,q:{line:x.t.join(g=="ko"?" ":""),le:trOf(x.l),lr:x.l.r||"",s:x.s}}));
- return{g,Qs,S}}
+ return{g,Qs,S,rd:new Map([...D,...Pk].map(q=>[q.w,q.rd||""]))}}
+/* Readings in quizzes: pinyin, furigana or romanization above the words. Off until you switch it on (leyu_prp, synced). The missing word's reading is never shown before you answer. */
+const PRN={zh:"Pinyin",ja:"Furigana",ko:"Romanization",ne:"Romanization",hi:"Romanization",bo:"Romanization"},prP=()=>ls_("leyu_prp")=="1";
+const prRom={ko:t=>krRom(t),ne:t=>neRom(t).toLowerCase(),hi:t=>neRom(t).toLowerCase(),bo:t=>boRom(t).toLowerCase()},prRun={ko:/[가-힣]+/g,ne:/[\u0900-\u097f]+/g,hi:/[\u0900-\u097f]+/g,bo:/[\u0f40-\u0fbc\u0f0b]+/g};
+/* one word's reading */
+async function prWR(g,w,rd){if(prRom[g])return prRom[g](w).trim();if(g=="zh"&&await pyLoad()&&window.pinyinPro)try{return pinyinPro.pinyin(w)}catch(e){}return rd&&rd!=w?rd:""}
+/* a line's readings as [{s,e,rd}] by character. cut = [from,to] of the word asked about, so a Korean or Nepali word is read apart from its ending */
+async function prSeg(g,line,lr,cut){const C=[...line],out=[];if(!C.length)return out;
+ if(g=="zh"){if(!await pyLoad()||!window.pinyinPro)return null;const A=pinyinPro.pinyin(line,{type:"array"});if(A.length==C.length)C.forEach((c,i)=>{if(/[\u3400-\u9fff]/.test(c)&&A[i]!=c)out.push({s:i,e:i+1,rd:A[i]})});return out}
+ if(g=="ja"){if(!/[\u3400-\u9fff]/.test(line))return out;if(!lr)try{lr=(await gt(line,"ja")).rm||""}catch(e){}
+  let A=null;try{A=lr&&fgAlign(line,lr)}catch(e){}if(A&&A.length)return A.map(a=>({s:a.s,e:a.e,rd:a.rd}));
+  let i=0;for(const w of words(line)){const n=[...w].length;if(/[\u3400-\u9fff]/.test(w)){const E=((await dGet("ja",w))||[]).filter(e=>e[0].includes(w)).sort((a,b)=>b[3]-a[3])[0];if(E&&E[1][0])out.push({s:i,e:i+n,rd:E[1][0]})}i+=n}return out}
+ if(!prRom[g])return out;const P=cut?[[0,cut[0]],cut,[cut[1],C.length]]:[[0,C.length]];
+ for(const[a,b]of P){const s=C.slice(a,b).join("");for(const m of s.matchAll(prRun[g])){const o=a+[...s.slice(0,m.index)].length,rd=prRom[g](m[0]).trim();if(rd)out.push({s:o,e:o+[...m[0]].length,rd})}}return out}
+/* characters a..b of C into el, with readings above */
+function prPut(el,C,a,b,S){let i=a;while(i<b){const s=(S||[]).find(z=>z.s==i&&z.e<=b);if(s){const r=mkE("ruby","",C.slice(s.s,s.e).join(""));r.append(mkE("rt","",s.rd));el.append(r);i=s.e}else{let j=i+1;while(j<b&&!(S||[]).some(z=>z.s==j&&z.e<=b))j++;el.append(C.slice(i,j).join(""));i=j}}}
+/* the switch, in the practice header and on flashcards */
+function prTgl(g,f){const b=mkE("button","b prpy");b.innerHTML='<span></span><i class="tg"></i>';b.firstChild.textContent=PRN[g];b.setAttribute("role","switch");b.title="Show "+PRN[g].toLowerCase()+" above the words (P)";const s=()=>{b.classList.toggle("on",prP());b.setAttribute("aria-checked",prP())};s();b.onclick=()=>{ls_("leyu_prp",prP()?"0":"1");s();f()};return b}
 async function prOpen(one){if(PRX)return;try{if(playing)pause()}catch(e){}pop.style.display="none";
  const d=mkE("div");d.id="prx";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Practice");d.innerHTML='<div class="prh"><button class="b ic" aria-label="Close" title="Close">✕</button><div class="prp"><i style="width:0"></i></div></div><div class="prm"><div class="pm pld">Making questions from your songs</div></div><div class="prf"></div>';
- document.body.append(d);const X=PRX={d,i:0,ok:0,key:null},M=d.querySelector(".prm"),F=d.querySelector(".prf");
+ document.body.append(d);const X=PRX={d,i:0,ok:0,key:null},M=d.querySelector(".prm"),F=d.querySelector(".prf"),G=one?lg(one):xl;
+ /* RD: what the question on screen redraws when readings are switched on or off */
+ let RD=[];const rdRun=f=>Promise.resolve(f(prP())).catch(e=>console.warn("reading:",e)),rdAdd=f=>{RD.push(f);if(prP())rdRun(f)};
+ if(PRN[G]){const b=prTgl(G,()=>{RD.forEach(rdRun);if(prP()&&G=="zh")pyLoad().then(ok=>{if(!ok)wToast("Couldn’t load pinyin. Check your internet and try again.")})});d.querySelector(".prh").append(b);X.py=b}
  X.close=()=>{d.remove();PRX=null;removeEventListener("keydown",kd,true);if(!$("#dscv").hidden)xgoDraw(xRN);if(curTab=="wds")wdRender()};d.querySelector(".prh button").onclick=X.close;
- const kd=e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;e.stopImmediatePropagation();if(e.key=="Escape"){X.close();return}if(e.key=="Tab"||(e.key=="Enter"||e.key==" ")&&e.target.closest&&e.target.closest("#prx button"))return;if(X.key&&X.key(e.key))e.preventDefault()};addEventListener("keydown",kd,true);
+ const kd=e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;e.stopImmediatePropagation();if(e.key=="Escape"){X.close();return}if(e.key=="Tab"||(e.key=="Enter"||e.key==" ")&&e.target.closest&&e.target.closest("#prx button"))return;if(/^p$/i.test(e.key)&&X.py){X.py.click();return}if(X.key&&X.key(e.key))e.preventDefault()};addEventListener("keydown",kd,true);
  let B;try{B=await prBuild(one)}catch(e){console.warn("practice:",e);B={Qs:[]}}if(PRX!==X)return;
  if(B.Qs.length<3){M.innerHTML="";M.append(mkE("h2","","Not enough words yet"),mkE("p","prt",navigator.onLine===false?"Practice needs internet to look up new words.":"Open a song and save a few words, then come back."));const b=mkE("button","b on prgo","Close");b.onclick=X.close;F.append(b);return}
  const Qs=B.Qs,n0=Qs.length,seen=[];track("practice_start",{lang:B.g,n:n0,one:one?1:0});
@@ -4343,14 +4374,21 @@ async function prOpen(one){if(PRX)return;try{if(playing)pause()}catch(e){}pop.st
   F.innerHTML="";const r=mkE("div","prr");r.append(mkE("b","",ok?"Right":"Not quite"));if(q.w)r.append(" · "+[q.w,q.rd,q.gl].filter(Boolean).join(" · "));else r.append(" · "+q.line);if(q.s&&q.s.title)r.append(mkE("div","","From "+[q.s.title,q.s.artist].filter(Boolean).join(" · ")));
   const w=mkE("div","row");if(q.w){const s=mkE("button","b ic");s.innerHTML=ICO.spk;s.title="Pronounce";s.setAttribute("aria-label","Pronounce");s.onclick=()=>wdSay({w:q.w,lang:B.g});w.append(s)}const b=mkE("button","b on prgo","Continue");b.onclick=next;w.append(b);F.append(r,w);X.key=k=>{if(k=="Enter"||k==" "){next();return 1}}};
  const tr=(el,q)=>{const v=q.le;if(v){el.textContent="“"+v+"”";return}if(!q.line)return;gt(q.line,HLM[B.g]||"auto",TLG()).then(x=>{if(x&&x.tr){q.le=x.tr;el.textContent="“"+x.tr+"”"}}).catch(()=>{})};
- function ask(){const Q=Qs[X.i],q=Q.q;M.innerHTML=F.innerHTML="";X.key=null;d.scrollTop=0;const L=mkE("div","prl"),T=mkE("div","prt");
+ function ask(){const Q=Qs[X.i],q=Q.q;M.innerHTML=F.innerHTML="";X.key=null;d.scrollTop=0;RD=[];const L=mkE("div","prl"),T=mkE("div","prt");
   if(Q.k=="order"){M.append(mkE("div","prk","Put the line in order"));tr(T,q);M.append(T);const A=mkE("div","prw"),K=mkE("div","prw bank"),pk=[];let mix=shf(Q.t);for(let i=0;i<6&&mix.join()==Q.t.join();i++)mix=shf(Q.t);
    const ck=()=>{if(pk.length<Q.t.length)return;const ok=pk.map(p=>p.t).join("|")==Q.t.join("|");A.querySelectorAll("button").forEach(b=>b.disabled=true);A.style.borderColor=ok?"#86efac":"#fda4af";after(Q,ok)};
-   mix.forEach(t=>{const b=mkE("button","",t);b.onclick=()=>{b.hidden=true;const p={t},z=mkE("button","",t);pk.push(p);z.onclick=()=>{pk.splice(pk.indexOf(p),1);z.remove();b.hidden=false};A.append(z);ck()};K.append(b)});M.append(A,K);return}
+   /* tiles: each takes its readings from its place in the whole line */
+   const J=B.g=="ko"?" ":"",ln=Q.t.join(J),LC=[...ln],at=new Map;{let i=0;Q.t.forEach(t=>{const n=[...t].length;if(!at.has(t))at.set(t,[i,i+n]);i+=n+J.length})}let SG=null;
+   const tile=t=>{const b=mkE("button");b._t=t;b._d=()=>{b.textContent="";prPut(b,LC,...at.get(t),prP()&&SG)};b._d();return b};
+   rdAdd(async on=>{if(on&&!SG)SG=await prSeg(B.g,ln,q.lr);M.querySelectorAll(".prw button").forEach(b=>b._d&&b._d())});
+   mix.forEach(t=>{const b=tile(t);b.onclick=()=>{b.hidden=true;const p={t},z=tile(t);pk.push(p);z.onclick=()=>{pk.splice(pk.indexOf(p),1);z.remove();b.hidden=false};A.append(z);ck()};K.append(b)});M.append(A,K);return}
   const gap=Q.k=="gap",OB=mkE("div","pro"+(gap?"":" one")),i=q.line?q.line.indexOf(q.w):-1;M.append(mkE("div","prk",gap?"Which word is missing?":"What does this word mean here?"));
-  if(gap){L.append(q.line.slice(0,i),mkE("u","","\u00a0"),q.line.slice(i+q.w.length));M.append(L);tr(T,q);M.append(T)}
-  else{if(i>=0)wbMark(L,q.line,q.w);else L.append(mkE("mark","",q.w));M.append(L);if(q.rd)M.append(mkE("div","prt",q.w+" · "+q.rd))}
-  const good=gap?q.w:q.gl,bs=Q.o.map(t=>{const b=mkE("button","pra",t);b.onclick=()=>{bs.forEach(z=>{z.disabled=true;if(z.textContent==good)z.classList.add("ok")});const ok=t==good;if(!ok)b.classList.add("no");if(gap)L.querySelector("u").textContent=q.w;else if(q.line){tr(T,q);M.insertBefore(T,OB)}after(Q,ok)};OB.append(b);return b});
+  const TX=i>=0?q.line:q.w,C=[...TX],a=i>=0?[...q.line.slice(0,i)].length:0,z=a+[...q.w].length;let SG=null,fill=!gap;
+  const draw=()=>{const S=prP()?SG:null;L.textContent="";prPut(L,C,0,a,S);const m=mkE(gap?"u":"mark");if(fill)prPut(m,C,a,z,S);else m.textContent="\u00a0";L.append(m);prPut(L,C,z,C.length,S)};draw();
+  rdAdd(async on=>{if(on&&!SG){SG=await prSeg(B.g,TX,i>=0?q.lr:"",[a,z]);if(SG&&B.g=="ja"&&q.rd&&/[\u3400-\u9fff]/.test(q.w)&&!SG.some(y=>y.s<z&&y.e>a))SG.push({s:a,e:z,rd:q.rd})}draw()});
+  if(gap){M.append(L);tr(T,q);M.append(T)}
+  else{M.append(L);if(q.rd)M.append(mkE("div","prt",q.w+" · "+q.rd))}
+  const good=gap?q.w:q.gl,bs=Q.o.map(t=>{const b=mkE("button","pra",t);b._t=t;if(gap)rdAdd(async on=>{const rd=on?await prWR(B.g,t,B.rd.get(t)):"";b.textContent=t;if(rd&&prP())b.append(mkE("small","",rd))});b.onclick=()=>{bs.forEach(z=>{z.disabled=true;if(z._t==good)z.classList.add("ok")});const ok=t==good;if(!ok)b.classList.add("no");if(gap){fill=1;draw()}else if(q.line){tr(T,q);M.insertBefore(T,OB)}after(Q,ok)};OB.append(b);return b});
   M.append(OB);X.key=k=>{const b=bs[+k-1];if(b){b.click();return 1}}}
  function done(){X.key=k=>{if(k=="Enter"){X.close();return 1}};d.querySelector(".prp i").style.width="100%";const o=prG(),k=prK(Date.now());o.d[k]=(o.d[k]||0)+1;const K=Object.keys(o.d);if(K.length>60)delete o.d[K[0]];ls_("leyu_pr",JSON.stringify(o));track("practice_done",{lang:B.g,ok:X.ok,n:n0});
   M.innerHTML=F.innerHTML="";d.scrollTop=0;M.append(mkE("h2","",X.ok+" of "+n0+" right"),wk7());const nw=seen.filter(x=>!x.q.id);
@@ -4362,9 +4400,10 @@ async function prOpen(one){if(PRX)return;try{if(playing)pause()}catch(e){}pop.st
  ask()}
 /* the two cards at the top of Explore */
 async function xgoDraw(my){const H=$("#xgo");if(!H)return;const X=xl,la=jG("leyu_last"),sv=wdAll().filter(x=>x.lang==X),S=LVU[X]?await prSongs(X):[],hr=Object.values((jG("leyu_tst")||{}).r||{}).some(r=>r[2]==X&&r[3]>=0);if(my!=xRN||X!=xl)return;H.innerHTML="";H.hidden=false;
- const mk=(ic,t,sub,f)=>{const b=mkE("button","fyn");b.innerHTML='<span class="fyo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ic+'</svg></span><span class="fyx"><b></b><span></span></span>';b.querySelector("b").textContent=t;b.querySelector(".fyx span").textContent=sub;b.onclick=f;H.append(b);return b};
- if(S.length||sv.length>=4||LVU[X]&&hr){const dn=!!prG().d[prK(Date.now())],due=sv.filter(x=>x.c.f.st!=0&&x.c.f.due<=wdEnd()).length,b=mk('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="m9 10.5 2.2 2.2L15.5 8.5"/>',"Today’s practice",dn?"Done for today. Go again any time.":due?due+(due==1?" word":" words")+" to remember, about 2 minutes":S.length?"From "+ctl(S[0].title)+(S.length>1?" and "+(S.length-1)+" more":"")+", about 2 minutes":"About 2 minutes",()=>prOpen());b.querySelector(".fyx").append(wk7())}
- mk('<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',"Surprise me","Plays songs one after another",()=>smStart())}
+ const mk=(c,t,sub,f)=>{const b=mkE("button","xgc "+c),x=mkE("span","xgt");x.append(mkE("b","",t),mkE("span","",sub));b.append(x);b.onclick=f;H.append(b);return b};
+ if(S.length||sv.length>=4||LVU[X]&&hr){const dn=!!prG().d[prK(Date.now())],due=sv.filter(x=>x.c.f.st!=0&&x.c.f.due<=wdEnd()).length,b=mk("xgp","Today’s practice",dn?"Done for today":due?due+(due==1?" word":" words")+" to remember · 2 min":S.length?"From "+ctl(S[0].title)+(S.length>1?" and "+(S.length-1)+" more":"")+" · 2 min":"About 2 minutes",()=>prOpen());b.append(wk7(1),mkE("span","xgb"+(dn?" dn":""),dn?"Go again":"Start"))}
+ const b=mk("xgr","Surprise me","Plays songs one after another",()=>smStart()),pl=mkE("span","xgpl");pl.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';b.append(pl);H.classList.toggle("one",H.childElementCount<2);
+ const d=(await xLoad())[X]||{},cv=[...new Set(shf([...(d.trending||[]),...(d.classics||[]),...(d.pop||[])]).map(x=>x.cover).filter(Boolean))].slice(0,3);if(cv.length==3&&b.isConnected){const f=mkE("span","xgv");cv.forEach(u=>{const i=mkE("img");i.alt="";i.decoding="async";i.onerror=()=>f.remove();i.src=cvU(u,200);f.append(i)});b.prepend(f)}}
 
 /* ===== Surprise me: an endless mix in the language you're exploring. Charts, Worlds and songs found near your artists, shuffled, leaning towards what you like; hidden and recently heard songs stay out. ===== */
 let smB=0;
@@ -4444,7 +4483,7 @@ const SETP={lang:"Languages",fav:"Favourite artists",ai:"AI & integrations",pref
 function acSet(m,mk){const cl=()=>$("#accm").style.display="none",sub=accView.split(":")[1]||"",nav=v=>{accView=v;accUI();$("#accm").scrollTop=0};
  const hd=mk("div","a2bk");hd.innerHTML='<button class="a2bb" aria-label="Back">‹</button><b></b>';hd.querySelector("b").textContent=SETP[sub]||"Settings";hd.querySelector("button").onclick=e=>{e.stopPropagation();nav("")};
  if(!sub){const L0=mk("div","a2l"),O=jG("leyu_onb")||{},nf=Object.values(lkG().f).reduce((n,o)=>n+Object.keys(o).length,0),T={"":"Dark",light:"Light",auto:"Auto"};
-  [["lang",A2I.pz,(O.langs||[]).map(l=>LGE[l]||l).concat(Object.keys(XHL).filter(xhOn).map(k=>XHL[k][1])).slice(0,3).join(", ")||"Levels, languages"],
+  [["lang",A2I.pz,[...new Set((O.langs||[]).map(l=>(XHL[l]||[])[1]||LGE[l]||l).concat(Object.keys(XHL).filter(xhOn).map(k=>XHL[k][1])))].slice(0,3).join(", ")||"Levels, languages"],
    ["fav",A2I.pz,nf?nf+" artist"+(nf>1?"s":""):"None yet"],
    ["ai",A2I.key,AIP()=="gemini"||AIP()=="claude"?AIN()+" on":"Gemini, YouTube"],
    ["pref",A2I.sync,T[ls_("leyu_thm")||""]+" · "+((TLS.find(([v])=>v==TLG0())||[,""])[1])]].forEach(([k,ic,tag])=>{const b=document.createElement("button");b.className="a2i";b.innerHTML=ic+"<span></span><small></small>"+A2I.chev;b.querySelector("span").textContent=SETP[k];b.querySelector("small").textContent=tag;b.onclick=e=>{e.stopPropagation();nav("set:"+k)};L0.append(b)});
@@ -4492,7 +4531,7 @@ function acMore(m,mk){if(accView.startsWith("set"))return acSet(m,mk);const S=st
   w.querySelector("button").onclick=e=>{e.stopPropagation();save()};inp.onkeydown=e=>{if(e.key=="Enter")save();if(e.key=="Escape")accUI()};w.onclick=e=>e.stopPropagation();nb.replaceWith(w);inp.focus();inp.select()}}
  grp();{const O=jG("leyu_onb")||{},nf=Object.values(lkG().f).reduce((n,o)=>n+Object.keys(o).length,0),T={"":"Dark",light:"Light",auto:"Device theme"};
   it(A2I.moon,"Appearance",T[ls_("leyu_thm")||""]+(liteOn()?" · Lite":""),()=>nav("set:pref"),1);
-  it(A2I.globe,"Languages",(O.langs||[]).map(l=>LGE[l]||l).concat(Object.keys(XHL).filter(xhOn).map(k=>XHL[k][1])).slice(0,3).join(", ")||"Not set",()=>nav("set:lang"),1);
+  it(A2I.globe,"Languages",[...new Set((O.langs||[]).map(l=>(XHL[l]||[])[1]||LGE[l]||l).concat(Object.keys(XHL).filter(xhOn).map(k=>XHL[k][1])))].slice(0,3).join(", ")||"Not set",()=>nav("set:lang"),1);
   it(A2I.tr,"Translate into",(TLS.find(([v])=>v==TLG0())||[,""])[1],()=>nav("set:pref"),1);
   it(A2I.heart,"Favourite artists",nf?String(nf):"None yet",()=>nav("set:fav"),1);
   it(A2I.key,"AI",AIP()=="gemini"||AIP()=="claude"?AIN()+" on":"Off",()=>nav("set:ai"),1);
@@ -4504,6 +4543,9 @@ function acMore(m,mk){if(accView.startsWith("set"))return acSet(m,mk);const S=st
 /* ===== Personalisation. leyu_onb: answers to the sign-in questions {langs:[main,…],level,likes:[…],t}. leyu_tst: what you open {l:{lang:n},a:{artist:[name,n]},w:{world:n},s:{"world:section":n},seen:[lrclib…]}.
    Both sync with your account (SYK). "For you" on Explore ranks charts.json songs by these. ===== */
 const OL=[["zh","中文","Chinese"],["ja","日本語","Japanese"],["ko","한국어","Korean"]];
+/* every language LeYu has, for the first-visit and Personalize screens. The extra ones have no song levels, so those screens don't ask for one; picking one adds its tab. */
+const OLA=[...OL,...Object.entries(XHL).map(([k,[n,e]])=>[k,n,e])];
+function xhAdd(L){const o=new Set(xhList()),n=o.size;L.forEach(l=>{if(XHL[l])o.add(l)});if(o.size!=n)ls_("leyu_xhon",Object.keys(XHL).filter(x=>o.has(x)).join(","));xhSync()}
 const OLV=[["new","Just starting","I know a few words, if any"],["some","Some basics","I can read simple sentences"],["mid","Getting there","I follow a lot with help"],["adv","Pretty fluent","I’m here for the songs"]];
 /* [key, label, picture]. When every option has a picture (img/like/<key>.webp), they show as picture tiles; until then, plain chips. */
 const OLK=[["anime","Anime","img/wc-anime1.webp"],["kdrama","K-drama","img/wc-kd1.webp"],["kpop","K-pop","img/like/kpop.webp","50% 100%","top"],["jpop","J-pop","img/like/jpop.webp","50% 45%"],["cpop","C-pop & Mandopop","img/like/cpop.webp","50% 35%"],["ballad","Slow ballads","img/like/ballad.webp","20% 40%"],["classic","Classics & throwbacks","img/reply1988.webp"],["viral","What’s trending","img/picks/universe.webp"],["krap","K-Rap","https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/14/1e/87/141e87bd-a541-e26a-bc74-c586d3e68d75/ZICO_cover_4000px.jpg/600x600bb.jpg"],["jrap","J-Rap","https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/12/81/dc/1281dc28-48e6-5ff7-642d-6cf4d487d9e0/4547366660890.jpg/600x600bb.jpg"],["crap","C-Rap","https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a4/f2/f0/a4f2f0d4-cc80-d1a0-7f20-a0cc842a523c/JAY.jpg/600x600bb.jpg"],["citypop","City pop","img/like/citypop.webp","62% 70%"],["ost","Drama & film OSTs","img/goblin.webp?v=2","70% 30%"]];
@@ -4535,30 +4577,31 @@ function onbShow(force){if($("#onb"))return;const prev=jG("leyu_onb")||{},a={lan
  document.body.append(d);const body=d.querySelector(".onb"),nx=d.querySelector(".onnx"),bk=d.querySelector(".onbk");
  const close=()=>{d.classList.add("out");setTimeout(()=>d.remove(),250)};
  const first=myName()?myName().split(" ")[0]:"";
+ const lvl=()=>a.langs.filter(l=>!XHL[l]);/* languages with song levels */
  function draw(){d.querySelectorAll(".ondots i").forEach((x,i)=>x.classList.toggle("on",i<=st));bk.style.visibility=st?"visible":"hidden";body.innerHTML="";
   const h=document.createElement("h2"),p=document.createElement("p"),g=document.createElement("div");p.className="sub";g.className="ong";body.append(h,p,g);
   if(st==0){h.textContent=(first?"Hi "+first+"! ":"")+"What are you learning?";p.textContent="Pick one or more. Your first pick is your main language, and Explore opens in it.";g.classList.add("onl");
-   OL.forEach(([k,n,e])=>{const b=document.createElement("button");b.className="ont";const i=a.langs.indexOf(k);b.classList.toggle("on",i>=0);b.innerHTML="<b></b><span></span>"+(i==0?'<em>Main</em>':i>0?'<em class="n2">'+(i+1)+"</em>":"");b.querySelector("b").textContent=n;b.querySelector("span").textContent=e;
+   OLA.forEach(([k,n,e])=>{const b=document.createElement("button");b.className="ont";const i=a.langs.indexOf(k);b.classList.toggle("on",i>=0);b.innerHTML="<b></b><span></span>"+(i==0?'<em>Main</em>':i>0?'<em class="n2">'+(i+1)+"</em>":"");b.querySelector("b").textContent=n;b.querySelector("span").textContent=e;
     b.onclick=()=>{const j=a.langs.indexOf(k);j>=0?a.langs.splice(j,1):a.langs.push(k);draw()};g.append(b)});nx.disabled=!a.langs.length;nx.textContent="Next"}
-  else if(st==1){const many=a.langs.length>1;h.textContent=many?"How much do you know?":"How much "+OL.find(x=>x[0]==a.langs[0])[2]+" do you know?";p.textContent=many?"Set each language on its own, so every one gets songs at its own pace.":"So LeYu can pick songs at the right pace.";g.classList.add("onv");
-   if(!many){OLV.forEach(([k,t,s])=>{const b=document.createElement("button");b.className="ont";b.classList.toggle("on",a.lv[a.langs[0]]==k);b.innerHTML="<b></b><span></span>";b.querySelector("b").textContent=t;b.querySelector("span").textContent=s;b.onclick=()=>{a.lv[a.langs[0]]=k;draw()};g.append(b)})}
-   else a.langs.forEach(l=>{const r=document.createElement("div");r.className="onlv";const n=document.createElement("b");n.textContent=OL.find(x=>x[0]==l)[2];const c=document.createElement("div");c.className="onlvc";r.append(n,c);
+  else if(st==1){const LL=lvl(),many=LL.length>1;h.textContent=many?"How much do you know?":"How much "+OL.find(x=>x[0]==LL[0])[2]+" do you know?";p.textContent=many?"Set each language on its own, so every one gets songs at its own pace.":"So LeYu can pick songs at the right pace.";g.classList.add("onv");
+   if(!many){OLV.forEach(([k,t,s])=>{const b=document.createElement("button");b.className="ont";b.classList.toggle("on",a.lv[LL[0]]==k);b.innerHTML="<b></b><span></span>";b.querySelector("b").textContent=t;b.querySelector("span").textContent=s;b.onclick=()=>{a.lv[LL[0]]=k;draw()};g.append(b)})}
+   else LL.forEach(l=>{const r=document.createElement("div");r.className="onlv";const n=document.createElement("b");n.textContent=OL.find(x=>x[0]==l)[2];const c=document.createElement("div");c.className="onlvc";r.append(n,c);
     OLV.forEach(([k,t,s])=>{const b=document.createElement("button");b.className="b"+(a.lv[l]==k?" on":"");b.textContent=t;b.title=s;b.onclick=()=>{a.lv[l]=k;draw()};c.append(b)});g.append(r)});
-   nx.disabled=!a.langs.every(l=>a.lv[l]);nx.textContent="Next"}
+   nx.disabled=!LL.every(l=>a.lv[l]);nx.textContent="Next"}
   else{h.textContent="What do you love?";p.textContent="Pick as many as you like. Your “For you” picks start from these and learn from what you play.";g.classList.add("onk");
    const pics=OLK.every(o=>o[2]);g.classList.toggle("onpx",pics);
    OLK.forEach(([k,t,im,ps,lp])=>{const b=document.createElement("button");b.className=pics?"onpi":"onch";b.classList.toggle("on",a.likes.includes(k));b.setAttribute("aria-pressed",a.likes.includes(k));b.innerHTML='<svg class="onck" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span></span>';b.querySelector("span").textContent=t;if(pics){b.style.backgroundImage=`url("${im}")`;if(ps)b.style.backgroundPosition=ps;if(lp=="top")b.classList.add("lt")}b.onclick=()=>{const j=a.likes.indexOf(k);j>=0?a.likes.splice(j,1):a.likes.push(k);draw()};g.append(b)});
    nx.disabled=false;nx.textContent="Done"}}
- nx.onclick=()=>{if(st<2){st++;draw();return}onbSave(a);close()};bk.onclick=()=>{if(st){st--;draw()}};
+ nx.onclick=()=>{if(st<2){st++;if(st==1&&!lvl().length)st=2;draw();return}onbSave(a);close()};bk.onclick=()=>{if(st){st--;if(st==1&&!lvl().length)st=0;draw()}};
  d.querySelector(".onsk").onclick=()=>{if(!jG("leyu_onb")){const o={skip:1,t:Date.now()};ls_("leyu_onb",JSON.stringify(o));if(fbU&&FB)FB.F.setDoc(fbRef(),{onb:o},{merge:true}).catch(()=>{})}close()};
  d.onclick=e=>{if(e.target==d&&force)close()};draw()}
-function onbSave(a){const lv=Object.fromEntries(a.langs.filter(l=>a.lv[l]).map(l=>[l,a.lv[l]])),o={langs:a.langs,lv,level:lv[a.langs[0]]||"",likes:a.likes,t:Date.now()};ls_("leyu_onb",JSON.stringify(o));ls_("leyu_xl",o.langs[0]);xl=o.langs[0];
+function onbSave(a){const lv=Object.fromEntries(a.langs.filter(l=>a.lv[l]).map(l=>[l,a.lv[l]])),o={langs:a.langs,lv,level:lv[a.langs[0]]||"",likes:a.likes,t:Date.now()};ls_("leyu_onb",JSON.stringify(o));ls_("leyu_xl",o.langs[0]);xl=o.langs[0];xhAdd(o.langs);
  track("onboarding",{main:o.langs[0],langs:o.langs.join(","),level:Object.entries(lv).map(x=>x.join(":")).join(","),likes:o.likes.join(",")});
  if(fbU&&FB)FB.F.setDoc(fbRef(),{onb:o,target:o.langs[0]},{merge:true}).catch(()=>{});
- go("h");tab("dsc");sbnSync();xClear();xRender();wToast("Explore is now in "+OL.find(x=>x[0]==o.langs[0])[1])}
+ go("h");tab("dsc");sbnSync();xClear();xRender();wToast("Explore is now in "+OLA.find(x=>x[0]==o.langs[0])[1])}
 /* After sign-in: bring answers saved on the account to this device, or ask the questions once. */
 function onbLogin(D){const loc=jG("leyu_onb");
- if(D&&D.onb){if(!loc||(D.onb.t||0)>(loc.t||0)){ls_("leyu_onb",JSON.stringify(D.onb));if(!D.onb.skip&&XL[D.onb.langs[0]]){ls_("leyu_xl",D.onb.langs[0]);xl=D.onb.langs[0];if(!$("#dscv").hidden)xRender()}}return}
+ if(D&&D.onb){if(!loc||(D.onb.t||0)>(loc.t||0)){ls_("leyu_onb",JSON.stringify(D.onb));if(!D.onb.skip&&XL[D.onb.langs[0]]){ls_("leyu_xl",D.onb.langs[0]);xl=D.onb.langs[0];xhAdd([xl]);if(!$("#dscv").hidden)xRender()}}return}
  if(loc){if(fbU&&FB)FB.F.setDoc(fbRef(),{onb:loc},{merge:true}).catch(()=>{});return}
  setTimeout(()=>onbShow(),600)}
 /* ===== Discovery: what "For you" learns from and where it finds songs outside the charts.
