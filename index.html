@@ -1841,7 +1841,7 @@ rt,rp{-webkit-user-select:none;user-select:none}
 <textarea id="ipt" class="b" rows="3" spellcheck="false" placeholder="https://open.spotify.com/playlist/…"></textarea>
 <div class="row ipft"><span class="sub" id="ips"></span><button class="b" id="ipo" hidden>Open playlist</button><button class="b on" id="ipg">Import</button></div><div id="ipl"></div></div></div>
 <div id="mkd" role="dialog" aria-modal="true" aria-labelledby="mkh"><div class="g box ipbx"><div class="row"><h3 id="mkh" style="margin-right:auto">Time a song yourself</h3><button class="b" id="mkx" aria-label="Close">✕</button></div>
-<p class="sub">For songs with no synced lyrics anywhere. Paste the YouTube link and the lyrics (one line per row), then tap along as the song plays. LeYu adds the reading and translation after.</p>
+<p class="sub">For songs with no synced lyrics anywhere. Paste the YouTube link and the lyrics (one line per row), then tap along as the song plays. Lyrics that already have times, like [01:33.00], are added straight away. LeYu adds the reading and translation after.</p>
 <input class="b" id="mky" placeholder="YouTube link"><div class="mkrow"><input class="b" id="mkn" placeholder="Title (optional)"><input class="b" id="mka" placeholder="Singer (optional)"></div>
 <textarea id="mkt" class="b" rows="8" spellcheck="false" placeholder="Lyrics, one line per row"></textarea>
 <div class="row ipft"><span class="sub" id="mks"></span><button class="b on" id="mkg">Start timing</button></div></div></div>
@@ -3776,14 +3776,17 @@ function neRows(host,list,stEl){host.innerHTML="";if(!list.length){stEl.textCont
   xCover(d.firstChild,x.cover,x.nm%997,x.title);d.querySelector("b").textContent=x.alt||x.title;d.querySelector(".sub").textContent=[x.alt?x.title:"",x.artist].filter(Boolean).join(" · ");d.lastChild.textContent=fmt(x.dur);
   d.onclick=()=>{if(!d.classList.contains("no")&&!d.classList.contains("ld"))neOpen(x,d)};host.append(d)})}
 /* ===== Make your own synced lyrics: paste a YouTube link and the lyrics, then tap along as each line starts ===== */
-function mkOpen(){$("#mkd").classList.add("o");$("#mks").textContent="";setTimeout(()=>$("#mky").focus(),30)}
-async function mkGo(){const id=ytId($("#mky").value),txt=$("#mkt").value,st=$("#mks");
+function mkOpen(){$("#mkt").oninput=mkLab;mkLab();$("#mkd").classList.add("o");$("#mks").textContent="";setTimeout(()=>$("#mky").focus(),30)}
+/* lyrics that already carry times, like [01:33.00] at the start of each line: no tapping needed */
+const mkTimed=x=>{const L=x.split(/\r?\n/).map(l=>l.trim()).filter(Boolean),o=[];let k=0;for(const l of L){const m=l.match(/^((?:\[\d{1,3}:\d{1,2}(?:[.:]\d{1,3})?\]\s*)+)(.*)$/);if(!m)continue;k++;const w=m[2].trim();if(w)for(const z of m[1].matchAll(/\[(\d+):(\d+)(?:[.:](\d+))?\]/g))o.push({t:+z[1]*60+ +z[2]+(z[3]?+("0."+z[3]):0),o:w})}return k>1&&k>=L.length/2&&o.length>1?o.sort((a,b)=>a.t-b.t):null};
+const mkLab=()=>{$("#mkg").textContent=mkTimed($("#mkt").value)?"Add song":"Start timing"};
+async function mkGo(){const id=ytId($("#mky").value),txt=$("#mkt").value,st=$("#mks"),TL0=mkTimed(txt);
  const Ls=txt.split(/\r?\n/).map(x=>x.trim()).filter(x=>x&&!/^\[[^\]]*\]$/.test(x)&&!/^\(?(verse|chorus|bridge|intro|outro|hook|pre-chorus)\b/i.test(x));
  if(!id){st.textContent="Paste the song’s YouTube link first.";return}if(Ls.length<2){st.textContent="Paste the lyrics, one line per row.";return}
  let v={};try{v=await(await fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent("https://www.youtube.com/watch?v="+id))).json()}catch(e){}
  const ex=(await idb("all"))||[],s={id:Math.max(Date.now(),...ex.map(x=>+x.id||0))+1,at:Date.now(),title:$("#mkn").value.trim()||v.title||"Untitled",artist:$("#mka").value.trim()||v.author_name||"",
-  lines:Ls.map((o,i)=>({t:9000+i,o})),grammar:[],loops:[],yt:id,ytAlt:[id],cover:"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg",tap:1};
- const g=lg(s);s.lang=g=="oth"?"":g;await idb("put",s);$("#mkd").classList.remove("o");["#mky","#mkt","#mkn","#mka"].forEach(k=>$(k).value="");track("lyrics_tap_make",{lang:s.lang||"oth",n:Ls.length});await openSong(s);tapStart(s)}
+  lines:TL0||Ls.map((o,i)=>({t:9000+i,o})),grammar:[],loops:[],yt:id,ytAlt:[id],cover:"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg"};if(!TL0)s.tap=1;
+ const g=lg(s);s.lang=g=="oth"?"":g;await idb("put",s);$("#mkd").classList.remove("o");["#mky","#mkt","#mkn","#mka"].forEach(k=>$(k).value="");mkLab();track("lyrics_tap_make",{lang:s.lang||"oth",n:s.lines.length,timed:TL0?1:0});await openSong(s);if(TL0){wToast("Added to your library with "+TL0.length+" timed lines");enrich(s)}else tapStart(s)}
 let tapS=null;
 function tapMsg(){if(!tapS)return;const L0=tapS.s.lines,k=tapS.k;pbn(k<L0.length?`Line ${k+1} of ${L0.length}: “${L0[k].o.slice(0,60)}”. Press Space or Tap the moment it starts.`:"All lines timed.",[["Tap",tapHit],["Undo",tapUndo],["Done",tapEnd]],"tap")}
 function tapStart(s){tapS={s,k:s.lines.findIndex(l=>l.t>=9000)};if(tapS.k<0){tapS=null;return}skpX=1;document.body.classList.add("tapm");tapMsg()}
